@@ -1,0 +1,42 @@
+---
+title: "Track time in Harvest"
+description: "Start a Harvest timer from an Ility issue, with the time entry linked back to the issue."
+---
+
+Turn on Harvest for a surface, and every issue on it gets a **Track time in Harvest** button. The time you log goes to your own Harvest account, and the entry links back to the issue.
+
+## Turn it on for a surface
+
+1. Open the surface and choose **Settings**.
+2. In the **Time tracking** card, turn on **Track time in Harvest**.
+3. Optionally, enter a **Harvest project code**. The timer then starts with that Harvest project selected.
+4. Choose **Save time tracking**.
+
+Any member with access to the whole workspace can change this setting. There's nothing to connect under **Settings → Integrations**, because each person signs in to Harvest themselves.
+
+<Tip>
+If you track time for clients, enter each client's Harvest project code on that client's surface. Time on that surface's issues then goes to the right client by default.
+</Tip>
+
+## Track time on an issue
+
+1. Open an issue on the surface.
+2. In the sidebar, under **Time tracking**, choose **Track time in Harvest**.
+3. Harvest opens its timer form. If you aren't signed in to Harvest in this browser, it asks you to sign in first.
+4. Check the project and task, then start the timer.
+
+The issue number and title fill the entry's notes. While your timer runs for that issue, the button reads **Timer running in Harvest**. Open it again to stop the timer.
+
+In Harvest, the time entry links back to the issue, so anyone reviewing the timesheet can open it.
+
+## What you can see
+
+Harvest's form only lists the Harvest projects you're assigned to. If you aren't on the surface's project, pick one of your own.
+
+Ility doesn't store your Harvest sign-in, and it can't read your time entries. To see hours, use Harvest's own reports.
+
+## Troubleshooting
+
+- **No Time tracking section on an issue:** Harvest isn't turned on for that surface. Turn it on in the surface's settings.
+- **"Harvest couldn't load":** your browser or network blocked `platform.harvestapp.com`. Allow it, then reload the page.
+- **The timer form keeps asking you to sign in:** your browser may be blocking third-party cookies for `harvestapp.com`. Allow them for that site.
