@@ -127,6 +127,12 @@
             ]
           },
           {
+            "group": "Notifications",
+            "pages": [
+              "notifications/slack"
+            ]
+          },
+          {
             "group": "Team",
             "pages": [
               "team/members-and-roles",
