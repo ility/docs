@@ -19,7 +19,7 @@ You can add more than one Slack workspace. An agency can post to its own Slack a
 
 ## Choose a channel for a surface
 
-1. Under **Slack**, choose **Add a channel**.
+1. Under **Channels**, choose **Add a channel**.
 2. If you added more than one Slack workspace, pick one under **Slack workspace**.
 3. Pick the **Surface** and the **Channel**.
 4. Under **Post when**, choose the events this channel gets:
@@ -40,13 +40,13 @@ Each surface can post to several channels, and each channel can hear about sever
 
 - **Send test** posts a sample message marked `[Test]`.
 - **Edit** changes which events the channel gets.
-- **Remove** stops posting to that channel.
+- **Remove**, then **Stop posting**, stops that surface's notices going to the channel. Other surfaces that post there aren't affected.
 
 Each channel shows when Ility last posted to it. If the last message failed, it says why and what to do, such as inviting Ility to a private channel.
 
 ## What a message looks like
 
-- **New issues**: "Scheduled scan of example.com found 3 new issues and 1 returning issue", then up to five issues with their severity and how many pages they're on, each linked to the issue in Ility. Buttons open the surface's issues and the scan report.
+- **New issues**: "**example.com**: the scheduled scan found 3 new issues and 1 returning issue." A returning issue was resolved before and is failing again. Then come up to five issues with their severity and how many pages they're on, each linked to the issue in Ility. Buttons open the surface's issues and the scan report.
 - **Site down**: "example.com is down", with the reason and a link.
 - **Site back up**: "example.com is back up", with a link.
 - **Report opened**: who opened which report, and how many times it has been viewed.
@@ -55,7 +55,7 @@ Each channel shows when Ility last posted to it. If the last message failed, it 
 
 Under **Slack workspaces**, choose **Remove** next to the Slack workspace. Ility stops posting there and removes its channels from Ility.
 
-If someone removes the app in Slack instead, the Slack workspace shows **Needs reconnect** in Ility after the next message fails. Choose **Reconnect** to add it again. Your channels are kept.
+If someone removes the app in Slack instead, the Slack workspace shows **Needs reconnect** in Ility after the next message fails. Choose **Reconnect** and approve the app in the same Slack workspace. Your channels are kept.
 
 ## If your plan changes
 
