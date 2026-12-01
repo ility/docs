@@ -1,0 +1,64 @@
+---
+title: "Send notifications to Slack"
+description: "Add the Ility Slack app and choose which channel hears about each surface: new issues from scheduled scans, a site going down or coming back, and shared reports being opened."
+---
+
+The Ility Slack app posts to the Slack channels you choose. Each message names the site and links back to Ility. For example, when a scheduled scan finds new issues, the channel gets a list of them with a link to each one.
+
+Slack notifications need the Plus or Pro plan. Workspace owners set them up.
+
+## Add the Slack app
+
+1. Go to **Settings**, then **Integrations**.
+2. Under **Slack**, choose **Add to Slack**.
+3. Slack asks you to pick a Slack workspace and approve the app. Choose **Allow**.
+
+You're back on **Integrations**, and the Slack workspace is listed under **Slack workspaces**.
+
+You can add more than one Slack workspace. An agency can post to its own Slack and to a client's: choose **Add another Slack workspace** and sign in to the other one.
+
+## Choose a channel for a surface
+
+1. Under **Channels**, choose **Add a channel**.
+2. If you added more than one Slack workspace, pick one under **Slack workspace**.
+3. Pick the **Surface** and the **Channel**.
+4. Under **Post when**, choose the events this channel gets:
+   - **New issues from scheduled scans**: a scheduled scan found new issues, or issues that were resolved came back.
+   - **Site goes down** and **Site comes back up**: from [availability checks](/surfaces/surface-settings#crawl-and-scheduling).
+   - **Someone opens a shared report**: a client opened a [report you shared](/reports/share-a-report).
+5. Choose **Add channel**.
+
+Ility can post in any public channel. For a private channel, type `/invite @Ility` in that channel first, then open the dialog again. Private channels are marked **(private)** in the list.
+
+<Warning>
+Everyone in the channel sees these messages, including people who can't see the surface in Ility. The links open Ility, which still checks who can see what.
+</Warning>
+
+Each surface can post to several channels, and each channel can hear about several surfaces.
+
+## Test and change a channel
+
+- **Send test** posts a sample message marked `[Test]`.
+- **Edit** changes which events the channel gets.
+- **Remove**, then **Stop posting**, stops that surface's notices going to the channel. Other surfaces that post there aren't affected.
+
+Each channel shows when Ility last posted to it. If the last message failed, it says why and what to do, such as inviting Ility to a private channel.
+
+## What a message looks like
+
+- **New issues**: "**example.com**: the scheduled scan found 3 new issues and 1 returning issue." A returning issue was resolved before and is failing again. Then come up to five issues with their severity and how many pages they're on, each linked to the issue in Ility. Buttons open the surface's issues and the scan report.
+- **Site down**: "example.com is down", with the reason and a link.
+- **Site back up**: "example.com is back up", with a link.
+- **Report opened**: who opened which report, and how many times it has been viewed.
+
+## Remove the Slack app
+
+Under **Slack workspaces**, choose **Remove** next to the Slack workspace. Ility stops posting there and removes its channels from Ility.
+
+The Ility app stays installed in Slack. To remove it there too, a Slack admin removes it from the Slack workspace's app settings.
+
+If someone removes the app in Slack instead, the Slack workspace shows **Needs reconnect** in Ility after the next message fails. Choose **Reconnect** and approve the app in the same Slack workspace. Your channels are kept.
+
+## If your plan changes
+
+On Free, the **Slack** card says which plan adds Slack notifications. If a workspace moves from Plus or Pro to Free, Ility keeps its Slack workspaces and channels but stops posting until the workspace is on Plus or Pro again.
