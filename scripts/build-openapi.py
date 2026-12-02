@@ -124,6 +124,11 @@ OPERATIONS = {
         "Get a fix prompt",
         "Returns a ready-made prompt that describes the issue, the failing markup, and how to fix it, for a coding assistant working in the site's codebase.",
     ),
+    ("/v1/issues/{id}/share-links", "post"): (
+        "Issues",
+        "Create a share link",
+        "Creates a link to the issue that chat and work apps unfurl as a preview card: title, severity, status, WCAG criteria, site, and counts. Opening the link still needs sign-in. The `url` is returned once; each call makes a new link.",
+    ),
     ("/v1/issues/{id}/recheck", "post"): (
         "Issues",
         "Re-check an issue",

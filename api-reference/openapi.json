@@ -1542,6 +1542,58 @@
         "description": "Returns a ready-made prompt that describes the issue, the failing markup, and how to fix it, for a coding assistant working in the site's codebase."
       }
     },
+    "/v1/issues/{id}/share-links": {
+      "post": {
+        "description": "Creates a link to the issue that chat and work apps unfurl as a preview card: title, severity, status, WCAG criteria, site, and counts. Opening the link still needs sign-in. The `url` is returned once; each call makes a new link.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IssueShareLink"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Viewers cannot create share links",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Issue not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Issues"
+        ],
+        "summary": "Create a share link"
+      }
+    },
     "/v1/issues/{id}/recheck": {
       "post": {
         "parameters": [
@@ -1844,21 +1896,12 @@
           "availability_checks_enabled": {
             "type": "boolean"
           },
-          "plan_tier": {
+          "scan_schedule_cadence": {
             "type": "string",
             "enum": [
-              "free",
-              "starter",
-              "pro"
-            ]
-          },
-          "page_blocks": {
-            "type": "integer"
-          },
-          "page_allowance": {
-            "type": [
-              "integer",
-              "null"
+              "monthly",
+              "weekly",
+              "daily"
             ]
           },
           "group_id": {
@@ -1898,9 +1941,7 @@
           "render_wait_timeout_ms",
           "scan_schedule_enabled",
           "availability_checks_enabled",
-          "plan_tier",
-          "page_blocks",
-          "page_allowance",
+          "scan_schedule_cadence",
           "group_id",
           "surface_id",
           "entitlements"
@@ -1958,6 +1999,14 @@
           "scheduled_scans": {
             "type": "boolean"
           },
+          "max_scan_cadence": {
+            "type": "string",
+            "enum": [
+              "monthly",
+              "weekly",
+              "daily"
+            ]
+          },
           "availability_checks": {
             "type": "boolean"
           },
@@ -1967,6 +2016,9 @@
           "true_user_auth": {
             "type": "boolean"
           },
+          "document_results": {
+            "type": "boolean"
+          },
           "report_sharing": {
             "type": "boolean"
           }
@@ -1974,9 +2026,11 @@
         "required": [
           "full_crawl",
           "scheduled_scans",
+          "max_scan_cadence",
           "availability_checks",
           "api_triggers",
           "true_user_auth",
+          "document_results",
           "report_sharing"
         ]
       },
@@ -2946,6 +3000,27 @@
           "frameworks"
         ]
       },
+      "IssueShareLink": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "url": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "created_at"
+        ]
+      },
       "IssueWcagCriterion": {
         "type": "object",
         "properties": {
@@ -3641,6 +3716,19 @@
               "null"
             ]
           },
+          "quality_warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "no_issues_found",
+                "pages_did_not_render",
+                "most_pages_failed",
+                "signed_out_pages",
+                "sign_in_failed"
+              ]
+            }
+          },
           "cancel_requested_at": {
             "type": [
               "string",
@@ -3703,6 +3791,7 @@
           "score",
           "has_blocking",
           "error",
+          "quality_warnings",
           "cancel_requested_at",
           "pause_requested_at",
           "paused_at",
