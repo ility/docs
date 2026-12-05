@@ -62,6 +62,8 @@ Workspace owners can send report notices to Slack, or to a tool such as Attio or
 
 Choose **Send test** to send a sample notice. Each destination shows whether its last notice arrived.
 
+Use the final address of your webhook. Ility sends each notice to the address you entered and doesn't follow a redirect to a different host. If the address redirects, the notice fails with "The destination redirects to another address". A redirect on the same host, such as one that adds a trailing slash, still works.
+
 ### Webhook payload
 
 Each notice is sent as a `report.viewed` event. Notices follow the same limit as yours: the first view of a link, then at most one an hour. `view_count` holds the link's total views.
