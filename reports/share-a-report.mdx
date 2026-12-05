@@ -62,7 +62,7 @@ Workspace owners can send report notices to Slack, or to a tool such as Attio or
 
 Choose **Send test** to send a sample notice. Each destination shows whether its last notice arrived.
 
-Use the final address of your webhook. Ility sends each notice to the address you entered and doesn't follow a redirect to a different host. If the address redirects, the notice fails with "The destination redirects to another address". A redirect on the same host, such as one that adds a trailing slash, still works.
+Enter the address your webhook answers at, not one that redirects to it. Ility sends each notice to the address you entered and doesn't follow a redirect to a different host, such as from `example.com` to `www.example.com`. If the address redirects somewhere else, the destination shows "The destination redirects to another address" with the redirect's status code. Most redirects on the same host, such as one that adds a trailing slash, still work.
 
 ### Webhook payload
 
