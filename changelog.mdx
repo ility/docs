@@ -5,6 +5,10 @@ rss: true
 ---
 
 <Update label="December 10, 2026" tags={["New feature"]}>
+  ## Webhooks
+
+  Ility can now send a signed request to your own endpoint when a scan finishes, an issue is opened, resolved, reopened, or dismissed, or a client opens a shared report. Each endpoint has its own signing secret that you can rotate, failed deliveries are retried for about 15 hours, and you can send a test event and read recent deliveries. Workspace owners add endpoints under **Settings**, then **Integrations**. See [Webhooks](/api/webhooks).
+
   ## Export issues as CSV or JSON
 
   Choose **Export** on a surface's **Issues** tab or the workspace **Issues** page to download every issue the list's filters match, as a CSV file for a spreadsheet or as JSON. Export is on every plan, including Free, and the API has it too. See [Export issues](/issues/export-issues).
