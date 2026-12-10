@@ -1,37 +1,74 @@
 ---
 title: "Use the extension"
-description: "See known issues on the live page, scan the current page state, and jump to failing elements."
+description: "See known issues on the live page, scan the current page state, and review headings, landmarks, and tab order."
 ---
 
 ## Open the panel
 
-Open DevTools on the page you want to check: <kbd>⌥⌘I</kbd> on macOS, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> on Windows and Linux. Choose the **ility** tab. If you don't see it, look under the **»** menu at the end of the DevTools tab row.
+Open DevTools on the page you want to check: <kbd>⌥⌘I</kbd> on macOS, or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> on Windows and Linux. Choose the **Ility** tab. If you don't see it, look under the **»** menu at the end of the DevTools tab row.
 
-The panel follows the page as you navigate, including in single-page apps.
+The panel has two tabs, **Issues** and **Page structure**. It follows the page as you navigate, including in single-page apps.
 
 ## See the issues Ility already knows about
 
-When the site is one of your workspace's surfaces, the panel lists **Known open issues** for the page, worst first. For each issue you can:
+When the site is one of your workspace's surfaces, the **Issues** tab lists **Known open issues** for the page, worst first. For each issue you can:
 
 - Select it to outline the element on the page.
 - Choose **Inspect** to select the element in the DevTools Elements panel.
-- Choose the issue number to open the issue in ility.
+- Choose the issue number to open the issue in Ility.
 
 Issues that Ility saw on another page of the same site are listed too, but they can't be highlighted here.
 
 The panel tells you when it can't match the page:
 
-- **This site isn't in your ility workspace yet.** Choose **Add it now** to add it as a surface.
-- **ility knows this site but hasn't seen this page.** The page is probably behind a login or in the middle of a flow. Run a local scan to check it.
+- **This site isn't in your Ility workspace yet.** Choose **Add it now** to add it as a surface.
+- **Ility knows this site but hasn't seen this page.** The page is probably behind a login or in the middle of a flow. Run a local scan to check it.
+- **This page is on your computer or a private network.** Ility's scans can't reach it, so the panel doesn't offer to add it. Run a local scan to test it.
 
 ## Scan the page as it is right now
 
 Under **Scan this page state**, choose **Run local scan**. The extension runs axe-core against the live page in your browser, so it checks whatever is on screen: an open dialog, an expanded menu, a form showing errors, or a page behind a login.
 
-The results list every finding with its severity, rule, and element. Select a finding to outline it on the page, or choose **Inspect** to open it in the Elements panel. When the page is already tracked by Ility, the summary tells you which findings are **likely known** and which are **new**. Findings that fall outside a WCAG AA scan, such as AAA or best-practice rules, are labeled **AAA/best-practice**.
+The results group findings by rule, worst first. Each group shows the rule's name, its WCAG success criteria, and a link to how to fix it. Under it, every failing element has its selector, what failed, and its HTML. Select an element to outline it on the page, or choose **Inspect** to open it in the Elements panel.
+
+When the page is already tracked by Ility, the summary tells you which findings are **likely known** and which are **new**. Findings that fall outside a WCAG AA scan, such as AAA or best-practice rules, are labeled **AAA/best-practice**.
+
+An automated scan finds some accessibility problems, not all of them.
+
+### Check a fix
+
+After a local scan, each known issue on the page gets a line that starts with **Local scan:**. It tells you whether the scan still found the problem:
+
+- **Still found on this element.** The fix hasn't worked yet on the page you have open.
+- **This check still fails on the page, but not on this exact element.** The element may have moved or changed. Look at the findings for that rule.
+- **Not found.** The scan no longer sees the problem. Re-check the issue in Ility to confirm the fix.
+
+A local scan never changes an issue. When the scan can't tell, the issue gets no line.
+
+### Share the findings
+
+- **Highlight all** outlines every finding on the page.
+- **Copy as Markdown** copies a report you can paste into a ticket or a pull request.
+- **Download JSON** saves the findings as a file.
 
 <Tip>
-  Local scans stay in your browser. They don't create issues in ility. Use them to check a fix before you ship it, or to find problems on pages the crawler can't reach.
+  Local scans stay in your browser. They don't create issues in Ility. Use them to check a fix before you ship it, or to find problems on pages the crawler can't reach.
 </Tip>
 
-When the page is tracked, choose **Clear highlights** under the known issues to remove the outlines. Reloading the page also clears them.
+Choose **Clear highlights** to remove the outlines. Reloading the page also clears them.
+
+## Review the page structure
+
+The **Page structure** tab shows how the page is built, drawn on the page itself. Ility doesn't pass or fail these views. Use them to review the page yourself.
+
+| View | What it shows | What to check |
+| --- | --- | --- |
+| **Headings** | Every heading with its level, as an outline. | The outline reads like a table of contents. |
+| **Landmarks** | The regions of the page, such as banner, navigation, and main, with their names. | Every part of the page sits inside a landmark. |
+| **Tab order** | Each stop the <kbd>Tab</kbd> key makes, numbered and joined by a line. | The order follows the way the page reads. |
+
+Choose a view to list its items in the panel and label them on the page. Select an item in the list to scroll to it. Items worth a closer look have a **Look at this** note in the list and the word "check" on their label: a first heading that is not level 1, a heading that skips a level, two landmarks of the same kind with no name to tell them apart, or an element with a `tabindex` above 0.
+
+The tab order is the order Ility expects from the page's markup. Scripts can change where focus goes, so press <kbd>Tab</kbd> through the page as well.
+
+Choose **Hide overlay** to remove the labels. Closing DevTools also removes them.
