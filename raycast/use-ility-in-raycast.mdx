@@ -23,7 +23,7 @@ You need a workspace API key. Only workspace owners can create one, and the work
   </Step>
 </Steps>
 
-The key works in one workspace, and it acts on behalf of the owner who created it. Create a separate key for each person who uses the extension, so that you can revoke one without breaking the others.
+The key works in one workspace. It acts on behalf of the owner who created it, at most with a member's access. **My Issues** lists that owner's issues, and changes appear under their name, whoever uses the key. Create a separate key for each place you use one, so that you can revoke one without breaking the others.
 
 ## Commands
 
@@ -31,7 +31,7 @@ The key works in one workspace, and it acts on behalf of the owner who created i
 | --- | --- |
 | **Scan Page** | Scans one page and lists its open issues. |
 | **Search Issues** | Searches issues across your surfaces. Filter by severity, status, or surface. |
-| **My Issues** | Lists the open issues assigned to you. |
+| **My Issues** | Lists the open issues assigned to the person who created the key. |
 | **Search Surfaces** | Lists your surfaces with their open issues and last scan. |
 | **Open Issues Menu Bar** | Shows your open issue count in the menu bar. |
 
@@ -49,7 +49,7 @@ Nothing is sent to Ility until you press Return.
 The page must belong to one of your surfaces. If Ility doesn't track the page yet, choose **Add Page and Scan** to add it to its surface.
 
 <Note>
-  Starting a scan with an API key needs a plan that includes API triggers, and every scan counts toward the workspace's scanned URLs for the month. Without API triggers, **Scan Page** shows the results from the page's last scan. See [Plans and usage](/billing/plans-and-usage).
+  Starting a scan with an API key needs a plan that includes API triggers, and every scan counts toward the workspace's scanned URLs for the month. Without API triggers, or when the month's scanned URLs are used up, **Scan Page** shows the results from the page's last scan. See [Plans and usage](/billing/plans-and-usage).
 </Note>
 
 ### Work on an issue
@@ -62,11 +62,9 @@ Select an issue in **Search Issues**, **My Issues**, or **Scan Page**, and open 
 | **Open in Ility** | Opens the issue in the app. |
 | **Copy Fix Prompt** | Copies a prompt for your coding assistant, with the failing markup and guidance. |
 | **Re-Check Issue** | Scans each page where the issue is still open, to confirm a fix. Raycast asks you to confirm first, because each page counts toward the month's scanned URLs. |
-| **Set Status** | Marks the issue **Open**, **Resolved**, **Won't fix**, or **False positive**. |
-| **Assign to** | Assigns the issue to a member, or removes the assignee. |
-| **Set Labels** | Adds or removes a label. |
-
-Changes appear on the issue's timeline under the name of the person who created the key.
+| **Set Status…** | Marks the issue **Open**, **Resolved**, **Won't fix**, or **False positive**. |
+| **Assign to…** | Assigns the issue to an owner or member, or removes the assignee. |
+| **Set Labels…** | Adds or removes a label. |
 
 ### See your surfaces
 
@@ -88,7 +86,7 @@ If you use Raycast AI, mention `@ility` to ask about your workspace in plain lan
 
 Raycast AI can also start a scan, re-check an issue, and change an issue's status. It asks you to confirm each of these first, and shows the issue, page, or surface it's about to act on.
 
-When you use Raycast AI, the details it reads, such as issue titles, page addresses, and failing markup, go to the AI model you chose in Raycast.
+When you use Raycast AI, the details it reads, such as issue titles, page addresses, failing markup, and assignee names, go to the AI model you chose in Raycast.
 
 ## Troubleshooting
 
