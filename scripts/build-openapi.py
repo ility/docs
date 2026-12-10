@@ -107,7 +107,7 @@ OPERATIONS = {
     ("/v1/issues/export", "get"): (
         "Issues",
         "Export issues",
-        "Returns every issue the filters match as one CSV or JSON file, with no paging. Takes the same filters and sort as List issues, plus `format`: `csv` (the default) or `json`. One export holds up to 50,000 issues; `X-Ility-Truncated` says when more matched.",
+        "Returns every issue the filters match as one CSV or JSON file, with no paging. Takes the same filters and sort as List issues, plus `format`: `csv` (the default) or `json`. One export holds up to 20,000 issues; `X-Ility-Truncated` says when more matched. Limited to 10 exports a minute per workspace.",
     ),
     ("/v1/issues/{id}", "get"): (
         "Issues",

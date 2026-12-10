@@ -1263,7 +1263,7 @@
     "/v1/issues/export": {
       "get": {
         "summary": "Export issues",
-        "description": "Returns every issue the filters match as one CSV or JSON file, with no paging. Takes the same filters and sort as List issues, plus `format`: `csv` (the default) or `json`. One export holds up to 50,000 issues; `X-Ility-Truncated` says when more matched.",
+        "description": "Returns every issue the filters match as one CSV or JSON file, with no paging. Takes the same filters and sort as List issues, plus `format`: `csv` (the default) or `json`. One export holds up to 20,000 issues; `X-Ility-Truncated` says when more matched. Limited to 10 exports a minute per workspace.",
         "parameters": [
           {
             "schema": {
@@ -3152,6 +3152,13 @@
               "null"
             ]
           },
+          "assignee_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
           "labels": {
             "type": "array",
             "items": {
@@ -3209,6 +3216,7 @@
           "embed_origin",
           "on_priority_page",
           "assignee",
+          "assignee_id",
           "labels",
           "comment_count",
           "external_url",

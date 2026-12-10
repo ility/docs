@@ -20,7 +20,7 @@ A few things to know:
 - On Free, closed issues follow the same history window as the list. See [Plans and usage](/billing/plans-and-usage).
 - Anyone who can see the list can export it, including viewers. A person with [client access](/team/client-access) exports only the surfaces they can see.
 
-One export holds up to 50,000 issues. If a filter matches more, Ility saves the first 50,000 and says so. Narrow the filters to export the rest.
+One export holds up to 20,000 issues. If a filter matches more, Ility saves the first 20,000 and says so. Narrow the filters to export the rest. A workspace can run 10 exports a minute.
 
 ## What's in the file
 
@@ -39,7 +39,7 @@ Each row is one issue. The CSV columns and the JSON fields have the same names, 
 | `example_page_url`, `example_selector` | The page and element where it was most recently found |
 | `embed_origin` | The embedded frame it appears in, such as a video player, if any |
 | `on_priority_page` | `true` when it appears on a priority page |
-| `assignee` | The name of the person it's assigned to |
+| `assignee`, `assignee_id` | The name and user ID of the person it's assigned to |
 | `labels` | Its [labels](/issues/labels), by name |
 | `comment_count` | How many comments it has |
 | `external_url` | The GitHub, Asana, or other ticket it's linked to |
@@ -71,4 +71,4 @@ curl -H "Authorization: Bearer $ILITY_API_KEY" \
   -o issues.csv
 ```
 
-The response headers say what the file holds: `X-Ility-Total` is how many issues matched, `X-Ility-Exported` how many the file has, and `X-Ility-Truncated` is `true` when it holds only part of them. Using the API needs a plan with API access. See [API keys](/api/api-keys).
+The response headers say what the file holds: `X-Ility-Total` is how many issues matched, `X-Ility-Exported` how many the file has, and `X-Ility-Truncated` is `true` when it holds only part of them. More than 10 exports a minute returns `429`. Using the API needs a plan with API access. See [API keys](/api/api-keys).
