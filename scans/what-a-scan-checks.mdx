@@ -30,6 +30,10 @@ The **Automated coverage** card on a surface's **Overview** shows how much of th
 - **WCAG criteria evaluated**: the share of success criteria in your target that at least one automated check covers.
 - **Passed**, **Failed**, and **Needs review**: how the individual checks came out. A check needs review when the engine found something it can't judge on its own, such as text over a background image.
 
+## Keyboard and reflow checks
+
+A second engine can press Tab through each page and narrow it to 320 pixels, to check reflow, focus indicators, keyboard traps, and focus order. It runs only on surfaces where you turn it on. See [Keyboard and reflow checks](/scans/keyboard-and-reflow-checks).
+
 ## What automation can't catch
 
 Automated testing finds a large share of common accessibility problems, but not all of them. Many WCAG criteria need a person to judge, for example whether alt text actually describes the image or whether the reading order makes sense. A clean scan means no automated check failed. It doesn't on its own mean a site conforms to WCAG.

@@ -106,6 +106,7 @@
             "pages": [
               "scans/run-a-scan",
               "scans/what-a-scan-checks",
+              "scans/keyboard-and-reflow-checks",
               "scans/documents",
               "scans/ilitybot"
             ]
