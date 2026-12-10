@@ -84,7 +84,7 @@ Ility only adds event types and fields. It doesn't rename or remove them, so ign
 - `issue.status` is the status this event moved the issue to: `open`, `resolved`, `wont_fix`, or `false_positive`.
 - `previous_status` is `null` for `issue.opened`.
 - `source` is `system` when a scan or an import made the change, and `user` when a person or their assistant did.
-- `scan_run_id` is the scan that made the change, or `null`.
+- `scan_run_id` is the scan run that made the change, or `null`. It matches an `id` in the `runs` of a scan event.
 - `page_url` is one page the issue is on.
 
 The `issue` fields have the same names as in the [API reference](/api/overview).
@@ -97,13 +97,11 @@ Ility sends one request for each issue. The first scan of a large site can open 
 {
   "workspace_id": "22222222-2222-4222-8222-222222222222",
   "scan": {
-    "id": "c7a1d2e3-4f5a-4b6c-8d7e-9f0a1b2c3d55",
     "scan_request_id": "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a66",
     "domain_id": "9d2f4c1b-7e5a-4c3d-9b1a-6f0e8d7c5b44",
     "domain_slug": "example-com",
     "domain_name": "https://example.com/",
     "surface_id": "33333333-3333-4333-8333-333333333333",
-    "engine_slug": "axe-core",
     "scope": "domain",
     "status": "complete",
     "trigger_source": "manual",
@@ -114,14 +112,34 @@ Ility sends one request for each issue. The first scan of a large site can open 
     "error": null,
     "started_at": "2026-12-10T15:00:00.000Z",
     "completed_at": "2026-12-10T15:04:05.000Z",
-    "app_url": "https://app.ilitylabs.com/…"
+    "app_url": "https://app.ilitylabs.com/…",
+    "runs": [
+      {
+        "id": "c7a1d2e3-4f5a-4b6c-8d7e-9f0a1b2c3d55",
+        "engine_slug": "axe-core",
+        "status": "complete",
+        "pages_scanned": 42,
+        "pages_failed": 0,
+        "issues_found": 17,
+        "quality_warnings": [],
+        "error": null,
+        "started_at": "2026-12-10T15:00:00.000Z",
+        "completed_at": "2026-12-10T15:04:05.000Z",
+        "app_url": "https://app.ilitylabs.com/…"
+      }
+    ]
   }
 }
 ```
 
-For `scan.failed`, `status` is `failed` and `error` says why.
+Ility sends one scan event for each scan, after every part of it has ended. A scan that runs more than one engine still sends one event, with one entry in `runs` for each engine.
 
-Ility sends one scan event for each engine a scan runs. If your workspace runs more than one engine, you get one `scan.completed` for each, with the same `scan_request_id` and a different `engine_slug`.
+- `scan_request_id` identifies the scan.
+- `pages_scanned`, `pages_failed`, and `issues_found` are totals across `runs`.
+- Each entry in `runs` has its own counts and status. Its `id` is the ID that `GET /v1/scans/{id}` takes, and the `scan_run_id` of an issue event.
+- `scan.completed` means at least one engine produced results. `status` is `complete`, and an engine that failed shows `failed` in its own entry.
+- `scan.failed` means no engine produced results. `status` is `failed` and `error` says why.
+- A scan that you cancel sends no event.
 
 ### Report events
 
