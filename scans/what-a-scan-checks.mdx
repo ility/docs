@@ -5,7 +5,7 @@ description: "Which rules run, how they map to WCAG, and what automated coverage
 
 ## The engine
 
-Ility scans each page in a real Chromium browser, so it sees the page as your visitors do, after scripts have run. The checks themselves come from [axe-core](https://github.com/dequelabs/axe-core), the open-source accessibility engine from Deque Systems.
+Ility scans each page in a real Chromium browser, so it sees the page as your visitors do, after scripts have run. The accessibility checks come from [axe-core](https://github.com/dequelabs/axe-core), the open-source accessibility engine from Deque Systems. The optional [HTML checks](#html-checks) come from Ility's own rule engine.
 
 ## Which rules run
 
@@ -16,7 +16,7 @@ Every scan runs two kinds of rules.
     Rules mapped to a WCAG success criterion at or below the surface's [conformance target](/surfaces/surface-settings). With a **WCAG 2.1 AA** target, that is every rule for a level A or AA criterion in WCAG 2.0 or 2.1.
   </Card>
   <Card title="Best-practice rules" icon="lightbulb">
-    Rules that improve accessibility but don't map to a WCAG criterion, such as having exactly one main landmark. They run on every scan, whatever the target. Their issues are labeled best practice and don't count against your WCAG conformance.
+    Rules that improve accessibility but don't map to a WCAG criterion, such as having exactly one main landmark. They run on every scan, whatever the target, except the [HTML checks](#html-checks) below. Their issues are labeled best practice and don't count against your WCAG conformance.
   </Card>
 </CardGroup>
 
@@ -26,16 +26,20 @@ Ility only runs stable rules. Rules the engine marks as experimental or deprecat
 
 A workspace can also have its pages' HTML checked during each scan. HTML checks are off by default, and Ility Labs turns them on for a workspace.
 
-With HTML checks on, every page a scan tests is also checked for problems in its markup:
+With HTML checks on, every HTML page a scan tests is also checked for problems in its markup:
 
-- **In the rendered page**: an `id` used more than once, an attribute that points at an `id` that isn't on the page, and obsolete elements and attributes.
-- **In the HTML your server sent**: a missing or outdated doctype, a tag that is never closed, an attribute written twice on one element, a block element inside a paragraph, and broken character references. Browsers repair these silently, so they don't show in the rendered page.
+- **In the rendered page**: an `id` used more than once, an empty `id` or one with a space in it, an attribute that points at an `id` that isn't on the page, obsolete elements and attributes, elements that don't exist in HTML, more than one `<title>`, and elements nested where HTML doesn't allow them, such as a button inside a link.
+- **In the HTML your server sent**: a missing or outdated doctype, no declared character encoding, a tag that is never closed, a closing tag with nothing to close, an attribute written twice on one element, malformed tags, and broken character references. Browsers repair these silently, so they don't show in the rendered page.
 
-HTML issues appear with your other issues and work the same way: you can assign them, re-check them, and mark them **Won't fix**. They are labeled best practice. They don't map to a WCAG criterion, so they don't count against your WCAG conformance or change your accessibility score.
+PDFs and other documents get no HTML checks. A page larger than 5 MB, or one not served as HTML, is checked in the rendered page only.
 
-When an HTML problem is also an accessibility failure, such as an `aria-controls` attribute that points at nothing, you get one issue for it, the accessibility one.
+HTML issues appear with your other issues: you can assign them, re-check them, and mark them **Won't fix**. They are labeled **Best practice**. They don't map to a WCAG criterion, so they don't count against your WCAG conformance or change your accessibility score. See [WCAG issues and best practices](/issues/understanding-issues). An issue found in the HTML your server sent shows the line of source it came from. It has no selector or screenshot, because the browser has already repaired that part of the page.
+
+When the accessibility checks fail the same element for the same problem, such as an `aria-controls` attribute that points at nothing, you get one issue for it, the accessibility one. Otherwise the HTML issue appears on its own.
 
 HTML checks use the page the scan already loaded. They don't add requests to your site, and they don't use more of your plan's scanned URLs.
+
+If HTML checks are turned off again, the HTML issues already found stay open. Close them with **Won't fix** if you no longer want them listed.
 
 ## Automated coverage
 
