@@ -89,6 +89,8 @@ Ility only adds event types and fields. It doesn't rename or remove them, so ign
 
 The `issue` fields have the same names as in the [API reference](/api/overview).
 
+Ility sends one request for each issue. The first scan of a large site can open thousands of issues, so make sure an endpoint that receives `issue.opened` can take that many requests.
+
 ### Scan events
 
 ```json
@@ -118,6 +120,8 @@ The `issue` fields have the same names as in the [API reference](/api/overview).
 ```
 
 For `scan.failed`, `status` is `failed` and `error` says why.
+
+Ility sends one scan event for each engine a scan runs. If your workspace runs more than one engine, you get one `scan.completed` for each, with the same `scan_request_id` and a different `engine_slug`.
 
 ### Report events
 
@@ -165,6 +169,8 @@ Choose **Rotate secret** on an endpoint to get a new signing secret. It's shown 
 
 For 24 hours, Ility signs each request with both the old and the new secret, and sends one `v1` value for each. Update your endpoint during that time and you won't miss an event.
 
+Ility keeps only one old secret. If you rotate again within the 24 hours, the first secret stops working right away.
+
 If the old secret leaked, select **Stop the old secret now**. Your endpoint then rejects events until it has the new secret.
 
 ## Retries
@@ -174,6 +180,8 @@ Answer with a `2xx` status within 10 seconds. Do slow work after you answer.
 Ility tries again when your endpoint doesn't answer in time, or answers `408`, `425`, `429`, or a `5xx` status. It waits 1 minute, then 5 minutes, 15 minutes, 1 hour, 2 hours, 4 hours, and 8 hours, for up to 8 attempts over about 15 hours. Each attempt has a new `t` and signature, and the same `Ility-Event-Id`.
 
 Any other status, such as `400` or `404`, isn't retried.
+
+While your endpoint is failing, Ility sends it one event at a time until one gets through. Retries stop if you turn the endpoint off, remove an event type from it, or move to a plan without webhooks.
 
 Events usually arrive within a minute of the change. They can arrive out of order, and in rare cases more than once, so use `id` to ignore repeats.
 
@@ -188,6 +196,6 @@ Fix the endpoint, then choose **Turn on**. You can also choose **Turn off** your
 
 ## Test and troubleshoot
 
-Choose **Send test** to send a sample event of a type the endpoint receives. Ility tells you whether it arrived.
+Choose **Send test** to send a sample event of a type the endpoint receives. Ility tells you whether it arrived. A test isn't retried, and it doesn't count toward turning an endpoint off.
 
 Choose **Deliveries** to see the last events sent to an endpoint, with each one's status, number of attempts, and error. Ility keeps deliveries for 30 days.
