@@ -14,7 +14,8 @@ Only a workspace owner can set up, publish, or unpublish a public page. Members 
 ## Before you start
 
 - You need to show that the site is yours, by adding a DNS record, a file, or a meta tag. See [Confirm ownership](#confirm-ownership).
-- The surface can't have a [scan login](/surfaces/scan-behind-a-login). Scans behind a login can include pages the public can't open, so Ility won't publish them.
+- The surface can't have a [scan login](/surfaces/scan-behind-a-login), now or in the past. Scans behind a login can include pages the public can't open, and those results stay after you remove the login. To publish a site you've scanned behind a login, add it as a new surface without a scan login and publish that one.
+- Every issue on the surface has to be on the site you're publishing. If the surface has issues on pages of another site, **Public page** names the sites. Remove those pages first. Pages on the `www` version of your site count as the same site. Pages on its subdomains count only when you confirm ownership with a DNS record.
 - Only one workspace can publish a page for a site.
 
 ## Confirm ownership
@@ -37,8 +38,7 @@ Some sites are run by a community, and no one person can add a record for a tool
 
 ## Choose what the page links to
 
-- **Repository**: the address of the project's repository, starting with `https://`. The public page links to it so contributors can help. With a GitHub repository, each issue also gets a link that opens a new GitHub issue, already filled in.
-- **Let search engines list this page**: off by default. While it's off, the page asks search engines not to list it. Anyone with the address can still read it.
+**Repository**: the address of the project's repository, starting with `https://`. The public page links to it so contributors can help. With a GitHub repository, each issue also gets a link that opens a new GitHub issue, already filled in.
 
 ## Publish
 
@@ -57,7 +57,11 @@ The address of the page is shown under **Publish**.
 | Issues that have been fixed | Issues marked **Won't fix** or **False positive** |
 | A fix prompt for each open issue | Scan settings |
 
-For an issue found in a manual review, the page shows the rule and the pages affected, but not the reviewer's own notes.
+A reviewer's own notes are never on the page. For an issue found only in a manual review, the page shows the rule and the pages affected, without an example element.
+
+Page addresses are shown without anything after a `?` or `#`.
+
+Public pages ask search engines not to list them. Anyone with the address can still read one.
 
 Every public page says that automated testing finds only some accessibility problems. A short list of issues doesn't mean a site is fully accessible.
 
@@ -69,4 +73,6 @@ When the page is published, **Public page** shows Markdown for a badge. Add it t
 
 Under **Public page**, choose **Unpublish**. The page comes down within a minute, and the badge stops showing within a few minutes. You can publish again at any time.
 
-The page also stops showing if you archive or delete the surface, or add a scan login.
+The page also stops showing if you archive or delete the surface, add a scan login, or add a page from another site that has issues. **Public page** says when a published page isn't being shown, and why.
+
+If a site with a public page is no longer yours, unpublish the page. If you now run a site that someone else published, contact Ility Labs.
