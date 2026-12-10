@@ -1,0 +1,74 @@
+---
+title: "Export issues"
+description: "Download your issues as a CSV file for a spreadsheet or as JSON for a script, on every plan."
+---
+
+Your issues are yours to take anywhere. Export downloads every issue an issue list shows, as a CSV file for Excel, Numbers, or Google Sheets, or as JSON for a script. Export is on every plan, including Free.
+
+## Export an issue list
+
+1. Open a surface's **Issues** tab, or the workspace **Issues** page.
+2. Set the filters, search, and sort you want. The export matches them.
+3. Choose **Export**, then **CSV (spreadsheet)** or **JSON**.
+
+The file holds every issue that matches, not only the page on screen. Ility says how many issues it saved, such as "Saved 37 issues as ility-issues-acme-com-2026-12-10.csv."
+
+A few things to know:
+
+- Like the list, the export holds open issues unless you choose another status.
+- On the **Rules** or **Pages** view, the export holds the issues behind those rows, one row per issue.
+- On Free, closed issues follow the same history window as the list. See [Plans and usage](/billing/plans-and-usage).
+- Anyone who can see the list can export it, including viewers. A person with [client access](/team/client-access) exports only the surfaces they can see.
+
+One export holds up to 50,000 issues. If a filter matches more, Ility saves the first 50,000 and says so. Narrow the filters to export the rest.
+
+## What's in the file
+
+Each row is one issue. The CSV columns and the JSON fields have the same names, in the same order.
+
+| Field | What it holds |
+| --- | --- |
+| `number` | The issue's number on its site, such as `12` for #12 |
+| `rule_id`, `rule_name`, `rule_description` | The rule that found the issue |
+| `severity` | `critical`, `serious`, `moderate`, or `minor` |
+| `status` | `open`, `resolved`, `wont_fix`, or `false_positive` |
+| `wcag_criteria` | WCAG success criteria, such as `1.4.3` |
+| `issue_type` | `wcag`, or `best_practice` when no criterion applies |
+| `site`, `domain_slug` | The site's address and its short name |
+| `page_count`, `instance_count` | How many pages and places it appears on |
+| `example_page_url`, `example_selector` | The page and element where it was most recently found |
+| `embed_origin` | The embedded frame it appears in, such as a video player, if any |
+| `on_priority_page` | `true` when it appears on a priority page |
+| `assignee` | The name of the person it's assigned to |
+| `labels` | Its [labels](/issues/labels), by name |
+| `comment_count` | How many comments it has |
+| `external_url` | The GitHub, Asana, or other ticket it's linked to |
+| `first_seen_at`, `last_seen_at` | When a scan first and last found it |
+| `closed_at` | When it was resolved or closed. Empty while it's open. |
+| `app_url` | A link to the issue in Ility |
+| `id` | The issue's ID |
+
+Times are in UTC, in ISO 8601 format, such as `2026-12-10T14:30:00.000Z`.
+
+### CSV
+
+The CSV file opens directly in Excel with its characters intact. It's UTF-8 with a byte order mark.
+
+- A cell with more than one value, such as `wcag_criteria` or `labels`, separates them with semicolons.
+- A cell that would start with `=`, `+`, `-`, or `@` starts with an apostrophe instead. Text from scanned pages can look like a spreadsheet formula, and the apostrophe stops your spreadsheet from running it.
+
+### JSON
+
+The JSON file is an object with `exported_at`, `total` (how many issues matched), `truncated` (`true` when there were more than one export holds), and `items`, one per issue. Values keep their types: numbers, `true` or `false`, lists, and `null` for an empty field.
+
+## Export through the API
+
+`GET /v1/issues/export` returns the same file. It takes the filters and sort of [List issues](/api-reference/issues/list-issues), plus `format=csv` (the default) or `format=json`. It has no paging: one response holds every match.
+
+```bash
+curl -H "Authorization: Bearer $ILITY_API_KEY" \
+  "https://app.ilitylabs.com/v1/issues/export?format=csv&severity=critical" \
+  -o issues.csv
+```
+
+The response headers say what the file holds: `X-Ility-Total` is how many issues matched, `X-Ility-Exported` how many the file has, and `X-Ility-Truncated` is `true` when it holds only part of them. Using the API needs a plan with API access. See [API keys](/api/api-keys).
