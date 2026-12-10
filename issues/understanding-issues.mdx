@@ -37,6 +37,8 @@ When [mobile viewport testing](/scans/what-a-scan-checks#mobile-and-desktop-view
 
 An issue found at both viewports has no badge. Neither does an issue that hasn't been tested at both.
 
+Ility only says **Desktop only** when it could test the element at the mobile viewport. If the phone layout hides the element, for example a link inside a collapsed menu, the issue has no badge, because the problem may still be there when someone opens the menu.
+
 The issue's page repeats the badge and gives the two viewport sizes. For a mobile-only issue, the picture of the failing element comes from the mobile layout. The fix prompt and any work item you push to GitHub or Asana say which viewport the issue belongs to.
 
 With the API, each issue has a `viewport` field: `mobile`, `desktop`, `both`, or `null` when it hasn't been tested at both. Pass `viewport` as a query parameter to filter a list of issues.
