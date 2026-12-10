@@ -1,0 +1,72 @@
+---
+title: "Publish a public page"
+description: "Show a site's accessibility issues to anyone, without an account. Made for open-source projects and teams that work in the open."
+---
+
+A public page shows one surface's open issues, the evidence for each, and what has been fixed, at an address anyone can read without signing in. Contributors who aren't members of your workspace can see what needs fixing and help.
+
+A public page is different from a [share link for a report](/reports/share-a-report). A share link sends one scan's report to the people you give the link to. A public page is always current, and its address is easy to guess: `https://app.ilitylabs.com/p/` followed by your site's host, such as `/p/example.org`.
+
+<Note>
+Only a workspace owner can set up, publish, or unpublish a public page. Members and viewers can see whether a surface has one.
+</Note>
+
+## Before you start
+
+- You need to show that the site is yours, by adding a DNS record, a file, or a meta tag. See [Confirm ownership](#confirm-ownership).
+- The surface can't have a [scan login](/surfaces/scan-behind-a-login). Scans behind a login can include pages the public can't open, so Ility won't publish them.
+- Only one workspace can publish a page for a site.
+
+## Confirm ownership
+
+1. Open the surface and choose **Settings**.
+2. Under **Public page**, choose **Start setup**.
+3. Do one of these. Any one is enough.
+   - **DNS record.** Add a TXT record with the name and value shown.
+   - **File.** Serve a text file with the content shown at `/.well-known/ility-site-verification.txt` on your site.
+   - **Meta tag.** Add the tag shown inside the `<head>` of your home page.
+4. Choose **Check now**.
+
+A new DNS record can take a few minutes to show up. If Ility can't find it yet, wait and choose **Check now** again.
+
+You can remove the record, file, or tag once ownership is confirmed.
+
+### If you can't change the site's DNS or files
+
+Some sites are run by a community, and no one person can add a record for a tool. Contact Ility Labs and say who has agreed to a public page. Ility Labs can then approve the page for that site.
+
+## Choose what the page links to
+
+- **Repository**: the address of the project's repository, starting with `https://`. The public page links to it so contributors can help. With a GitHub repository, each issue also gets a link that opens a new GitHub issue, already filled in.
+- **Let search engines list this page**: off by default. While it's off, the page asks search engines not to list it. Anyone with the address can still read it.
+
+## Publish
+
+1. Choose **Publish public page**.
+2. Read what will become public, then choose **Publish**.
+
+The address of the page is shown under **Publish**.
+
+## What the public can see
+
+| On the page | Not on the page |
+| --- | --- |
+| How many issues are open, by severity | Members, assignees, and who did what |
+| Each open issue: its rule, WCAG criteria, an example element with its HTML, and the pages affected | Comments and labels |
+| How the number of open issues has changed over the last 90 days | Linked tickets |
+| Issues that have been fixed | Issues marked **Won't fix** or **False positive** |
+| A fix prompt for each open issue | Scan settings |
+
+For an issue found in a manual review, the page shows the rule and the pages affected, but not the reviewer's own notes.
+
+Every public page says that automated testing finds only some accessibility problems. A short list of issues doesn't mean a site is fully accessible.
+
+## Add a badge to your README
+
+When the page is published, **Public page** shows Markdown for a badge. Add it to your project's README. The badge reads "accessibility results: public" and links to the public page. It doesn't show a count or a result.
+
+## Unpublish
+
+Under **Public page**, choose **Unpublish**. The page comes down within a minute, and the badge stops showing within a few minutes. You can publish again at any time.
+
+The page also stops showing if you archive or delete the surface, or add a scan login.
