@@ -124,7 +124,8 @@
             "pages": [
               "reports/scan-reports",
               "reports/share-a-report",
-              "reports/evidence-packets"
+              "reports/evidence-packets",
+              "reports/accessibility-statement"
             ]
           },
           {
