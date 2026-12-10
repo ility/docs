@@ -22,6 +22,21 @@ Every scan runs two kinds of rules.
 
 Ility only runs stable rules. Rules the engine marks as experimental or deprecated are left out, so every finding is one you can defend in an audit.
 
+## HTML checks
+
+A workspace can also have its pages' HTML checked during each scan. HTML checks are off by default, and Ility Labs turns them on for a workspace.
+
+With HTML checks on, every page a scan tests is also checked for problems in its markup:
+
+- **In the rendered page**: an `id` used more than once, an attribute that points at an `id` that isn't on the page, and obsolete elements and attributes.
+- **In the HTML your server sent**: a missing or outdated doctype, a tag that is never closed, an attribute written twice on one element, a block element inside a paragraph, and broken character references. Browsers repair these silently, so they don't show in the rendered page.
+
+HTML issues appear with your other issues and work the same way: you can assign them, re-check them, and mark them **Won't fix**. They are labeled best practice. They don't map to a WCAG criterion, so they don't count against your WCAG conformance or change your accessibility score.
+
+When an HTML problem is also an accessibility failure, such as an `aria-controls` attribute that points at nothing, you get one issue for it, the accessibility one.
+
+HTML checks use the page the scan already loaded. They don't add requests to your site, and they don't use more of your plan's scanned URLs.
+
 ## Automated coverage
 
 The **Automated coverage** card on a surface's **Overview** shows how much of the surface and of WCAG the last scans reached:
