@@ -1,0 +1,64 @@
+---
+title: "Keyboard and reflow checks"
+description: "Checks that press Tab through each page and narrow it to 320 pixels, and the guided checks they leave for a reviewer."
+---
+
+Some accessibility checks need someone to use the page: press Tab through it, or narrow the window. Keyboard and reflow checks do that in the scan browser, on every page of a scan.
+
+What a check can prove becomes an issue. What needs a person's judgment becomes a **guided check** on the **Reviews** page, with the evidence already captured.
+
+## Turn the checks on
+
+The checks are a separate scan engine, **Ility interaction checks**. It runs only on surfaces where you select it.
+
+1. Open the surface and choose **Settings**.
+2. Under **Enabled engines**, select **Ility interaction checks**. Keep **axe-core** selected too.
+3. Choose **Save changes**, then [run a scan](/scans/run-a-scan).
+
+If **Ility interaction checks** isn't listed, the checks aren't available in your workspace yet.
+
+A scan with both engines takes longer, because each page is loaded once more and tested for up to 45 seconds. Each URL still counts once toward your scanned URLs.
+
+## What is checked
+
+| Check | WCAG | Result |
+| --- | --- | --- |
+| Content fits a 320 pixel wide screen without sideways scrolling | 1.4.10 Reflow | Issue |
+| Each control shows where keyboard focus is | 2.4.7 Focus Visible | Issue |
+| The focused control isn't hidden behind fixed content, such as a cookie banner | 2.4.11 Focus Not Obscured (Minimum) | Issue |
+| Keyboard focus can leave every control | 2.1.2 No Keyboard Trap | Issue |
+| Focus moves through the page in an order that makes sense | 2.4.3 Focus Order | Guided check |
+
+A check runs when its criterion is in the surface's [WCAG conformance target](/surfaces/surface-settings). Focus Not Obscured is new in WCAG 2.2, so it runs only with a 2.2 target.
+
+Ility reports an issue only when the browser can show the failure. For example, a missing focus indicator is reported when the page looks exactly the same with and without focus on the control. When a check can't finish, or what it sees could be fine, it reports **Needs review** and never a pass.
+
+Issues from these checks work like any other issue. Each one has a picture of the page as it failed: the control with focus, or the page at 320 pixels with the overflowing content outlined.
+
+## Guided checks
+
+A guided check is something a scan saw that a person has to judge. Focus order is the main example: Ility can see that focus jumped back up the page, but only a person can say whether that order still makes sense.
+
+Guided checks appear on the **Reviews** page. Each one shows:
+
+- What Ility saw, in a sentence.
+- The pages it was seen on. The same pattern on many pages is one guided check.
+- **Evidence**: for focus order, a picture of the page with each tab stop numbered in the order focus reached it. Every picture has a text description.
+
+To answer a guided check:
+
+- If it's a problem, choose **Review this surface** and record the finding in a manual review of one of the pages. Delivering the review completes the guided check.
+- If it's fine, choose **Dismiss**. Later scans that see the same thing don't raise it again.
+
+If a later scan no longer sees the pattern, the guided check closes on its own.
+
+The **Reviews** page is part of manual reviews. [Plans and usage](/billing/plans-and-usage) explains which plans include them.
+
+## What these checks don't cover
+
+- Menus, dialogs, and other content that only appears after a click. The checks press Tab, Shift+Tab, and Escape, and never click or submit anything.
+- Pages with more than 120 tab stops. The keyboard checks report **Needs review** for those pages.
+- Controls inside frames from another site.
+- Zoomed text, hover, and touch gestures.
+
+Passing these checks doesn't on its own mean a page meets the criteria. A person using a keyboard and a screen reader finds problems that automation can't.
