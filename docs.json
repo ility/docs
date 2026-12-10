@@ -176,6 +176,12 @@
             ]
           },
           {
+            "group": "Raycast",
+            "pages": [
+              "raycast/use-ility-in-raycast"
+            ]
+          },
+          {
             "group": "API reference",
             "openapi": "api-reference/openapi.json"
           }
