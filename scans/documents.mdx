@@ -54,3 +54,35 @@ Ility doesn't test Word, PowerPoint, or Excel files itself. Those apps have thei
 <Note>
   Ility doesn't test PDFs yet. Every PDF shows **Not tested yet**, and scans don't open PDFs. Testing PDFs against PDF/UA-1, the accessibility standard for PDF files, is in progress.
 </Note>
+
+## Repair a PDF
+
+Ility can repair a few things in a PDF and give you a repaired copy to download. The file on your site doesn't change until you replace it with the copy.
+
+A repair can:
+
+- Set the document title, and make PDF readers show the title in place of the file name.
+- Set the document language, so screen readers pronounce the text correctly.
+- Add bookmarks from the file's heading tags, when the file has two or more pages and no bookmarks of its own.
+- Set the tab order to follow the document structure on pages with links or form fields.
+
+A repair doesn't change what's on the pages. It doesn't add tags, reading order, or alternative text for images. Those still need a person, in the source document or a PDF editor.
+
+To repair a PDF:
+
+1. Open the surface, choose **Documents**, and choose the PDF's file name.
+2. Under **Repair this PDF**, enter a **Title** or a **Language** if you want to set them yourself. The language is a tag such as `en` or `es-MX`. Leave a field empty to keep the file's own value.
+3. Choose **Repair PDF**. A large file can take a few minutes.
+4. Review the result, then choose **Download repaired PDF**.
+
+The result shows:
+
+- **What changed**: each change Ility made. If the file already had everything a repair sets, nothing changes and there's no copy to download.
+- **Needs a person**: what Ility couldn't settle. For example, when the file doesn't name its language, Ility works it out from the text and asks you to check it. When the file has no tags, the result says so.
+- **PDF/UA test**: how many PDF/UA-1 rules the file failed before and after the repair, and the rules it still fails.
+
+An automated test can't check everything PDF/UA asks for, such as whether the reading order makes sense. A repaired copy that passes the test isn't proof that the file conforms.
+
+Ility won't repair a file that's password-protected, digitally signed, or larger than 50 MB. Changing a signed file would break its signature. Ility also needs to download the file without signing in.
+
+Owners and members can start a repair. Viewers can see results and download the repaired copy.
