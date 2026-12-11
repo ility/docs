@@ -26,6 +26,23 @@ Most rules map to one or more WCAG success criteria, such as **1.4.3 Contrast (M
 
 Some rules don't map to any criterion but still catch real barriers. Their issues are labeled **best practice**. They're worth fixing, but they don't count against your WCAG conformance. To see them, filter an issue list by issue type.
 
+## Mobile-only and desktop-only issues
+
+When [mobile viewport testing](/scans/what-a-scan-checks#mobile-and-desktop-viewports) is on for your workspace, each scan tests a page at a desktop viewport and at a mobile viewport. An issue found at only one of them carries a badge:
+
+| Badge | Meaning |
+| --- | --- |
+| **Mobile only** | The problem appears at the mobile viewport and not at the desktop one. Look at the styles and scripts that apply at narrow widths or on touch screens. |
+| **Desktop only** | The problem appears at the desktop viewport and not at the mobile one. Look at the styles and scripts that apply at wide widths or with a mouse. |
+
+An issue found at both viewports has no badge. Neither does an issue that hasn't been tested at both.
+
+Ility only says **Desktop only** when it could test the element at the mobile viewport. If the phone layout hides the element, for example a link inside a collapsed menu, the issue has no badge, because the problem may still be there when someone opens the menu.
+
+The issue's page repeats the badge and gives the two viewport sizes. For a mobile-only issue, the picture of the failing element comes from the mobile layout. The fix prompt and any work item you push to GitHub or Asana say which viewport the issue belongs to.
+
+With the API, each issue has a `viewport` field: `mobile`, `desktop`, `both`, or `null` when it hasn't been tested at both. Pass `viewport` as a query parameter to filter a list of issues.
+
 ## Status
 
 | Status | Meaning |

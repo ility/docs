@@ -1072,6 +1072,19 @@
             "schema": {
               "type": "string",
               "enum": [
+                "desktop",
+                "mobile",
+                "both"
+              ]
+            },
+            "required": false,
+            "name": "viewport",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
                 "true",
                 "false"
               ]
@@ -1418,6 +1431,19 @@
             },
             "required": false,
             "name": "source",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "desktop",
+                "mobile",
+                "both"
+              ]
+            },
+            "required": false,
+            "name": "viewport",
             "in": "query"
           },
           {
@@ -2765,6 +2791,16 @@
               "null"
             ]
           },
+          "viewport": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IssueViewport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "on_priority_page": {
             "type": "boolean"
           },
@@ -2826,6 +2862,7 @@
           "page_count",
           "representative_instance",
           "embed_origin",
+          "viewport",
           "on_priority_page",
           "first_seen_at",
           "last_seen_at",
@@ -2994,6 +3031,16 @@
               "null"
             ]
           },
+          "viewport": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IssueViewport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "rule": {
             "$ref": "#/components/schemas/IssueRule"
           },
@@ -3053,6 +3100,7 @@
           "instance_count",
           "page_count",
           "embed_origin",
+          "viewport",
           "rule",
           "representative_instance",
           "labels",
@@ -3343,6 +3391,16 @@
               "null"
             ]
           },
+          "viewport": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IssueViewport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "dom_context": {
             "type": [
               "object",
@@ -3416,6 +3474,7 @@
           "page_url",
           "selector",
           "frame_origin",
+          "viewport",
           "dom_context",
           "latest_help_text",
           "first_seen_at",
@@ -3567,6 +3626,14 @@
           "id",
           "url",
           "created_at"
+        ]
+      },
+      "IssueViewport": {
+        "type": "string",
+        "enum": [
+          "desktop",
+          "mobile",
+          "both"
         ]
       },
       "IssueWcagCriterion": {
