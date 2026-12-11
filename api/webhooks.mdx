@@ -1,0 +1,219 @@
+---
+title: "Webhooks"
+description: "Have Ility send a signed request to your own endpoint when a scan finishes, an issue changes, or a client opens a shared report."
+---
+
+A webhook is a request Ility sends to an address you choose when something happens in your workspace. Use webhooks to start a workflow in a tool such as Zapier, Make, or n8n, or to keep your own system up to date without polling the API.
+
+<Note>
+Webhooks are part of the Pro plan (see [Plans and usage](/billing/plans-and-usage)), and only workspace owners can manage them. API keys can't add or change endpoints.
+</Note>
+
+## Add an endpoint
+
+1. Go to **Settings**, then **Integrations**.
+2. Under **Webhooks**, choose **Add endpoint**.
+3. Give it a **Name**, and enter its **Address**. The address must start with `https://`.
+4. Under **Events**, select the events you want.
+5. Choose **Add endpoint**, then copy the signing secret. It's shown only once.
+
+A workspace can have up to 10 endpoints. After you add an endpoint, Ility shows only the host of its address.
+
+Enter the address your endpoint answers at, not one that redirects to a different host.
+
+## Events
+
+| Event | Sent when |
+| --- | --- |
+| `scan.completed` | A scan finished and at least one page produced results. |
+| `scan.failed` | A scan ended without results. |
+| `issue.opened` | A scan, an import, or a manual review found a new issue. |
+| `issue.resolved` | An issue was resolved, by a scan that no longer finds it or by a person. |
+| `issue.reopened` | A closed issue is open again. |
+| `issue.dismissed` | An issue was marked **Won't fix** or **False positive**. |
+| `report.viewed` | Someone opened a shared scan report. |
+
+Every request is a JSON `POST` with the same outer shape:
+
+```json
+{
+  "id": "0a4c7f0e-5d0e-4a39-9f0a-3f1f6c1f2b11",
+  "type": "issue.resolved",
+  "test": false,
+  "created_at": "2026-12-10T15:04:05.000Z",
+  "data": {}
+}
+```
+
+- `id` identifies the event. It's the same on every retry and on every endpoint, so you can ignore an event you've already handled.
+- `test` is `true` for an event sent with **Send test**. Its `data` is sample data.
+- `data` depends on the event type.
+
+Ility only adds event types and fields. It doesn't rename or remove them, so ignore fields you don't know.
+
+### Issue events
+
+```json
+{
+  "workspace_id": "22222222-2222-4222-8222-222222222222",
+  "issue": {
+    "id": "5b1e0c9a-6a3e-4b0f-8a58-0d4e7f1c2a33",
+    "number": 128,
+    "status": "resolved",
+    "severity": "serious",
+    "rule_id": "axe-core:image-alt",
+    "rule_name": "Images must have alternative text",
+    "wcag_criteria": ["1.1.1"],
+    "domain_id": "9d2f4c1b-7e5a-4c3d-9b1a-6f0e8d7c5b44",
+    "domain_slug": "example-com",
+    "domain_name": "https://example.com/",
+    "surface_id": "33333333-3333-4333-8333-333333333333",
+    "instance_count": 3,
+    "page_count": 2,
+    "page_url": "https://example.com/about",
+    "first_seen_at": "2026-12-01T09:00:00.000Z",
+    "last_seen_at": "2026-12-10T15:04:05.000Z",
+    "app_url": "https://app.ilitylabs.com/…"
+  },
+  "previous_status": "open",
+  "source": "system",
+  "scan_run_id": "c7a1d2e3-4f5a-4b6c-8d7e-9f0a1b2c3d55"
+}
+```
+
+- `issue.status` is the status this event moved the issue to: `open`, `resolved`, `wont_fix`, or `false_positive`.
+- `previous_status` is `null` for `issue.opened`.
+- `source` is `system` when a scan or an import made the change, and `user` when a person or their assistant did.
+- `scan_run_id` is the scan run that made the change, or `null`. It matches an `id` in the `runs` of a scan event.
+- `page_url` is one page the issue is on.
+
+The `issue` fields have the same names as in the [API reference](/api/overview).
+
+Ility sends one request for each issue. The first scan of a large site can open thousands of issues, so make sure an endpoint that receives `issue.opened` can take that many requests.
+
+### Scan events
+
+```json
+{
+  "workspace_id": "22222222-2222-4222-8222-222222222222",
+  "scan": {
+    "scan_request_id": "e1f2a3b4-c5d6-4e7f-8a9b-0c1d2e3f4a66",
+    "domain_id": "9d2f4c1b-7e5a-4c3d-9b1a-6f0e8d7c5b44",
+    "domain_slug": "example-com",
+    "domain_name": "https://example.com/",
+    "surface_id": "33333333-3333-4333-8333-333333333333",
+    "scope": "domain",
+    "status": "complete",
+    "trigger_source": "manual",
+    "pages_scanned": 42,
+    "pages_failed": 0,
+    "issues_found": 17,
+    "quality_warnings": [],
+    "error": null,
+    "started_at": "2026-12-10T15:00:00.000Z",
+    "completed_at": "2026-12-10T15:04:05.000Z",
+    "app_url": "https://app.ilitylabs.com/…",
+    "runs": [
+      {
+        "id": "c7a1d2e3-4f5a-4b6c-8d7e-9f0a1b2c3d55",
+        "engine_slug": "axe-core",
+        "status": "complete",
+        "pages_scanned": 42,
+        "pages_failed": 0,
+        "issues_found": 17,
+        "quality_warnings": [],
+        "error": null,
+        "started_at": "2026-12-10T15:00:00.000Z",
+        "completed_at": "2026-12-10T15:04:05.000Z",
+        "app_url": "https://app.ilitylabs.com/…"
+      }
+    ]
+  }
+}
+```
+
+Ility sends one scan event for each scan, after every part of it has ended. A scan that runs more than one engine still sends one event, with one entry in `runs` for each engine.
+
+- `scan_request_id` identifies the scan.
+- `pages_scanned`, `pages_failed`, and `issues_found` are totals across `runs`.
+- Each entry in `runs` has its own counts and status. Its `id` is the ID that `GET /v1/scans/{id}` takes, and the `scan_run_id` of an issue event.
+- `scan.completed` means at least one engine produced results. `status` is `complete`, and an engine that failed or was canceled shows that status in its own entry.
+- `scan.failed` means no engine produced results. `status` is `failed` and `error` says why.
+- A scan whose every engine was canceled sends no event.
+
+### Report events
+
+`report.viewed` carries the fields described in [Share a report](/reports/share-a-report#webhook-payload).
+
+## Check the signature
+
+Each request carries these headers:
+
+| Header | Value |
+| --- | --- |
+| `Ility-Signature` | `t=<unix seconds>,v1=<hex signature>` |
+| `Ility-Event-Id` | The event's `id` |
+| `Ility-Event-Type` | The event's `type` |
+| `Ility-Delivery-Id` | This delivery to your endpoint. It's the same on a retry. |
+
+To check that a request came from Ility:
+
+1. Read `t` and every `v1` value from `Ility-Signature`.
+2. Compute the HMAC-SHA256 of `<t>.<raw request body>`, using your whole signing secret as the key, including its `whsec_` prefix. Use the body exactly as it arrived, before you parse it.
+3. Accept the request if your result matches any `v1` value. Compare in constant time.
+4. Reject the request if `t` is more than 5 minutes from your own clock. This stops someone from replaying a request they captured.
+
+```javascript
+import { createHmac, timingSafeEqual } from 'node:crypto';
+
+export function isFromIlity(rawBody, signatureHeader, secret) {
+  const parts = signatureHeader.split(',').map((part) => part.split('='));
+  const t = parts.find(([key]) => key === 't')?.[1];
+  const signatures = parts.filter(([key]) => key === 'v1').map(([, value]) => value);
+  if (!t || signatures.length === 0) return false;
+  if (Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+
+  const expected = createHmac('sha256', secret).update(`${t}.${rawBody}`).digest();
+  return signatures.some((signature) => {
+    const given = Buffer.from(signature, 'hex');
+    return given.length === expected.length && timingSafeEqual(given, expected);
+  });
+}
+```
+
+## Rotate the signing secret
+
+Choose **Rotate secret** on an endpoint to get a new signing secret. It's shown only once.
+
+For 24 hours, Ility signs each request with both the old and the new secret, and sends one `v1` value for each. Update your endpoint during that time and you won't miss an event.
+
+Ility keeps only one old secret. If you rotate again within the 24 hours, the first secret stops working right away.
+
+If the old secret leaked, select **Stop the old secret now**. Your endpoint then rejects events until it has the new secret.
+
+## Retries
+
+Answer with a `2xx` status within 10 seconds. Do slow work after you answer.
+
+Ility tries again when your endpoint doesn't answer in time, or answers `408`, `425`, `429`, or a `5xx` status. It waits 1 minute, then 5 minutes, 15 minutes, 1 hour, 2 hours, 4 hours, and 8 hours, for up to 8 attempts over about 15 hours. Each attempt has a new `t` and signature, and the same `Ility-Event-Id`.
+
+Any other status, such as `400` or `404`, isn't retried.
+
+While your endpoint is failing, Ility sends it one event at a time until one gets through. Retries stop if you turn the endpoint off, remove an event type from it, or move to a plan without webhooks.
+
+Events usually arrive within a minute of the change. They can arrive out of order, and in rare cases more than once, so use `id` to ignore repeats.
+
+## When Ility turns an endpoint off
+
+Ility turns an endpoint off and emails the workspace's owners when:
+
+- The endpoint answers `410 Gone`.
+- Every delivery to it has failed for three days.
+
+Fix the endpoint, then choose **Turn on**. You can also choose **Turn off** yourself to pause an endpoint. Events that happen while an endpoint is off aren't sent later.
+
+## Test and troubleshoot
+
+Choose **Send test** to send a sample event of a type the endpoint receives. Ility tells you whether it arrived. A test isn't retried, and it doesn't count toward turning an endpoint off.
+
+Choose **Deliveries** to see the last events sent to an endpoint, with each one's status, number of attempts, and error. Ility keeps deliveries for 30 days.
