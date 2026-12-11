@@ -1,0 +1,100 @@
+---
+title: "Ility for Raycast"
+description: "Scan pages, work through issues, and confirm fixes from Raycast."
+---
+
+The Ility extension for [Raycast](https://www.raycast.com) puts your workspace behind a keyboard shortcut. Scan the page you're looking at, search issues, copy a fix prompt for your coding assistant, and re-check an issue after the fix ships.
+
+The extension is open source and works on macOS.
+
+## Set it up
+
+You need a workspace API key. Only workspace owners can create one, and the workspace's plan must include API keys. See [API keys](/api/api-keys).
+
+<Steps>
+  <Step title="Install the extension">
+    In Raycast, open the **Store** command, search for **Ility**, and choose **Install Extension**.
+  </Step>
+  <Step title="Create a key">
+    In Ility, go to **Settings**, then the **API keys** tab. Enter a **Key name**, such as "Raycast", and choose **Create key**. Then choose **Copy key**. Ility shows the full key once.
+  </Step>
+  <Step title="Paste the key">
+    Run any Ility command in Raycast. Paste the key into **API Key** when Raycast asks for it.
+  </Step>
+</Steps>
+
+The key works in one workspace. It acts on behalf of the owner who created it, at most with a member's access. **My Issues** lists that owner's issues, and changes appear under their name, whoever uses the key. Create a separate key for each place you use one, so that you can revoke one without breaking the others.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| **Scan Page** | Scans one page and lists its open issues. |
+| **Search Issues** | Searches issues across your surfaces. Filter by severity, status, or surface. |
+| **My Issues** | Lists the open issues assigned to the person who created the key. |
+| **Search Surfaces** | Lists your surfaces with their open issues and last scan. |
+| **Open Issues Menu Bar** | Shows your open issue count in the menu bar. |
+
+### Scan a page
+
+Run **Scan Page** and type the page's address after the command name. Ility scans the page, then lists its open issues with the most severe first.
+
+If you don't type an address, the extension offers one it found:
+
+- The active tab in your browser, if you use the [Raycast browser extension](https://www.raycast.com/browser-extension).
+- An address you copied, if it starts with `https://` or `http://`.
+
+Nothing is sent to Ility until you press Return.
+
+The page must belong to one of your surfaces. If Ility doesn't track the page yet, choose **Add Page and Scan** to add it to its surface.
+
+<Note>
+  Starting a scan with an API key needs a plan that includes API triggers, and every scan counts toward the workspace's scanned URLs for the month. Without API triggers, or when the month's scanned URLs are used up, **Scan Page** shows the results from the page's last scan. See [Plans and usage](/billing/plans-and-usage).
+</Note>
+
+### Work on an issue
+
+Select an issue in **Search Issues**, **My Issues**, or **Scan Page**, and open the action panel:
+
+| Action | What it does |
+| --- | --- |
+| **Show Details** | Shows why the issue matters, how to fix it, an example, and the WCAG criteria it fails. |
+| **Open in Ility** | Opens the issue in the app. |
+| **Copy Fix Prompt** | Copies a prompt for your coding assistant, with the failing markup and guidance. |
+| **Re-Check Issue** | Scans each page where the issue is still open, to confirm a fix. Raycast asks you to confirm first, because each page counts toward the month's scanned URLs. |
+| **Set Status…** | Marks the issue **Open**, **Resolved**, **Won't fix**, or **False positive**. |
+| **Assign to…** | Assigns the issue to an owner or member, or removes the assignee. |
+| **Set Labels…** | Adds or removes a label. |
+
+### See your surfaces
+
+**Search Surfaces** lists each surface with its open issue count and when it was last scanned. From a surface you can choose **Show Open Issues**, **Open in Ility**, or **Run Scan**, which scans every active page after you confirm.
+
+### Keep the count in your menu bar
+
+Run **Open Issues Menu Bar** once to add your open issue count to the menu bar. It refreshes every 10 minutes.
+
+When a scan finishes with more open issues than before, a dot appears beside the count and the surface is listed under **New Since the Last Scan**. Select the surface to open it in Ility and clear the notice.
+
+## Ask Raycast AI
+
+If you use Raycast AI, mention `@ility` to ask about your workspace in plain language:
+
+- "What are the worst open issues on my sites?"
+- "What's broken on `https://example.com/pricing`?"
+- "Give me the fix prompt for the color contrast issue."
+
+Raycast AI can also start a scan, re-check an issue, and change an issue's status. It asks you to confirm each of these first, and shows the issue, page, or surface it's about to act on.
+
+When you use Raycast AI, the details it reads, such as issue titles, page addresses, failing markup, and assignee names, go to the AI model you chose in Raycast.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| "Ility didn't accept the API key" | The key is wrong or was revoked. Open the extension's preferences in Raycast and paste a new key. |
+| "No surface in this workspace matches that URL" | The page's website isn't a surface in the key's workspace. [Add the surface](/surfaces/add-a-surface) in Ility first. |
+| "Starting scans with an API key needs a plan that includes API triggers" | A workspace owner can change the plan on the **Billing** page. You can still search and update issues. |
+| "This workspace has used its scanned URLs for the month" | Wait for the count to reset, or ask a workspace owner to add URLs on the **Billing** page. |
+
+Automated checks find some accessibility problems, not all of them. A page with no open issues still needs manual testing.
