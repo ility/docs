@@ -35,7 +35,7 @@ A scan moves through these statuses:
 
 | Status | Meaning |
 | --- | --- |
-| Queued | Waiting for a free slot on the scanner. |
+| Queued | Waiting for a free slot on the scanner. Scans of up to 10 pages, such as rescanning a page or re-checking an issue, have a slot of their own, so they don't wait behind a full-site scan. |
 | Running | Pages are being scanned. |
 | Paused | Stopped by someone on your team. It keeps its place and can be resumed. |
 | Complete | Every page has a result. Some pages may still have failed (see below). |
