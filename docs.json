@@ -98,7 +98,8 @@
             "pages": [
               "surfaces/add-a-surface",
               "surfaces/surface-settings",
-              "surfaces/scan-behind-a-login"
+              "surfaces/scan-behind-a-login",
+              "surfaces/public-page"
             ]
           },
           {
