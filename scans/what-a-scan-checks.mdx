@@ -35,6 +35,8 @@ PDFs and other documents get no HTML checks. A page larger than 5 MB, or one not
 
 HTML issues appear with your other issues: you can assign them, re-check them, and mark them **Won't fix**. They are labeled **Best practice**. They don't map to a WCAG criterion, so they don't count against your WCAG conformance or change your accessibility score. See [WCAG issues and best practices](/issues/understanding-issues). An issue found in the HTML your server sent shows the line of source it came from. It has no selector or screenshot, because the browser has already repaired that part of the page.
 
+Each HTML issue says what is wrong on that element and what to change, for example: "The align attribute is obsolete on `<p>`. Use the CSS text-align property instead." On an HTML issue, **How to fix it** comes first, above **Why it matters**.
+
 When the accessibility checks fail the same element for the same problem, such as an `aria-controls` attribute that points at nothing, you get one issue for it, the accessibility one. Otherwise the HTML issue appears on its own.
 
 HTML checks use the page the scan already loaded. They don't add requests to your site, and they don't use more of your plan's scanned URLs.
