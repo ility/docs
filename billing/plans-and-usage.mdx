@@ -55,6 +55,22 @@ These never count:
 
 Usage resets on the first day of each month, UTC. Owners get an email when the workspace has used 75%, 90%, and 100% of its URLs for the month.
 
+### See your usage
+
+Choose **Usage** in the sidebar. The page shows the month so far:
+
+- How many scanned URLs you've used, and how many are left.
+- **Where your URLs come from**: your plan, extra URL blocks, URLs Ility added, and your overage budget, with what's used and left of each. Usage draws on them in that order.
+- An estimate of what the scheduled scans still to run before the reset would use.
+- **What used your URLs**, by how the scan started: by a person, on a schedule, through the API and MCP server, or as the first scan of a new surface.
+- **Past months**, with each month's total, its limit, and any extra URLs bought under your overage budget.
+
+Owners also see usage for each surface, and **Scans that used URLs**: every scan in a month, with the URLs it counted when it started, the URLs returned when it finished, and what it used. Choose another **Month** to see any of the last 12 months.
+
+A scan counts its URLs when it starts. While it runs, the list shows **Scan running**, and the URLs it never tested come back when it finishes.
+
+A member limited to specific surfaces doesn't have **Usage** in the sidebar. If they open the page, they see only the total and where the URLs come from. See [client access](/team/client-access).
+
 ### When the month's URLs run out
 
 Unless overages are on, new scans wait until the reset, and automatic scans pause. Re-checking a single issue still works for a few URLs past the limit, so you can confirm a fix. Through the API, a scan that needs more URLs than are left fails with `402` and `reason: "scan_allowance_reached"`.
@@ -67,7 +83,7 @@ To keep scanning, an owner can do one of these on the **Billing** page:
 
 ## Change your plan
 
-Choose **Billing** in the sidebar. Only owners can change the plan. Anyone else who opens the page sees that a workspace owner manages plan changes. The **Billing and usage** page shows the current plan, how many URLs each surface used this month, and the overage setting.
+Choose **Billing** in the sidebar. Only owners can change the plan. Anyone else who opens the page sees that a workspace owner manages plan changes. The **Billing and usage** page shows the current plan, this month's scanned URLs, and the overage setting. For the detail, choose **See what used your URLs**, which opens the [**Usage** page](#see-your-usage).
 
 - Under **Choose a plan**, pick Plus or Pro, a size, and monthly or yearly billing, then choose **Continue to checkout**. Once you have a plan, choose **Change plan**, adjust it, then choose **Apply change**.
 - A bigger plan takes effect right away, and the difference is invoiced now. A smaller plan takes effect at renewal.

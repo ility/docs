@@ -9,6 +9,10 @@ rss: true
 
   Ility can now send a signed request to your own endpoint when a scan finishes, an issue is opened, resolved, reopened, or dismissed, or a client opens a shared report. Each endpoint has its own signing secret that you can rotate, failed deliveries are retried for about 15 hours, and you can send a test event and read recent deliveries. Workspace owners add endpoints under **Settings**, then **Integrations**. See [Webhooks](/api/webhooks).
 
+  ## A Usage page for scanned URLs
+
+  The new **Usage** page shows how many scanned URLs your workspace has used this month and how many are left. It breaks the total down by where the URLs come from: your plan, extra URL blocks, URLs Ility added, and your overage budget. It also estimates what your remaining scheduled scans would use, and lists past months. Owners see usage for each surface and for each scan. See [See your usage](/billing/plans-and-usage#see-your-usage).
+
   ## Export issues as CSV or JSON
 
   Choose **Export** on a surface's **Issues** tab or the workspace **Issues** page to download every issue the list's filters match, as a CSV file for a spreadsheet or as JSON. Export is on every plan, including Free, and the API has it too. See [Export issues](/issues/export-issues).
