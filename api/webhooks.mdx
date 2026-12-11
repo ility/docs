@@ -6,7 +6,7 @@ description: "Have Ility send a signed request to your own endpoint when a scan 
 A webhook is a request Ility sends to an address you choose when something happens in your workspace. Use webhooks to start a workflow in a tool such as Zapier, Make, or n8n, or to keep your own system up to date without polling the API.
 
 <Note>
-Webhooks depend on your plan (see [Plans and usage](/billing/plans-and-usage)), and only workspace owners can manage them. API keys can't add or change endpoints.
+Webhooks are part of the Pro plan (see [Plans and usage](/billing/plans-and-usage)), and only workspace owners can manage them. API keys can't add or change endpoints.
 </Note>
 
 ## Add an endpoint
@@ -137,9 +137,9 @@ Ility sends one scan event for each scan, after every part of it has ended. A sc
 - `scan_request_id` identifies the scan.
 - `pages_scanned`, `pages_failed`, and `issues_found` are totals across `runs`.
 - Each entry in `runs` has its own counts and status. Its `id` is the ID that `GET /v1/scans/{id}` takes, and the `scan_run_id` of an issue event.
-- `scan.completed` means at least one engine produced results. `status` is `complete`, and an engine that failed shows `failed` in its own entry.
+- `scan.completed` means at least one engine produced results. `status` is `complete`, and an engine that failed or was canceled shows that status in its own entry.
 - `scan.failed` means no engine produced results. `status` is `failed` and `error` says why.
-- A scan that you cancel sends no event.
+- A scan whose every engine was canceled sends no event.
 
 ### Report events
 
