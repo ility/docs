@@ -40,7 +40,11 @@ When your plan doesn't include something, Ility says which plan does. Through th
 
 ## The Pro trial
 
-Every new workspace starts with a free 14-day trial of Pro. You don't need a card to start it. A banner at the top of the app counts down the days that are left.
+Every new workspace starts with a free 14-day trial of Pro for one surface. You don't need a card to start it. A banner at the top of the app counts down the days that are left.
+
+To add a second surface during the trial, an owner chooses a plan on the **Billing** page. The plan starts right away, and the rest of the trial stays free. Your first charge is when the trial ends, or two days after you choose the plan if less time is left. The **Billing** page shows the date, and owners get an email three days before it. If you cancel before the first charge, you pay nothing.
+
+Through the API, adding or restoring a second surface during the trial fails with `403`. The error has `reason: "surface_allowance_reached"`, `source: "trial"`, and the trial's end in `trial_ends_at`.
 
 When the trial ends, the workspace moves to Free unless an owner chooses a plan. The **Billing** page recommends a plan based on how the workspace used its trial. Your surfaces, scans, and issues are kept.
 
