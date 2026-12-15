@@ -26,8 +26,8 @@ The Chrome version can change. Match on `IlityBot` rather than the whole string.
 IlityBot reads your site's `robots.txt` and follows it.
 
 - **Which group applies.** A group that names `IlityBot` takes priority over the `*` group. Without one, IlityBot follows the `*` group. The match ignores case and any `/1.0` version.
-- **How rules match.** Rules follow [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309). `*` matches any run of characters and a `$` at the end ties a rule to the end of the URL, so `Disallow: /*.pdf$` skips every PDF. When several rules match, the longest one wins. When an `Allow` and a `Disallow` rule are the same length, `Allow` wins.
-- **Directories.** A rule ending in `/` also covers the same path without the slash: `Disallow: /private/` skips `/private` too.
+- **How rules match.** Rules follow [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309). `*` matches any run of characters and a `$` at the end ties a rule to the end of the URL, so `Disallow: /*.pdf$` skips every URL that ends in `.pdf`. Rules match case-sensitively. When several rules match, the longest one wins. When an `Allow` and a `Disallow` rule are the same length, `Allow` wins.
+- **Directories.** A rule ending in `/`, with no `*` or `$`, also covers the same path without the slash: `Disallow: /private/` skips `/private` too, and `Allow: /blog/` opens `/blog`.
 - **Crawl-delay.** IlityBot honors `Crawl-delay` from the group that applies. It always waits at least 1 second between requests. A delay longer than 10 seconds is capped at 10 seconds.
 
 For example, this file keeps IlityBot out of `/admin/` and slows it to one request every 2 seconds, without changing the rules for other bots:
@@ -47,9 +47,9 @@ Crawl-delay: 2
 
 ### Turn robots.txt off for a surface
 
-If you're allowed to test a site that blocks crawlers, such as a staging site, open the surface's settings and turn off **Respect robots.txt** under **Crawl & scheduling**. Crawls of that surface then ignore `robots.txt`, including sitemaps listed only there.
+If you're allowed to test a site that blocks crawlers, such as a staging site, open the surface, choose **Settings**, and turn off **Respect robots.txt** under **Crawl & scheduling**. See [Surface settings](/surfaces/surface-settings#crawl-and-scheduling). New crawls and availability checks for that surface then ignore `robots.txt`, including sitemaps listed only there.
 
-robots.txt only affects which pages a crawl finds. Pages Ility already has keep being scanned, and scanning a single page doesn't read `robots.txt`.
+`robots.txt` decides which pages a crawl finds and which pages availability checks visit. Pages Ility already has keep being scanned, and scanning a single page doesn't read `robots.txt`.
 
 ## Verify requests with Web Bot Auth
 
