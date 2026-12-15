@@ -778,6 +778,83 @@
         "description": "Lists scan runs across the workspace, newest first. Filter by `status` (`active` means queued, running, or paused) or by domain slug."
       }
     },
+    "/v1/activity": {
+      "get": {
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "active",
+                "complete",
+                "failed",
+                "canceled"
+              ]
+            },
+            "required": false,
+            "name": "status",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": false,
+            "name": "domain",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "required": false,
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Scans"
+        ],
+        "summary": "List activity",
+        "description": "Lists scan runs and crawls across the workspace in one list, newest first. Each item has a `kind` of `scan` or `crawl` and the same fields as List scans returns for a scan. Filter by `status` (`active` means queued, running, or paused) or by domain slug. Paginate with `page` and `limit`; `total` counts every match."
+      }
+    },
     "/v1/scans/{id}": {
       "get": {
         "parameters": [
@@ -1066,6 +1143,19 @@
             },
             "required": false,
             "name": "source",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "desktop",
+                "mobile",
+                "both"
+              ]
+            },
+            "required": false,
+            "name": "viewport",
             "in": "query"
           },
           {
@@ -1418,6 +1508,19 @@
             },
             "required": false,
             "name": "source",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "desktop",
+                "mobile",
+                "both"
+              ]
+            },
+            "required": false,
+            "name": "viewport",
             "in": "query"
           },
           {
@@ -2124,6 +2227,203 @@
           "done_through"
         ]
       },
+      "ActivityItem": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "scan"
+                ]
+              },
+              "scan": {
+                "$ref": "#/components/schemas/ScanRunListItem"
+              }
+            },
+            "required": [
+              "kind",
+              "scan"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "crawl"
+                ]
+              },
+              "crawl": {
+                "$ref": "#/components/schemas/CrawlJobListItem"
+              }
+            },
+            "required": [
+              "kind",
+              "crawl"
+            ]
+          }
+        ]
+      },
+      "ActivityListResponse": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityItem"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ]
+      },
+      "CrawlJob": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "domain_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "trigger_source": {
+            "type": "string"
+          },
+          "triggered_by_user_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sitemap_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "config_snapshot": {
+            "type": "object",
+            "additionalProperties": {}
+          },
+          "pages_discovered": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "started_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "completed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "cancel_requested_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "workspace_id",
+          "domain_id",
+          "status",
+          "source",
+          "trigger_source",
+          "triggered_by_user_id",
+          "sitemap_url",
+          "config_snapshot",
+          "pages_discovered",
+          "error",
+          "started_at",
+          "completed_at",
+          "cancel_requested_at",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "CrawlJobListItem": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CrawlJob"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "domain_slug": {
+                "type": "string"
+              },
+              "domain_name": {
+                "type": "string"
+              },
+              "group_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              },
+              "surface_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uuid"
+              }
+            },
+            "required": [
+              "domain_slug",
+              "domain_name",
+              "group_id",
+              "surface_id"
+            ]
+          }
+        ]
+      },
       "CreateScansRequest": {
         "type": "object",
         "properties": {
@@ -2765,6 +3065,16 @@
               "null"
             ]
           },
+          "viewport": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IssueViewport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "on_priority_page": {
             "type": "boolean"
           },
@@ -2826,6 +3136,7 @@
           "page_count",
           "representative_instance",
           "embed_origin",
+          "viewport",
           "on_priority_page",
           "first_seen_at",
           "last_seen_at",
@@ -2994,6 +3305,16 @@
               "null"
             ]
           },
+          "viewport": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IssueViewport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "rule": {
             "$ref": "#/components/schemas/IssueRule"
           },
@@ -3053,6 +3374,7 @@
           "instance_count",
           "page_count",
           "embed_origin",
+          "viewport",
           "rule",
           "representative_instance",
           "labels",
@@ -3343,6 +3665,16 @@
               "null"
             ]
           },
+          "viewport": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IssueViewport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "dom_context": {
             "type": [
               "object",
@@ -3416,6 +3748,7 @@
           "page_url",
           "selector",
           "frame_origin",
+          "viewport",
           "dom_context",
           "latest_help_text",
           "first_seen_at",
@@ -3567,6 +3900,14 @@
           "id",
           "url",
           "created_at"
+        ]
+      },
+      "IssueViewport": {
+        "type": "string",
+        "enum": [
+          "desktop",
+          "mobile",
+          "both"
         ]
       },
       "IssueWcagCriterion": {

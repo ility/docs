@@ -89,6 +89,12 @@ OPERATIONS = {
         "List scans",
         "Lists scan runs across the workspace, newest first. Filter by `status` (`active` means queued, running, or paused) or by domain slug.",
     ),
+    ("/v1/activity", "get"): (
+        "Scans",
+        "List activity",
+        "Lists scan runs and crawls across the workspace in one list, newest first. Each item has a `kind` of `scan` or `crawl` and the same fields as List scans returns for a scan. "
+        "Filter by `status` (`active` means queued, running, or paused) or by domain slug. Paginate with `page` and `limit`; `total` counts every match.",
+    ),
     ("/v1/scans/{id}", "get"): (
         "Scans",
         "Get a scan",
