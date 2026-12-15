@@ -132,7 +132,8 @@
             "group": "Team",
             "pages": [
               "team/members-and-roles",
-              "team/client-access"
+              "team/client-access",
+              "team/email-notifications"
             ]
           },
           {
