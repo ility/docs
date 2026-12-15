@@ -92,8 +92,11 @@ OPERATIONS = {
     ("/v1/activity", "get"): (
         "Scans",
         "List activity",
-        "Lists scan runs and crawls across the workspace in one list, newest first. Each item has a `kind` of `scan` or `crawl` and the same fields as List scans returns for a scan. "
-        "Filter by `status` (`active` means queued, running, or paused) or by domain slug. Paginate with `page` and `limit`; `total` counts every match.",
+        "Lists scan runs and crawls across the workspace in one list, newest first. Each item has a `kind` of `scan` or `crawl`, and the run itself under the key of the same name: "
+        "a scan in the shape List scans returns, a crawl as a crawl job. "
+        "Filter by `status` (`active` means not yet finished: queued, running, or paused for a scan; queued or running for a crawl) or by domain slug. "
+        "Scans older than your plan's history window are left out. "
+        "Paginate with `page` and `limit` (default 50, up to 100); `total` counts every match.",
     ),
     ("/v1/scans/{id}", "get"): (
         "Scans",
