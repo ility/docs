@@ -21,6 +21,12 @@ Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/12
 
 The Chrome version can change. Match on `IlityBot` rather than the whole string.
 
+When a scan also tests the mobile viewport, the second request for each page sends a mobile Chrome string with the same token:
+
+```text
+Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36 (compatible; IlityBot/1.0; +https://ilitylabs.com/bot)
+```
+
 ## robots.txt
 
 IlityBot reads your site's `robots.txt` and follows it.
