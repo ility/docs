@@ -133,7 +133,8 @@
             "pages": [
               "team/members-and-roles",
               "team/client-access",
-              "team/email-notifications"
+              "team/email-notifications",
+              "team/beta-features"
             ]
           },
           {
