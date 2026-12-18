@@ -1,0 +1,47 @@
+---
+title: "Beta features"
+description: "Turn on features that are still in development for your whole workspace, and turn them off at any time."
+---
+
+Some Ility features are tried out in beta before every workspace gets them. When your workspace can try one, a workspace owner turns it on under **Settings → Beta features**.
+
+A beta feature can change, slow scans down, or get a result wrong while it's tuned. Each one says what to expect before you turn it on.
+
+## Who sees the tab
+
+The **Beta features** tab, marked with a flask, shows only when your workspace can try at least one beta feature. Ility Labs chooses which workspaces can try each one.
+
+- **Owners** turn beta features on and off.
+- **Members** and **viewers** see which beta features are on, who turned each one on, and when.
+- Members with [access to some surfaces](/team/client-access) don't see the tab.
+
+## Turn a beta feature on
+
+1. Go to **Settings → Beta features**.
+2. Read **Before you turn it on** for the feature.
+3. Switch on **Use in this workspace**.
+
+A beta feature is one setting for the whole workspace. Once it's on, it applies to every member and every surface. The page confirms the change, and the feature's status line shows who turned it on and when.
+
+## Turn a beta feature off
+
+Switch off **Use in this workspace**. Later scans stop using the feature. Issues it already found stay open until you resolve them.
+
+If your workspace can no longer try a feature, Ility turns it off for you, the same way.
+
+## Send feedback
+
+Each beta feature has a feedback button beside its name. Choose it to send feedback about that feature. To send feedback about beta features in general, choose **Send feedback about beta features** at the end of the page.
+
+## Interaction checks
+
+Interaction checks are the first beta feature. Ility presses Tab through each page and narrows it to phone width, the way a keyboard user or someone zoomed in would. It files issues for keyboard traps, focus you can't see, focus hidden behind sticky content, and pages that scroll sideways at 320 pixels.
+
+Before you turn them on:
+
+- Results on real sites are new, so a result can be wrong. If one is, mark it a false positive and send feedback.
+- Scans take longer, because each page loads a second time for these checks. A scan still counts each URL once, so your usage doesn't change.
+- Pressing Tab can open menus or link previews, as it does for a keyboard user. Ility never clicks, presses Enter, or submits a form.
+- Some results need a person to judge them. Those go to the review queue in manual reviews. If your plan doesn't include manual reviews, you see only the failures Ility can prove, as issues.
+
+While interaction checks are on, they run on every surface. They don't appear under a surface's **Enabled engines**.
