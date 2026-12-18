@@ -117,7 +117,8 @@
               "issues/understanding-issues",
               "issues/working-with-issues",
               "issues/track-time-in-harvest",
-              "issues/labels"
+              "issues/labels",
+          "issues/export-issues"
             ]
           },
           {
@@ -132,7 +133,9 @@
             "group": "Team",
             "pages": [
               "team/members-and-roles",
-              "team/client-access"
+              "team/client-access",
+              "team/email-notifications",
+              "team/beta-features"
             ]
           },
           {
@@ -164,7 +167,8 @@
             "pages": [
               "api/overview",
               "api/api-keys",
-              "api/trigger-a-scan"
+              "api/trigger-a-scan",
+              "api/webhooks"
             ]
           },
           {
