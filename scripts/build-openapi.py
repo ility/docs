@@ -89,6 +89,15 @@ OPERATIONS = {
         "List scans",
         "Lists scan runs across the workspace, newest first. Filter by `status` (`active` means queued, running, or paused) or by domain slug.",
     ),
+    ("/v1/activity", "get"): (
+        "Scans",
+        "List activity",
+        "Lists scan runs and crawls across the workspace in one list, newest first. Each item has a `kind` of `scan` or `crawl`, and the run itself under the key of the same name: "
+        "a scan in the shape List scans returns, a crawl as a crawl job. "
+        "Filter by `status` (`active` means not yet finished: queued, running, or paused for a scan; queued or running for a crawl) or by domain slug. "
+        "Scans older than your plan's history window are left out. "
+        "Paginate with `page` and `limit` (default 50, up to 100); `total` counts every match.",
+    ),
     ("/v1/scans/{id}", "get"): (
         "Scans",
         "Get a scan",
@@ -103,6 +112,11 @@ OPERATIONS = {
         "Issues",
         "List issues",
         "Lists issues across the workspace. Without a `status` filter, only open issues are returned. Paginate with `page` and `limit`; `total` counts every match.",
+    ),
+    ("/v1/issues/export", "get"): (
+        "Issues",
+        "Export issues",
+        "Returns every issue the filters match as one CSV or JSON file, with no paging. Takes the same filters and sort as List issues, plus `format`: `csv` (the default) or `json`. One export holds up to 20,000 issues; `X-Ility-Truncated` says when more matched. Limited to 10 exports a minute per workspace.",
     ),
     ("/v1/issues/{id}", "get"): (
         "Issues",
