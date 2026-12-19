@@ -1,0 +1,88 @@
+---
+title: "Import surfaces from a CSV"
+description: "Add many surfaces at once from a spreadsheet, with one row per site."
+---
+
+When you have a long list of sites, add them from a CSV instead of one at a time. Ility checks every row and shows you what it will add before anything changes.
+
+<Note>
+  Importing from a CSV is available to some workspaces while we test it. If you don't see **Import from CSV**, your workspace doesn't have it yet.
+</Note>
+
+## Import a file
+
+<Steps>
+  <Step title="Open the import">
+    In the sidebar, choose **Surfaces**, then **Import from CSV**. Only workspace owners and members with access to every surface can import.
+  </Step>
+  <Step title="Start from the template">
+    Choose **Download the template**. It has every column and one example row. Fill in one row per site. Only `base_url` is required.
+  </Step>
+  <Step title="Choose your file">
+    Under **CSV file**, pick your file. It can hold up to 1,000 rows and 900 KB. Ility checks it straight away. Nothing is added yet.
+  </Step>
+  <Step title="Read the preview">
+    Each row shows **Ready**, **Error**, or **Over your surface limit**. A row with an error says which column is wrong and why. To fix rows, edit your file and choose it again, or choose **Download rows with errors** to get just those rows back with an `error` column.
+  </Step>
+  <Step title="Import">
+    Choose **Import**, which says how many surfaces it adds, such as **Import 350 surfaces**. Ility adds every ready row at once. If something changed in the workspace since the preview, such as someone adding one of the same sites, nothing is added and Ility shows a new preview to check.
+  </Step>
+</Steps>
+
+## Columns
+
+Leave a cell blank to get the same default as **Add surface**. Column names aren't case-sensitive, and their order doesn't matter. A column name Ility doesn't know stops the whole file, so a typo doesn't go unnoticed.
+
+| Column | What to enter | Blank means |
+| --- | --- | --- |
+| `base_url` | The address Ility starts from, such as `example.edu`. Required. | — |
+| `name` | A name your team will recognize. | The URL shows. |
+| `group` | The group to file the surface under. See [Groups](#groups). | No group. |
+| `pages` | The pages to scan, separated by `\|`. Each must be under the base URL. | No pages listed. |
+| `find_pages` | `discover`, `sitemap`, or `none`. | `none` when `pages` is filled, otherwise `discover`. |
+| `max_pages` | The most pages the crawl may find, 1 to 10,000. | The crawl's usual limit. |
+| `wcag_target` | `2.0-A` through `2.2-AAA`. | `2.2-AA` |
+| `environment` | A label such as `production` or `staging`. | No label. |
+| `engines` | Engine names separated by `\|`, such as `axe-core`. | The workspace's engines. |
+| `schedule` | `off`, `monthly`, `weekly`, or `daily`. Your plan sets the most frequent choice. | `off` |
+| `first_scan` | The date of the first scheduled scan, as `YYYY-MM-DD`, up to a year ahead. | Spread out for you. See below. |
+| `respect_robots` | `true` or `false` (`yes` and `no` work too). | `true` |
+| `include_query_params` | `true` or `false`. | `false` |
+| `render_wait_selector` | A CSS selector to wait for before reading each page. | Wait for visible text. |
+| `render_wait_seconds` | The longest wait, 1 to 30 seconds. | 10 seconds. |
+| `availability_checks` | `true` or `false`. Runs only on plans that include it. | `true` |
+
+See [Surface settings](/surfaces/surface-settings) for what each setting does. You can change any of them after the import.
+
+### Rows Ility can't import
+
+- A site that's already a surface in your workspace, even an archived one.
+- The same site twice in the file. The second row is the error.
+- A value outside what its column allows, such as a schedule more frequent than your plan includes.
+
+## Groups
+
+The `group` column files each surface under a group by name. Capital letters and spaces at either end don't matter.
+
+- If a group with that name exists, the surface goes there.
+- If none does, Ility creates the group once, however many rows use it. The preview lists new groups.
+- If two groups share the name, the row is an error. Rename one of the groups and choose the file again.
+
+## Your surface limit
+
+The preview counts the surfaces your plan includes. Rows past the limit show **Over your surface limit**, in file order, and aren't imported. The import never stops partway through. To add more, see [Plans and usage](/billing/plans-and-usage).
+
+The preview also warns you when the scheduled scans would use more scanned URLs a month than your plan includes.
+
+## Pages and crawls
+
+- When you fill in `pages`, Ility adds exactly those pages and doesn't crawl the site. Scheduled scans cover those pages.
+- Otherwise, Ility starts a crawl for each surface, as **Add surface** does. Crawls run one after another, so a large import can take a while to map. The preview warns you when an import starts more than 50.
+
+## When scheduled scans start
+
+If you import many surfaces with a schedule, Ility spreads their first scans out so they don't all run at once. Monthly surfaces are spread over 30 days, weekly ones over 7 days, and daily ones over 24 hours. Each later scan follows its own first one, so the spacing holds. Surfaces in different groups take turns, so every group's results arrive steadily.
+
+To pick the day yourself, fill in `first_scan`. That scan starts at 06:00 UTC on the date you enter.
+
+The preview shows when first scans run. Each surface's settings show its first scan date until it has run.
