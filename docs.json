@@ -195,6 +195,10 @@
       "destination": "https://ilitylabs.com/changelog"
     },
     {
+      "source": "/changelog/rss.xml",
+      "destination": "https://ilitylabs.com/changelog/rss.xml"
+    },
+    {
       "source": "/issues/accessibility-score",
       "destination": "/issues/understanding-issues"
     },

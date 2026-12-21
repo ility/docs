@@ -8,6 +8,9 @@ Mintlify at [docs.ilitylabs.com](https://docs.ilitylabs.com). Every push to `mai
 - The product lives in a separate repository, `ility/ility`. Ground every claim
   in that code: the UI copy in `apps/web`, the API in `apps/api`, and the specs
   in `docs/specs`. Don't document a feature from memory or from a plan.
+- The changelog lives on ilitylabs.com: `src/content/changelog/` in `ility/ilitylabs`, see
+  its `CONTENT.md`. Don't add a changelog page here; put a shipped change's entry in an
+  ilitylabs PR, and keep the docs PR to the how-to pages.
 - `api-reference/openapi.json` is generated. Don't edit it by hand. Run
   `python3 scripts/build-openapi.py <path to ility>/apps/api/openapi.json`, and
   change the curated list of operations in that script.
