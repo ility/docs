@@ -11,7 +11,7 @@ There are several ways to start a scan, depending on what you want to check.
 
 | To scan | Do this |
 | --- | --- |
-| Every active page on a surface | Open the surface and choose **Run scan** at the top right. |
+| Every active page on a surface | Open the surface and choose **Run scan** at the top right. Before a surface's first full scan, once the crawl has finished, the summary on its **Overview** also offers **Run full scan**, which starts the same scan. |
 | Only pages that have never been scanned | On the surface's **Overview**, choose **Scan N unscanned pages** in the **Automated coverage** card. |
 | One page, or a handful | In **Crawled URLs**, choose **Rescan** on a page, or select pages and rescan them together. |
 | Only the pages where one issue appears | Open the issue and choose **Re-check**. See [Working with issues](/issues/working-with-issues). |
@@ -29,13 +29,13 @@ If scheduled scanning is turned on for a surface, Ility also scans it automatica
 While a scan runs, the surface header shows how many pages are done. Results appear as each page finishes, so you don't have to wait for the whole scan.
 
 - **Scans** in the sidebar lists every scan in the workspace, newest first. Filter it by status, and open a scan to see each page's result.
-- **Activity** shows scans and crawls as they happen across all your surfaces.
+- **Activity** lists every scan and crawl across your surfaces, newest first. Filter it by status. It shows 50 at a time: use **Next** and **Previous** below the list to move between pages, and **Show** to choose 25, 50, or 100.
 
 A scan moves through these statuses:
 
 | Status | Meaning |
 | --- | --- |
-| Queued | Waiting for a free slot on the scanner. |
+| Queued | Waiting for a free slot on the scanner. Scans of up to 10 pages, such as rescanning a page or re-checking an issue, have a slot of their own, so they don't wait behind a full-site scan. |
 | Running | Pages are being scanned. |
 | Paused | Stopped by someone on your team. It keeps its place and can be resumed. |
 | Complete | Every page has a result. Some pages may still have failed (see below). |

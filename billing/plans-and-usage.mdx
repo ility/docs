@@ -20,6 +20,7 @@ Each plan includes everything in the plan before it.
 | --- | :---: | :---: | :---: |
 | Find pages, scan, triage issues, copy fix prompts, and use the [browser extension](/extension/install) | Yes | Yes | Yes |
 | Read results through the [MCP server](/mcp/overview) | Yes | Yes | Yes |
+| [Export issues](/issues/export-issues) as CSV or JSON | Yes | Yes | Yes |
 | Read results through the [API](/api/overview) | No | Yes | Yes |
 | Most frequent [scheduled scan](/surfaces/surface-settings#crawl-and-scheduling) | Monthly | Weekly | Weekly |
 | [Availability checks](/surfaces/surface-settings#crawl-and-scheduling) | No | Yes | Yes |
@@ -31,6 +32,7 @@ Each plan includes everything in the plan before it.
 | [Login form](/surfaces/scan-behind-a-login) scan logins | No | No | Yes |
 | Manual review sessions | No | No | Yes |
 | Ask a reviewer to confirm a fix | No | No | Yes |
+| [Webhooks](/api/webhooks) | No | No | Yes |
 
 Pro allows more API keys than Plus. Free workspaces have room for fewer people than paid plans. The [pricing page](https://ilitylabs.com/pricing) has the details.
 
@@ -38,7 +40,11 @@ When your plan doesn't include something, Ility says which plan does. Through th
 
 ## The Pro trial
 
-Every new workspace starts with a free 14-day trial of Pro. You don't need a card to start it. A banner at the top of the app counts down the days that are left.
+Every new workspace starts with a free 14-day trial of Pro for one surface. You don't need a card to start it. A banner at the top of the app counts down the days that are left.
+
+To add a second surface during the trial, an owner chooses a plan on the **Billing** page. The plan starts right away, and the rest of the trial stays free. Your first charge is when the trial ends, or two days after you choose the plan if less time is left. The **Billing** page shows the date, and owners get an email three days before it. If you cancel before the first charge, you pay nothing.
+
+Through the API, adding or restoring a second surface during the trial fails with `403`. The error has `reason: "surface_allowance_reached"`, `source: "trial"`, and the trial's end in `trial_ends_at`.
 
 When the trial ends, the workspace moves to Free unless an owner chooses a plan. The **Billing** page recommends a plan based on how the workspace used its trial. Your surfaces, scans, and issues are kept.
 
@@ -54,6 +60,22 @@ These never count:
 
 Usage resets on the first day of each month, UTC. Owners get an email when the workspace has used 75%, 90%, and 100% of its URLs for the month.
 
+### See your usage
+
+Choose **Usage** in the sidebar. The page shows the month so far:
+
+- How many scanned URLs you've used, and how many are left.
+- **Where your URLs come from**: your plan, extra URL blocks, URLs Ility added, and your overage budget, with what's used and left of each. Usage draws on them in that order.
+- An estimate of what the scheduled scans still to run before the reset would use.
+- **What used your URLs**, by how the scan started: by a person, on a schedule, through the API and MCP server, or as the first scan of a new surface.
+- **Past months**, with each month's total, its limit, and any extra URLs bought under your overage budget.
+
+Owners also see usage for each surface, and **Scans that used URLs**: every scan in a month, with the URLs it counted when it started, the URLs returned when it finished, and what it used. Choose another **Month** to see any of the last 12 months.
+
+A scan counts its URLs when it starts. While it runs, the list shows **Scan running**, and the URLs it never tested come back when it finishes.
+
+A member limited to specific surfaces doesn't have **Usage** in the sidebar. If they open the page, they see only the total and where the URLs come from. See [client access](/team/client-access).
+
 ### When the month's URLs run out
 
 Unless overages are on, new scans wait until the reset, and automatic scans pause. Re-checking a single issue still works for a few URLs past the limit, so you can confirm a fix. Through the API, a scan that needs more URLs than are left fails with `402` and `reason: "scan_allowance_reached"`.
@@ -61,27 +83,41 @@ Unless overages are on, new scans wait until the reset, and automatic scans paus
 To keep scanning, an owner can do one of these on the **Billing** page:
 
 - Add **Extra URL blocks** to the plan.
+- Add **Extra surfaces**. Each one adds a surface, and more scanned URLs a month with it.
 - Under **When you reach your limit**, choose **Allow overages up to a monthly budget**. Ility then buys extra URLs as you need them, up to that budget, and invoices them after the month ends. Overages are available on paid plans.
 - Change to a bigger plan or size.
 
 ## Change your plan
 
-Choose **Billing** in the sidebar. Only owners can change the plan. Anyone else who opens the page sees that a workspace owner manages plan changes. The **Billing and usage** page shows the current plan, how many URLs each surface used this month, and the overage setting.
+Choose **Billing** in the sidebar. Only owners can change the plan. Anyone else who opens the page sees that a workspace owner manages plan changes. The **Billing and usage** page shows the current plan, this month's scanned URLs, and the overage setting. For the detail, choose **See what used your URLs**, which opens the [**Usage** page](#see-your-usage).
 
 - Under **Choose a plan**, pick Plus or Pro, a size, and monthly or yearly billing, then choose **Continue to checkout**. Once you have a plan, choose **Change plan**, adjust it, then choose **Apply change**.
-- A bigger plan takes effect right away, and the difference is invoiced now. A smaller plan takes effect at renewal.
+- To add surfaces one at a time, use **Extra surfaces**. Each one adds a surface and its share of scanned URLs, on any Plus or Pro size. The form shows its price, the new total, and when you reach the most a self-serve plan holds. For more surfaces, see Enterprise below.
+- A bigger plan, or more extra surfaces, takes effect right away, and the difference is invoiced now. A smaller plan, or fewer extra surfaces, takes effect at renewal.
 - Choose **Manage payment and invoices** to update your card or download invoices.
 
 Changing plans never deletes anything. If a workspace moves to a plan without a feature, what it made stays readable. For example, existing evidence packets can still be downloaded. If it has more surfaces than its new size holds, they all keep working, but you can't add or restore a surface until you archive enough to fit. Archived surfaces keep their history.
 
 For Enterprise, email [sales+enterprise@ilitylabs.com](mailto:sales+enterprise@ilitylabs.com).
 
+### Use a promotion code
+
+A promotion code takes a discount off your plan. The code sets how much and for how long.
+
+- **When you buy a plan:** choose **Continue to checkout**, then enter the code on the checkout page. The total updates before you pay.
+- **When you already have a plan:** on the **Billing** page, choose **Add promotion code**, enter the code, then choose **Apply code**. The discount applies from your next invoice.
+
+The **Billing and usage** page shows the discount under your plan, and how long it lasts. The discount stays when you change your plan. It doesn't apply to overage invoices.
+
+A plan holds one discount at a time, and a new code doesn't replace it. **Add promotion code** doesn't show while your plan has a discount or a plan change is waiting for renewal. To cancel a waiting change, choose **Change plan**, pick your current plan again, then choose **Apply change**. Or add the code after the change takes effect.
+
+If Ility says a code isn't valid, check its spelling. A code can also have expired, been used as many times as it allows, or be for a first purchase only. After several tries that don't work, wait ten minutes before you try again.
+
 ## When a payment fails
 
 The app shows **Payment failed** at the top of every page, and owners see **Update payment**. Update the card to keep monitoring running.
 
-- After 14 days overdue, automatic scans and availability checks stop.
-- After 30 days overdue, no new scans, crawls, or re-checks can start, and no surfaces can be added.
+After 15 days overdue, automatic scans and availability checks stop. No new scans, crawls, or re-checks can start, and no surfaces can be added.
 
 Your data is kept the whole time. Everything starts again once the payment goes through.
 
