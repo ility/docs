@@ -27,7 +27,7 @@ Ility checks broken links when it crawls, not when it scans a page. **Re-check**
 The next crawl closes an issue's pages when:
 
 - The missing address answers with a page again.
-- Ility reads a linking page and the link is gone.
+- The address is still missing, and Ility reads a linking page and the link is gone.
 - For a sitemap issue, the sitemap no longer lists the address.
 
-A page the crawl doesn't reach keeps its issue open, so a crawl that stops early never closes an issue it didn't check. If a link breaks again later, its issue reopens.
+A page or address the crawl doesn't reach keeps its issue open, so a crawl that stops early never closes an issue it didn't check. A server error or timeout doesn't close an issue either. If a link breaks again later, its issue reopens.
