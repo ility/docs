@@ -17,6 +17,10 @@
   "navbar": {
     "links": [
       {
+        "label": "Changelog",
+        "href": "https://ilitylabs.com/changelog"
+      },
+      {
         "label": "Support",
         "href": "mailto:support@ilitylabs.com"
       }
@@ -35,6 +39,10 @@
           {
             "label": "Website",
             "href": "https://ilitylabs.com"
+          },
+          {
+            "label": "Changelog",
+            "href": "https://ilitylabs.com/changelog"
           },
           {
             "label": "Open Ility",
@@ -151,12 +159,6 @@
               "extension/install",
               "extension/use-the-extension"
             ]
-          },
-          {
-            "group": "Product updates",
-            "pages": [
-              "changelog"
-            ]
           }
         ]
       },
@@ -190,6 +192,14 @@
     ]
   },
   "redirects": [
+    {
+      "source": "/changelog",
+      "destination": "https://ilitylabs.com/changelog"
+    },
+    {
+      "source": "/changelog/rss.xml",
+      "destination": "https://ilitylabs.com/changelog/rss.xml"
+    },
     {
       "source": "/issues/accessibility-score",
       "destination": "/issues/understanding-issues"
