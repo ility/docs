@@ -52,9 +52,9 @@ An overlay isn't an issue. It doesn't change your issue counts or your accessibi
 - **Results can describe the changed page.** Ility tests a page after its scripts have run, so an issue can come from the overlay, or be hidden by a change it made.
 - **The site's own code stays the same.** Fix issues there, and check each fix with the overlay turned off.
 
-Ility recognizes an overlay by the address its script loads from. It can miss a product it doesn't know, one served from the site's own domain, or one that waits for a visitor to accept cookies. No notice doesn't mean a site has no overlay.
+Ility recognizes an overlay by the address its script loads from. It can miss a product it doesn't know, one served from the site's own domain, or one that waits for a visitor to accept cookies. A site can have an overlay even when you see no notice.
 
-The notice reads each page's latest scan. After you remove an overlay, scan the surface again and the notice goes away.
+The notice uses the last scan that could check each page. After you remove an overlay, scan the surface again. The notice goes away once every page that had the overlay has been checked without it.
 
 ## Automated coverage
 
