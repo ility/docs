@@ -22,6 +22,29 @@ Every scan runs two kinds of rules.
 
 Ility only runs stable rules. Rules the engine marks as experimental or deprecated are left out, so every finding is one you can defend in an audit.
 
+## Mobile and desktop viewports
+
+A page can fail on a phone and pass on a desktop, or the other way around. A menu button that only shows at narrow widths might have no name. A banner that only shows at wide widths might have low contrast.
+
+When mobile viewport testing is on for your workspace, a scan loads each page twice and runs the same rules both times:
+
+| Viewport | Size | What it emulates |
+| --- | --- | --- |
+| Desktop | 1280 by 720 pixels | A desktop browser window |
+| Mobile | 390 by 844 pixels | A phone in portrait, with a touch screen and a mobile user agent |
+
+Ility then compares the two results. Each issue says whether it was found at the mobile viewport only, the desktop viewport only, or both. See [where an issue appears](/issues/understanding-issues#mobile-only-and-desktop-only-issues).
+
+A few things to know:
+
+- A scan takes about twice as long, and requests each page twice.
+- The score and **Automated coverage** come from the desktop viewport. A mobile-only issue shows in your issue lists and doesn't change the score.
+- If the mobile load of a page fails or the page doesn't render at the mobile viewport, the page keeps its desktop result. Issues found only at the mobile viewport stay open until a scan tests that page at the mobile viewport again.
+- A page tested at both viewports counts as one scanned URL.
+- [HTML checks](#html-checks) run once per page, so an HTML issue doesn't say which viewport it was found at.
+
+Mobile viewport testing isn't on for every workspace yet. To ask for it, [contact Ility Labs](mailto:support@ilitylabs.com).
+
 ## HTML checks
 
 A workspace can also have its pages' HTML checked during each scan. HTML checks are off by default, and Ility Labs turns them on for a workspace.
