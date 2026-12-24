@@ -13,15 +13,17 @@ Manual testing needs a plan that includes manual reviews. See [Plans and usage](
 
 A **round** is one pass over a few pages that stand for the whole site. A surface has one open round at a time.
 
+A round can also hold flows. A **flow** is a task people do across several pages, such as checking out. Ility suggests the flows already saved for the surface.
+
 <Steps>
   <Step title="Start the plan">
-    Open a surface, choose **Manual testing** in the sidebar, then choose **Plan a round**. Ility has filled in a name, the pages, and what you'll test with.
+    Open a surface, choose **Manual testing** in the sidebar, then choose **Plan a round**. Ility suggests a name and the pages.
   </Step>
   <Step title="Check the pages and flows">
     Each suggestion says why it's there: it's the home page, it stands for the pages that share its layout, it has the most open issues, it's a flow people do from start to finish, or it was picked at random. Clear any you don't want. To add one, use **Find another page**. A round needs at least one page, and holds up to 50 pages and flows.
   </Step>
   <Step title="Choose what you'll test with">
-    Pick your screen reader and browser under **Screen reader and browser**. Ility saves it with your answers, so people can see how each result was tested. If you don't use a screen reader, choose **Something else**.
+    Pick your screen reader and browser under **Screen reader and browser**. Ility saves it with your answers, so people can see how each result was tested. If yours isn't listed, or you don't use a screen reader, choose **Something else, or no screen reader** and fill in what applies.
   </Step>
   <Step title="Start">
     Choose **Start round**.
@@ -50,7 +52,7 @@ You can take the tests in any order. **Next up** suggests one, and people on you
 
 ## Answer the questions
 
-Choose **Start** beside a test, then **Open the page** to open what you're testing in a new tab. "Yes" is always the good answer.
+Choose **Start** beside a test, or **Continue** if someone has begun it. Links at the top open what you're testing in a new tab: **Open the page** for one page, or a link for each page of a flow. "Yes" is always the good answer.
 
 | Answer | What it means | What happens |
 | --- | --- | --- |
@@ -61,19 +63,25 @@ Choose **Start** beside a test, then **Open the page** to open what you're testi
 
 Your answers are saved when you choose **Save results** at the end, or **Save and leave** on the way. You can save part of a test and finish later.
 
+On the Screen reader test, check the screen reader and browser shown before you save, and change them if you used something else.
+
 If you know the tests well, choose **Show less help** to close the explanations.
 
 ### What Ility noticed
 
-When a scan has an open issue or a [guided check](/scans/keyboard-and-reflow-checks#guided-checks) for a question, you see it under **What Ility noticed**. Use it as a pointer. Ility never answers for you, and nothing there doesn't mean nothing is wrong.
+When a scan has an open issue or a [guided check](/scans/keyboard-and-reflow-checks#guided-checks) for a question, you see it under **What Ility noticed**. Use it as a pointer. Ility never answers for you, and when it shows nothing there can still be a problem.
 
-If you answer "Yes" or "Doesn't apply" while Ility has an open issue for that question, it asks you to look once more. Your answer stands either way. An issue a scan found stays open until a scan no longer finds it.
+If you answer "Yes" or "Doesn't apply" while Ility has an open issue for that question, it asks you to look once more. Your answer stands either way. An issue a scan found stays open until a scan no longer finds it. If the question had a guided check, answering "Yes", "No", or "Doesn't apply" completes it.
+
+### Reported here before
+
+Problems people reported earlier for the same question are listed too, from this round or before it. "Yes" or "Doesn't apply" marks them as fixed, unless a scan still finds them. "Not sure" leaves them as they are.
 
 ### Describe a problem
 
-If the problem is one that's already listed, check it. Check every one that's still there, because your new answer replaces the last one.
+If the problem is one that's already listed, check it. Problems people reported before start checked. Clear one only if it's fixed, because Ility marks a cleared problem as fixed unless a scan still finds it.
 
-For anything else, say where it is and what happens, and choose how bad it is. Name the button, picture, or section, so someone else can find it. **How to fix it** shows the fix that goes on the new issue.
+For anything else, say where it is and what happens, and choose how bad it is. Name the button, picture, or section, so someone else can find it. **How to fix it** shows the fix that goes on the new issue. If you describe two problems for one question on the same page, they become one issue with both descriptions.
 
 ## Read the results
 
