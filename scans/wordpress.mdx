@@ -1,0 +1,58 @@
+---
+title: "Scan WordPress pages when you publish"
+description: "Install the Ility plugin so a WordPress page is scanned after you publish or update it, with its issues in the editor."
+---
+
+The Ility plugin for WordPress scans a page after you publish or update it. The page's open issues show in the block editor, so the person who made the change sees them first.
+
+Every plan can use the plugin. Each scan uses one scanned URL from your workspace's allowance.
+
+## Before you start
+
+- Your site is public. Ility opens each page the way a visitor would.
+- Your site is a [surface](/surfaces/add-a-surface) in Ility.
+- You're a workspace owner in Ility, and an administrator in WordPress.
+
+## Connect your site
+
+<Steps>
+  <Step title="Create a key in Ility">
+    Go to **Settings**, then the **API keys** tab. Enter a **Key name**, such as "WordPress". Set **Access** to **One surface, for WordPress**, and choose your site under **Surface**. Then choose **Create key** and copy the key.
+  </Step>
+  <Step title="Install the plugin">
+    In WordPress, go to **Plugins → Add New**, search for "Ility", then install and activate the plugin.
+  </Step>
+  <Step title="Paste the key">
+    In WordPress, go to **Settings → Ility**, paste the key under **API key**, and save. The page says **Connected** when Ility knows your site.
+  </Step>
+</Steps>
+
+On the same page, choose which content to scan, and whether to scan a page again when it's updated.
+
+<Note>
+  The key can only add and scan pages and read issues on the surface you chose. WordPress keeps it on your server and never sends it to the browser. To keep it out of your database, set `ILITY_API_KEY` in `wp-config.php` instead.
+</Note>
+
+## Publish a page
+
+1. Publish or update a page in the block editor.
+2. Wait about two minutes. Saves close together count as one scan.
+3. Read the page's open issues in the **Ility** panel, after publishing or in the editor sidebar.
+
+Publishing never waits for Ility. If a scan can't run, the panel says why.
+
+The panel needs the block editor. Pages you publish in the classic editor are still scanned, and their issues show in Ility.
+
+## What isn't scanned
+
+- Drafts, scheduled posts until they go live, and private or password-protected content
+- Pages added by an import or a background job
+- Sites that WordPress marks as staging or development, unless you allow it under **Settings → Ility**
+
+Automated checks find only some accessibility issues. People still need to review the rest.
+
+## Troubleshooting
+
+- **This API key doesn't cover your site:** the key is for a different surface, or the site isn't a surface yet. Add the site, then create a key for it.
+- **Ility didn't accept the API key:** the key was revoked, or the person who created it left the workspace. Create a new one.
+- **Your workspace has used its scanned URLs:** scans start again when the allowance resets. See [plans and usage](/billing/plans-and-usage).
