@@ -37,6 +37,7 @@ Leave a cell blank to get the same default as **Add surface**. Column names aren
 | --- | --- | --- |
 | `base_url` | The address Ility starts from, such as `example.edu`. Ility adds `https://` when you leave it out. A path, such as `example.edu/library`, limits the crawl to that section. Private and local addresses aren't accepted. Required. | — |
 | `name` | A name your team will recognize. | The URL shows. |
+| `client` | The client to file the surface under, up to 255 characters. Only in partner workspaces. See [Clients](#clients). | No client. |
 | `group` | The group to file the surface under. See [Groups](#groups). | No group. |
 | `pages` | The pages to scan, separated by `\|`, up to 500. Each must be under the base URL. | No pages listed. |
 | `find_pages` | `discover`, `sitemap`, or `none`. | `none` when `pages` is filled, otherwise `discover`. |
@@ -63,6 +64,15 @@ See [Surface settings](/surfaces/surface-settings) for what each setting does. Y
 - A page in `pages` is an error when it isn't under the base URL, or when another surface holds it more closely, such as a surface for one section of the same site.
 - While your workspace has an unpaid invoice, no row can be imported. Update the payment method first.
 
+## Clients
+
+Partner workspaces can file each surface under a client, the organization the site belongs to. The `client` column does it by name. Capital letters and spaces at either end don't matter.
+
+- If a client with that name exists, the surface goes there.
+- If none does, Ility creates the client once, however many rows use it. The preview lists new clients.
+
+In any other workspace, the template has no `client` column, and a row with a client name is an error.
+
 ## Groups
 
 The `group` column files each surface under a group by name. Capital letters and spaces at either end don't matter.
@@ -70,6 +80,8 @@ The `group` column files each surface under a group by name. Capital letters and
 - If a group with that name exists, the surface goes there.
 - If none does, Ility creates the group once, however many rows use it. The preview lists new groups.
 - If two groups share the name, the row is an error. Rename one of the groups and choose the file again.
+- When the row also has a client, Ility looks only at that client's groups, and a new group belongs to that client. When it has none, Ility looks only at groups with no client.
+- If a new group has the same name as one elsewhere in the workspace, the preview warns you, in case a `client` cell was left blank by mistake.
 
 ## Your surface limit
 
@@ -87,7 +99,7 @@ Unlike **Add surface**, the import doesn't scan anything yet. Surfaces are scann
 
 ## When scheduled scans start
 
-If you import many surfaces with a schedule, Ility spreads their first scans out so they don't all run at once. Starting from the next hour, monthly surfaces are spread over 30 days, weekly ones over seven days, and daily ones over 24 hours. Each later scan follows its own first one, so the spacing holds. Surfaces in different groups take turns, so every group's results arrive steadily.
+If you import many surfaces with a schedule, Ility spreads their first scans out so they don't all run at once. Starting from the next hour, monthly surfaces are spread over 30 days, weekly ones over seven days, and daily ones over 24 hours. Each later scan follows its own first one, so the spacing holds. Surfaces in different clients and groups take turns, so each one's results arrive steadily.
 
 To pick the day yourself, fill in `first_scan`. That scan can run from 06:00 UTC on the date you enter, at the next hourly check.
 
