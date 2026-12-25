@@ -37,9 +37,10 @@ OPERATIONS = {
     ("/v1/clients", "get"): (
         "Clients",
         "List clients",
-        "Lists the workspace's clients by name, each with its surface count, open issues by severity, and last scan. "
+        "Lists the workspace's clients by name, each with its active surfaces, their open issues by severity, and the last full-site scan. "
+        "`open_issues` is `null` until a surface has been scanned or an issue is found. "
         "Use a client's `id` as `client_id` to filter surfaces, issues, and the issue export. "
-        "Only partner workspaces have clients; the list is empty in any other.",
+        "Only Ility partners can add clients, so the list is empty in most workspaces. A person limited to some surfaces gets a `403`.",
     ),
     ("/v1/domains", "get"): (
         "Domains",
