@@ -73,6 +73,8 @@ Ility only adds event types and fields. It doesn't rename or remove them, so ign
     "instance_count": 3,
     "page_count": 2,
     "page_url": "https://example.com/about",
+    "stage": null,
+    "due_on": "2026-12-15",
     "first_seen_at": "2026-12-01T09:00:00.000Z",
     "last_seen_at": "2026-12-10T15:04:05.000Z",
     "app_url": "https://app.ilitylabs.com/…"
@@ -88,6 +90,7 @@ Ility only adds event types and fields. It doesn't rename or remove them, so ign
 - `source` is `system` when a scan or an import made the change, and `user` when a person or their assistant did.
 - `scan_run_id` is the scan run that made the change, or `null`. It matches an `id` in the `runs` of a scan event.
 - `page_url` is one page the issue is on.
+- `stage` is `not_started`, `in_progress`, `ready_to_check`, or `blocked`, and `null` when the issue is closed. `due_on` is the day it's due, or `null`.
 
 The `issue` fields have the same names as in the [API reference](/api/overview).
 

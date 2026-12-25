@@ -17,7 +17,7 @@ Use **Assignee** in the sidebar to give the issue to one person. You can assign 
 
 To assign many issues at once, select them in an issue list, choose **Assign**, and pick a person, or **Unassigned** to clear the assignee. The person must be able to see every selected issue's surface. They get one notification that lists the issues. See [Change many issues at once](#change-many-issues-at-once).
 
-To see who has what, filter an issue list by assignee. Choose **Assigned to me** for your own work or **Unassigned** for issues nobody has taken, or pick a person from **Assigned to**. On a surface's issue list, **Assigned to** is under **Filter** and lists the people who can see that surface.
+To see who has what, filter an issue list by assignee. Choose **Assigned to me** for your own work or **Unassigned** for issues nobody has taken, or pick a person from **Assigned to**. On a surface's issue list, **Assigned to** lists the people who can see that surface.
 
 ## Say where the work stands
 
@@ -30,9 +30,9 @@ An open issue has a **Stage**, separate from its status. It says where the issue
 | **Ready to check** | The fix is on the site and needs a check |
 | **Blocked** | Something is in the way |
 
-Use **Stage** in the sidebar to change it. When you choose **Blocked**, say what is in the way. You can also name the person you're **Waiting on**. Only people with access to the whole workspace can read the reason.
+Use **Stage** in the sidebar to change it. When you choose **Blocked**, say what is in the way. You can also name the person you're **Waiting on**. Ility doesn't notify that person, so mention them in a comment. Only people with access to the whole workspace can see the reason and who you're waiting on. Ility deletes both when the issue leaves **Blocked**.
 
-When a fix is live, choose **Ready to check**, then **Re-check** beside it. If Ility still finds the problem, the issue goes back to **In progress**. If the problem is gone, the issue is resolved. Closing an issue clears its stage.
+When a fix is live, choose **Ready to check**, then **Re-check** beside it. For a broken link, choose **Run a crawl** instead. An issue only a person found needs a person to check it. If a later check still finds the problem, the issue goes back to **In progress**. If the problem is gone, the issue is resolved. Closing an issue clears its stage.
 
 ## Set a due date
 
@@ -40,9 +40,9 @@ Use **Due date** in the sidebar to set, change, or clear the day an issue is due
 
 A closed issue keeps its due date, so you can see whether it closed on time. If the issue reopens, it keeps the same date until you change it.
 
-The first due date someone sets also sets the workspace's time zone, from that person's browser. Ility uses it to decide when a day ends.
+The first due date someone sets also sets the workspace's time zone, from that person's browser. Ility uses it to decide when a day ends. Later due dates don't change it.
 
-Each morning, Ility tells you about open issues assigned to you that are due tomorrow or became overdue that day. You get one notice in your **Inbox**, and one email unless you turn email off. An issue with no assignee isn't in anyone's notice, so use the **Overdue** filter to find it.
+Each morning, Ility tells you about open issues assigned to you that are due tomorrow or became overdue that day. You get one notice in your **Inbox**, and one email unless you turn email off. The notice leaves out issues you unsubscribed from. An issue with no assignee isn't in anyone's notice, so use the **Overdue** filter to find it.
 
 ## Find issues by stage, date, or activity
 
@@ -50,7 +50,7 @@ In an issue list, choose **Filter** to narrow it by:
 
 - **Stage** or **Due**, such as **Overdue** or **Next 7 days**.
 - **WCAG criterion**, such as `1.4.3`.
-- **Activity**, for issues nobody has worked on in 14 days.
+- **Activity**: **Found in the last 7 days**, or **No activity in 14 days** for older issues nobody has worked on.
 - **Surface**, on the workspace **Issues** page.
 
 Use the menu beside **Filter** to sort, for example by **Due soonest first** or **Longest without activity first**.
@@ -60,7 +60,9 @@ Use the menu beside **Filter** to sort, for example by **Due soonest first** or 
 1. In an issue list, select the issues.
 2. Choose **Change status** or **Assign**, or choose **More** to add or remove labels, set a stage, or set a due date.
 
-Adding or removing labels leaves each issue's other labels as they are. If Ility can't make the change to every selected issue, it changes none of them and tells you why. Each person who follows the issues gets one notification that lists them.
+Adding or removing labels leaves each issue's other labels as they are. If Ility can't make the change to every selected issue, it changes none of them and tells you why.
+
+When you change the status or stage of many issues, or assign them to someone, each other person who follows them gets one notification that lists them. Changing labels or due dates, or clearing the assignee, doesn't notify anyone.
 
 Changing many issues at once needs the Plus or Pro plan. See [Plans and usage](/billing/plans-and-usage).
 
@@ -76,7 +78,7 @@ Leave a comment at the bottom of the timeline. Comments support Markdown. Type `
 
 ## Get notified
 
-Choose **Subscribe** in the **Notifications** section of the sidebar to follow an issue. You're subscribed automatically when you comment on an issue, are assigned to it, or are mentioned in it. Notifications arrive in your **Inbox**, under the bell in the header, and by email unless you turn email off. See [Email notifications](/team/email-notifications). Choose **Unsubscribe** to stop following.
+Choose **Subscribe** in the **Notifications** section of the sidebar to follow an issue. You're subscribed automatically when you comment on an issue, change its status, stage, or assignee, are assigned to it, or are mentioned in it. Notifications arrive in your **Inbox**, under the bell in the header, and by email unless you turn email off. See [Email notifications](/team/email-notifications). Choose **Unsubscribe** to stop following.
 
 ## Re-check a fix
 

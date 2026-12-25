@@ -50,6 +50,8 @@ Each row is one issue. The CSV columns and the JSON fields have the same names, 
 | `stage` | `not_started`, `in_progress`, `ready_to_check`, or `blocked`. Empty when the issue is closed. |
 | `due_on` | The day it's due, such as `2027-01-08`, if any |
 
+Viewers limited to specific surfaces don't get `due_on`, and `stage` is empty for them unless it's `in_progress` or `ready_to_check`. See [Client access](/team/client-access#stages-and-due-dates).
+
 Times are in UTC, in ISO 8601 format, such as `2026-12-10T14:30:00.000Z`.
 
 ### CSV
