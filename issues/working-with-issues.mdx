@@ -1,6 +1,6 @@
 ---
 title: "Working with issues"
-description: "Assign, discuss, and close issues, re-check fixes, and hand issues to your tools."
+description: "Assign issues, set a stage and a due date, discuss and close them, re-check fixes, and hand issues to your tools."
 ---
 
 Open an issue from any issue list to see everything about it on one page. Members and owners can change an issue. Viewers can read it.
@@ -15,9 +15,54 @@ Open an issue from any issue list to see everything about it on one page. Member
 
 Use **Assignee** in the sidebar to give the issue to one person. You can assign anyone in the workspace who can see the issue's surface. The person you assign is notified.
 
-To assign many issues at once, select them in an issue list, choose **Assign**, and pick a person, or **Unassigned** to clear the assignee. The person must be able to see every selected issue's surface. They get a notification for each issue. Changing many issues at once isn't included in every plan. When yours doesn't include it, the issue list says so.
+To assign many issues at once, select them in an issue list, choose **Assign**, and pick a person, or **Unassigned** to clear the assignee. The person must be able to see every selected issue's surface. They get one notification that lists the issues. See [Change many issues at once](#change-many-issues-at-once).
 
 To see who has what, filter an issue list by assignee. Choose **Assigned to me** for your own work or **Unassigned** for issues nobody has taken, or pick a person from **Assigned to**. On a surface's issue list, **Assigned to** is under **Filter** and lists the people who can see that surface.
+
+## Say where the work stands
+
+An open issue has a **Stage**, separate from its status. It says where the issue is in your team's hands.
+
+| Stage | Meaning |
+| --- | --- |
+| **Not started** | Nobody has started this yet |
+| **In progress** | Someone is working on it |
+| **Ready to check** | The fix is on the site and needs a check |
+| **Blocked** | Something is in the way |
+
+Use **Stage** in the sidebar to change it. When you choose **Blocked**, say what is in the way. You can also name the person you're **Waiting on**. Only people with access to the whole workspace can read the reason.
+
+When a fix is live, choose **Ready to check**, then **Re-check** beside it. If Ility still finds the problem, the issue goes back to **In progress**. If the problem is gone, the issue is resolved. Closing an issue clears its stage.
+
+## Set a due date
+
+Use **Due date** in the sidebar to set, change, or clear the day an issue is due. An open issue past its date shows **Overdue** and the date.
+
+A closed issue keeps its due date, so you can see whether it closed on time. If the issue reopens, it keeps the same date until you change it.
+
+The first due date someone sets also sets the workspace's time zone, from that person's browser. Ility uses it to decide when a day ends.
+
+Each morning, Ility tells you about open issues assigned to you that are due tomorrow or became overdue that day. You get one notice in your **Inbox**, and one email unless you turn email off. An issue with no assignee isn't in anyone's notice, so use the **Overdue** filter to find it.
+
+## Find issues by stage, date, or activity
+
+In an issue list, choose **Filter** to narrow it by:
+
+- **Stage** or **Due**, such as **Overdue** or **Next 7 days**.
+- **WCAG criterion**, such as `1.4.3`.
+- **Activity**, for issues nobody has worked on in 14 days.
+- **Surface**, on the workspace **Issues** page.
+
+Use the menu beside **Filter** to sort, for example by **Due soonest first** or **Longest without activity first**.
+
+## Change many issues at once
+
+1. In an issue list, select the issues.
+2. Choose **Change status** or **Assign**, or choose **More** to add or remove labels, set a stage, or set a due date.
+
+Adding or removing labels leaves each issue's other labels as they are. If Ility can't make the change to every selected issue, it changes none of them and tells you why. Each person who follows the issues gets one notification that lists them.
+
+Changing many issues at once needs the Plus or Pro plan. See [Plans and usage](/billing/plans-and-usage).
 
 ## Change the status
 

@@ -47,6 +47,8 @@ Each row is one issue. The CSV columns and the JSON fields have the same names, 
 | `closed_at` | When it was resolved or closed. Empty while it's open. |
 | `app_url` | A link to the issue in Ility |
 | `id` | The issue's ID |
+| `stage` | `not_started`, `in_progress`, `ready_to_check`, or `blocked`. Empty when the issue is closed. |
+| `due_on` | The day it's due, such as `2027-01-08`, if any |
 
 Times are in UTC, in ISO 8601 format, such as `2026-12-10T14:30:00.000Z`.
 
