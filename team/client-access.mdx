@@ -20,7 +20,7 @@ Only workspace owners can invite clients and change what members can see. Both h
     - **Member** can also comment, change issue status, and run scans.
   </Step>
   <Step title="Choose their surfaces">
-    Under **Surfaces they can see**, select at least one surface.
+    Under **Surfaces they can see**, select at least one surface. The client can read all earlier comments on these surfaces' issues, except [private notes](#private-notes), so review those comments first.
   </Step>
   <Step title="Send the invitation">
     Choose **Send invitation**. The client gets an email with a link to join.
@@ -56,6 +56,8 @@ A member limited to specific surfaces works only with those surfaces:
 - They only see teammates who share a surface with them, and issues can only be assigned to people who can see them.
 - They can't add or change surfaces, groups, imports, or integrations, and they don't see **Usage**, **Billing**, or the **Members**, **Labels**, **Integrations**, and **API keys** settings.
 
+They can read every comment on their surfaces' issues, including ones written before they joined, except [private notes](#private-notes). When someone on your team writes a comment, a line by the comment box [says which people with limited access can read it](/issues/working-with-issues#comment-and-mention-teammates).
+
 Within their surfaces, their role applies as usual. A limited member can run scans and work on issues. A limited viewer can only read.
 
 ### Stages and due dates
@@ -68,6 +70,33 @@ People limited to specific surfaces see less about how your team plans its work:
 | Stages they can set | All but **Blocked** | None |
 | Why an issue is blocked, and who you're waiting on | Hidden | Hidden |
 | Due dates | Can see and change them | Hidden |
+
+They don't see [recorded approvals](/issues/working-with-issues#record-an-approval), even one they gave, or the **By person** view.
+
+## Private notes
+
+A private note is a comment on an issue that only people with access to every surface can read. Use one for something your team should know and a client shouldn't read, such as why a fix is taking longer.
+
+Private notes are only in workspaces that Ility has set up as partner workspaces. Being an agency doesn't turn them on. If yours isn't one, the **Private note** choice doesn't appear, and an assistant that tries to add one gets an error.
+
+For now, you add a private note in one of two ways:
+
+- Ask an [AI assistant](/mcp/tools) connected to Ility to comment on the issue with a private note.
+- In the [Ility view inside Claude](/mcp/tools#working-in-ility-inside-claude), open an issue. Choose **Private note** under **Who can read this**, write the note, then choose **Add private note**.
+
+It appears on the issue's timeline in Ility, labeled **Private note**.
+
+### Who can read and change one
+
+- Owners and members with access to every surface can add private notes. Viewers with access to every surface can read them.
+- Anyone limited to specific surfaces can't read them, whether they're a client or a freelancer. They don't see that a private note exists, and they aren't notified about it.
+- API keys can't read or add private notes. Connect your assistant by [signing in with Ility](/mcp/connect#sign-in-with-ility).
+- An assistant signed in as you can read the private notes you can. Check what it writes before you send it to a client.
+- Only the person who wrote a private note can edit it. They or an owner can delete it. Do both on the issue's timeline in Ility.
+- You can't turn a private note into a comment, or a comment into a private note.
+- Anyone you invite as a teammate, or give access to every surface, can read all earlier private notes too.
+
+Clients can't see private notes in Ility, but a note can still come up in a legal or data request. Don't write anything you couldn't share if you had to.
 
 ## Limits
 

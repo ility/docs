@@ -21,9 +21,9 @@ Each tool calls the [Ility API](/api/overview) on your behalf, so it sees the sa
 | `trigger_scan` | Starts a scan of a website. Choose all pages or only unscanned ones, and optionally a WCAG version and level. |
 | `scan_page` | Scans one page, by its id from `find_page`. Optionally choose a WCAG version and level. |
 | `recheck_issue` | Rescans every page where an issue is still open, to check a fix. Instances that are gone are resolved when the scans finish. |
-| `get_issue_timeline` | One issue's history, oldest first: comments, status changes, assignments, labels, and rechecks. |
+| `get_issue_timeline` | One issue's history, oldest first: comments, status changes, assignments, labels, and rechecks. Includes private notes if you can read them. |
 | `list_members` | Lists the workspace's members, with the user ids `assign_issue` takes. |
-| `comment_on_issue` | Adds a comment to an issue. Markdown works. |
+| `comment_on_issue` | Adds a comment to an issue. Markdown works. In workspaces with private notes, set `private` to add a [private note](/team/client-access#private-notes) that clients can't read. |
 | `set_issue_status` | Changes an issue's status to open, resolved, won't fix, or false positive, with an optional note saying why. |
 | `set_issues_status` | Changes the status of up to 100 issues at once, with an optional note. Issues already in that status are left as they are. If any issue isn't found, none of them change. |
 | `assign_issue` | Assigns an issue to a workspace member, or unassigns it. |
@@ -33,7 +33,7 @@ Each tool calls the [Ility API](/api/overview) on your behalf, so it sees the sa
 
 In assistants that support MCP Tasks, the assistant waits for these scans to finish. It gets the finished scans back, and for `recheck_issue` the issue as it now stands, so it doesn't have to check `get_scan` on its own. Other assistants get the queued scans right away and follow them with `get_scan`.
 
-`comment_on_issue`, `set_issue_status`, `set_issues_status`, `assign_issue`, and `set_issue_labels` change issues. Each change shows on the issue's timeline under your name, marked with the assistant or API key it came through. Every other tool only reads.
+`comment_on_issue`, `set_issue_status`, `set_issues_status`, `assign_issue`, and `set_issue_labels` change issues. Each change shows on the issue's timeline under your name, marked with the assistant or API key it came through. Clients with access to the surface can read these comments and status notes, unless a comment is a [private note](/team/client-access#private-notes). Status notes can't be private. Every other tool only reads.
 
 ## Questions the assistant asks you
 
@@ -52,7 +52,7 @@ In Claude and other apps that show interactive views, three more tools open an i
 | --- | --- |
 | `open_ility` | Your workspace's sites, with open issue counts by severity and when each was last scanned. |
 | `open_domain` | One site: its open issues, filterable by severity, its recent scans, and **Start scan**. Select issues to **Resolve**, mark **Won't fix**, or mark **False positive** in one step. |
-| `open_issue` | One issue: set its status with an optional note, choose its assignee and labels, **Re-check** it, post a comment, and read its activity. **Open in Ility** opens the issue in the app. **Fix with Claude** asks Claude, in the conversation, to start a fix. |
+| `open_issue` | One issue: set its status with an optional note, choose its assignee and labels, **Re-check** it, post a comment or, in partner workspaces, a private note, and read its activity. **Open in Ility** opens the issue in the app. **Fix with Claude** asks Claude, in the conversation, to start a fix. |
 
 Ask, for example, "Open my Ility sites" or "Show me this issue in Ility." Claude shows a card with **Open**, which opens the view in a side pane where Claude offers one, or full screen. Everything you do there goes through the same tools and permissions as the assistant's own calls. When you start a scan, change an issue's status, or re-check an issue, the assistant is told, so it can pick up from there.
 
