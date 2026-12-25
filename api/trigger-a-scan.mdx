@@ -37,7 +37,7 @@ An empty body scans every active page with the surface's own WCAG target and eng
 
 | Field | Values |
 | --- | --- |
-| `scope` | `all` (default) scans every active page. `unscanned` scans only pages that have never been scanned. |
+| `scope` | `all` (default) scans every active page. `unscanned` scans only pages that have never been scanned. A scan run is marked `partial` when it doesn't replace the surface's score. |
 | `wcag_level` | A WCAG version and level, such as `2.2-AA`. Defaults to the surface's setting. |
 
 The response is a list of scan runs, one per engine. Most surfaces run one engine, so there is usually one run. Keep its `id`.
