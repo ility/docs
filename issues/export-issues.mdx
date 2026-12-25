@@ -41,12 +41,13 @@ Each row is one issue. The CSV columns and the JSON fields have the same names, 
 | `on_priority_page` | `true` when it appears on a priority page |
 | `assignee`, `assignee_id` | The name and user ID of the person it's assigned to |
 | `labels` | Its [labels](/issues/labels), by name |
-| `comment_count` | How many comments it has |
+| `comment_count` | How many comments it has, not counting [private notes](/team/client-access#private-notes) |
 | `external_url` | The GitHub, Asana, or other ticket it's linked to |
 | `first_seen_at`, `last_seen_at` | When a scan first and last found it |
 | `closed_at` | When it was resolved or closed. Empty while it's open. |
 | `app_url` | A link to the issue in Ility |
 | `id` | The issue's ID |
+| `client_id`, `client_name` | The client its surface is filed under. Clients are for Ility partners, so the CSV has these columns only in a partner's workspace, and not for a person with [client access](/team/client-access). In JSON they're `null` for that person, and when the surface has no client. |
 
 Times are in UTC, in ISO 8601 format, such as `2026-12-10T14:30:00.000Z`.
 
