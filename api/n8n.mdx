@@ -1,0 +1,873 @@
+---
+title: "Connect n8n"
+description: "Use n8n to send Ility issues to Microsoft Teams, monday.com, or any other tool n8n supports."
+---
+
+[n8n](https://n8n.io) is a workflow automation tool. A workflow starts when something happens, then passes the data through a series of steps, called nodes. This page has three sample workflows to paste into n8n and change.
+
+## Choose a workflow
+
+| Workflow | Starts | Ility plan |
+| --- | --- | --- |
+| [New issues to Teams](#send-new-issues-to-microsoft-teams) | When Ility finds an issue | Pro |
+| [New issues to monday.com](#monday-issues) | When Ility finds an issue | Pro |
+| [Daily summary to Teams](#send-a-daily-summary) | Once a day | Plus or Pro |
+
+The first two use [webhooks](/api/webhooks): Ility calls n8n within about a minute of a change. Only a workspace owner can set them up. The third uses the [API](/api/overview): n8n asks Ility for new issues on a schedule.
+
+The workflows were tested with n8n 2.49. An older version may not recognize every node. They work on n8n Cloud or your own server. For webhooks, Ility must be able to reach your n8n server from the internet over `https`.
+
+## Send new issues to Microsoft Teams
+
+This workflow posts a channel message for each new critical or serious issue.
+
+<Steps>
+  <Step title="Add the workflow to n8n">
+    Copy the workflow below. In n8n, create a workflow, select the empty canvas, and paste. If n8n asks whether you're pasting from an AI tool, choose **Skip**.
+
+    <Accordion title="Workflow: Ility issues to Teams">
+    ```json
+    {
+      "name": "Ility issues to Teams",
+      "nodes": [
+        {
+          "parameters": {
+            "httpMethod": "POST",
+            "path": "ility-teams",
+            "options": {
+              "rawBody": true
+            }
+          },
+          "id": "cce9f1a6-9f8a-50e9-a7a8-dd6150f32e05",
+          "name": "Ility webhook",
+          "type": "n8n-nodes-base.webhook",
+          "typeVersion": 2.1,
+          "position": [
+            0,
+            0
+          ],
+          "webhookId": "9f5cb3fb-f486-59a6-b4a1-deb3fd477dcc"
+        },
+        {
+          "parameters": {
+            "operation": "text",
+            "destinationKey": "rawBody",
+            "options": {
+              "keepSource": "json"
+            }
+          },
+          "id": "82f32ac4-94ba-5033-b1ed-8001316ef1ac",
+          "name": "Read raw body",
+          "type": "n8n-nodes-base.extractFromFile",
+          "typeVersion": 1,
+          "position": [
+            220,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "action": "hmac",
+            "type": "SHA256",
+            "value": "={{ $json.headers['ility-signature'].match(/t=(\\d+)/)[1] }}.{{ $json.rawBody }}",
+            "dataPropertyName": "signature",
+            "encoding": "hex"
+          },
+          "id": "d9fde40c-9d3b-5df3-9a3d-9d1633a2cae7",
+          "name": "Compute signature",
+          "type": "n8n-nodes-base.crypto",
+          "typeVersion": 2,
+          "position": [
+            440,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "conditions": {
+              "options": {
+                "caseSensitive": true,
+                "leftValue": "",
+                "typeValidation": "strict",
+                "version": 2
+              },
+              "conditions": [
+                {
+                  "leftValue": "={{ ($json.headers['ility-signature'] ?? '').split(',').includes('v1=' + $json.signature) }}",
+                  "rightValue": "",
+                  "operator": {
+                    "type": "boolean",
+                    "operation": "true",
+                    "singleValue": true
+                  },
+                  "id": "condition-1"
+                },
+                {
+                  "leftValue": "={{ Math.abs($now.toSeconds() - Number(($json.headers['ility-signature'] ?? '').match(/t=(\\d+)/)?.[1] ?? 0)) <= 300 }}",
+                  "rightValue": "",
+                  "operator": {
+                    "type": "boolean",
+                    "operation": "true",
+                    "singleValue": true
+                  },
+                  "id": "condition-2"
+                }
+              ],
+              "combinator": "and"
+            },
+            "options": {}
+          },
+          "id": "43944620-6420-5374-a2d9-24a25f3a87fb",
+          "name": "Only from Ility",
+          "type": "n8n-nodes-base.filter",
+          "typeVersion": 2.2,
+          "position": [
+            660,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "conditions": {
+              "options": {
+                "caseSensitive": true,
+                "leftValue": "",
+                "typeValidation": "strict",
+                "version": 2
+              },
+              "conditions": [
+                {
+                  "leftValue": "={{ $json.body.data.issue.severity }}",
+                  "rightValue": "critical",
+                  "operator": {
+                    "type": "string",
+                    "operation": "equals"
+                  },
+                  "id": "condition-1"
+                },
+                {
+                  "leftValue": "={{ $json.body.data.issue.severity }}",
+                  "rightValue": "serious",
+                  "operator": {
+                    "type": "string",
+                    "operation": "equals"
+                  },
+                  "id": "condition-2"
+                }
+              ],
+              "combinator": "or"
+            },
+            "options": {}
+          },
+          "id": "9062689e-1751-502d-8e38-acbdbae1d163",
+          "name": "Only critical and serious",
+          "type": "n8n-nodes-base.filter",
+          "typeVersion": 2.2,
+          "position": [
+            880,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "operation": "removeItemsSeenInPreviousExecutions",
+            "dedupeValue": "={{ $json.body.id }}",
+            "options": {}
+          },
+          "id": "90f77a3a-5bfe-5f8a-a6b1-e55eb6164b44",
+          "name": "Skip repeats",
+          "type": "n8n-nodes-base.removeDuplicates",
+          "typeVersion": 2,
+          "position": [
+            1100,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "resource": "channelMessage",
+            "operation": "create",
+            "teamId": {
+              "__rl": true,
+              "mode": "list",
+              "value": ""
+            },
+            "channelId": {
+              "__rl": true,
+              "mode": "list",
+              "value": ""
+            },
+            "contentType": "html",
+            "message": "=<b>{{ $json.body.test ? 'Test: ' : '' }}{{ ($json.body.data.issue.rule_name ?? 'Accessibility issue').replaceAll('&', '&amp;').replaceAll('<', '&lt;') }}</b><br>Severity: {{ $json.body.data.issue.severity }}<br>Example page: {{ ($json.body.data.issue.page_url ?? $json.body.data.issue.domain_name).replaceAll('&', '&amp;').replaceAll('<', '&lt;') }}<br><a href=\"{{ $json.body.data.issue.app_url }}\">Open the issue in Ility</a>",
+            "options": {
+              "includeLinkToWorkflow": false
+            }
+          },
+          "id": "9f0aacd0-f1cf-5acd-a0b9-4d1b347dd666",
+          "name": "Post to Teams",
+          "type": "n8n-nodes-base.microsoftTeams",
+          "typeVersion": 2,
+          "position": [
+            1320,
+            0
+          ],
+          "retryOnFail": true,
+          "maxTries": 3,
+          "waitBetweenTries": 5000
+        }
+      ],
+      "connections": {
+        "Ility webhook": {
+          "main": [
+            [
+              {
+                "node": "Read raw body",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Read raw body": {
+          "main": [
+            [
+              {
+                "node": "Compute signature",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Compute signature": {
+          "main": [
+            [
+              {
+                "node": "Only from Ility",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Only from Ility": {
+          "main": [
+            [
+              {
+                "node": "Only critical and serious",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Only critical and serious": {
+          "main": [
+            [
+              {
+                "node": "Skip repeats",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Skip repeats": {
+          "main": [
+            [
+              {
+                "node": "Post to Teams",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      }
+    }
+    ```
+    </Accordion>
+  </Step>
+  <Step title="Copy the webhook address">
+    Open the **Ility webhook** node and copy its **Production URL**.
+  </Step>
+  <Step title="Add the endpoint in Ility">
+    In Ility, go to **Settings**, then **Integrations**. Under **Webhooks**, choose **Add endpoint**, and paste the production URL as the **Address**. Under **Events**, select `issue.opened`. To hear about issues that come back, select `issue.reopened` too.
+
+    Choose **Add endpoint**, then copy the signing secret. It's shown only once.
+  </Step>
+  <Step title="Add the signing secret to n8n">
+    Open the **Compute signature** node and create a **Crypto** credential. Paste the whole signing secret, including `whsec_`, into **Hmac Secret**.
+  </Step>
+  <Step title="Connect Teams">
+    Open the **Post to Teams** node, connect your Microsoft account, then pick the **Team** and **Channel**. Your Microsoft 365 administrator may need to approve n8n first.
+  </Step>
+  <Step title="Publish and test">
+    Publish the workflow in n8n. In Ility, choose **Send test** on the endpoint. A message that starts with "Test:" appears in the channel.
+  </Step>
+</Steps>
+
+### What each node does
+
+| Node | What it does |
+| --- | --- |
+| **Ility webhook** | Receives the event and answers Ility right away. |
+| **Read raw body** | Keeps the body exactly as Ility sent it. The signature is checked against this text. |
+| **Compute signature** | Works out the signature the request should have. |
+| **Only from Ility** | Stops requests with a wrong signature, or one more than 5 minutes old. |
+| **Only critical and serious** | Stops issues with a lower severity. Edit the conditions to change which issues you get. |
+| **Skip repeats** | Stops an event that has already been through the workflow. |
+| **Post to Teams** | Sends the message. If Teams doesn't answer, it tries up to 3 times. |
+
+Keep the **Only from Ility** node. Without it, anyone who learns the address can post to your channel.
+
+### Before you scan a large site
+
+Ility sends one event for each issue, and the first scan of a large site can open thousands. Choose **Turn off** on the endpoint before that scan, then **Turn on** when it's done. Ility doesn't send the events from that time later. You can also use the [daily summary](#send-a-daily-summary), which posts one message however many issues there are.
+
+## Send new issues to monday.com {#monday-issues}
+
+This workflow creates a monday.com item for each new critical or serious issue. It checks and filters events the same way as the Teams workflow.
+
+<Steps>
+  <Step title="Add the workflow to n8n">
+    Copy the workflow below and paste it onto an empty n8n canvas.
+
+    <Accordion title="Workflow: Ility issues to monday.com">
+    ```json
+    {
+      "name": "Ility issues to monday.com",
+      "nodes": [
+        {
+          "parameters": {
+            "httpMethod": "POST",
+            "path": "ility-monday",
+            "options": {
+              "rawBody": true
+            }
+          },
+          "id": "cce9f1a6-9f8a-50e9-a7a8-dd6150f32e05",
+          "name": "Ility webhook",
+          "type": "n8n-nodes-base.webhook",
+          "typeVersion": 2.1,
+          "position": [
+            0,
+            0
+          ],
+          "webhookId": "5cca4f63-7c31-5944-8574-7fb5a55f0c21"
+        },
+        {
+          "parameters": {
+            "operation": "text",
+            "destinationKey": "rawBody",
+            "options": {
+              "keepSource": "json"
+            }
+          },
+          "id": "82f32ac4-94ba-5033-b1ed-8001316ef1ac",
+          "name": "Read raw body",
+          "type": "n8n-nodes-base.extractFromFile",
+          "typeVersion": 1,
+          "position": [
+            220,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "action": "hmac",
+            "type": "SHA256",
+            "value": "={{ $json.headers['ility-signature'].match(/t=(\\d+)/)[1] }}.{{ $json.rawBody }}",
+            "dataPropertyName": "signature",
+            "encoding": "hex"
+          },
+          "id": "d9fde40c-9d3b-5df3-9a3d-9d1633a2cae7",
+          "name": "Compute signature",
+          "type": "n8n-nodes-base.crypto",
+          "typeVersion": 2,
+          "position": [
+            440,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "conditions": {
+              "options": {
+                "caseSensitive": true,
+                "leftValue": "",
+                "typeValidation": "strict",
+                "version": 2
+              },
+              "conditions": [
+                {
+                  "leftValue": "={{ ($json.headers['ility-signature'] ?? '').split(',').includes('v1=' + $json.signature) }}",
+                  "rightValue": "",
+                  "operator": {
+                    "type": "boolean",
+                    "operation": "true",
+                    "singleValue": true
+                  },
+                  "id": "condition-1"
+                },
+                {
+                  "leftValue": "={{ Math.abs($now.toSeconds() - Number(($json.headers['ility-signature'] ?? '').match(/t=(\\d+)/)?.[1] ?? 0)) <= 300 }}",
+                  "rightValue": "",
+                  "operator": {
+                    "type": "boolean",
+                    "operation": "true",
+                    "singleValue": true
+                  },
+                  "id": "condition-2"
+                }
+              ],
+              "combinator": "and"
+            },
+            "options": {}
+          },
+          "id": "43944620-6420-5374-a2d9-24a25f3a87fb",
+          "name": "Only from Ility",
+          "type": "n8n-nodes-base.filter",
+          "typeVersion": 2.2,
+          "position": [
+            660,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "conditions": {
+              "options": {
+                "caseSensitive": true,
+                "leftValue": "",
+                "typeValidation": "strict",
+                "version": 2
+              },
+              "conditions": [
+                {
+                  "leftValue": "={{ $json.body.data.issue.severity }}",
+                  "rightValue": "critical",
+                  "operator": {
+                    "type": "string",
+                    "operation": "equals"
+                  },
+                  "id": "condition-1"
+                },
+                {
+                  "leftValue": "={{ $json.body.data.issue.severity }}",
+                  "rightValue": "serious",
+                  "operator": {
+                    "type": "string",
+                    "operation": "equals"
+                  },
+                  "id": "condition-2"
+                }
+              ],
+              "combinator": "or"
+            },
+            "options": {}
+          },
+          "id": "9062689e-1751-502d-8e38-acbdbae1d163",
+          "name": "Only critical and serious",
+          "type": "n8n-nodes-base.filter",
+          "typeVersion": 2.2,
+          "position": [
+            880,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "operation": "removeItemsSeenInPreviousExecutions",
+            "dedupeValue": "={{ $json.body.id }}",
+            "options": {}
+          },
+          "id": "90f77a3a-5bfe-5f8a-a6b1-e55eb6164b44",
+          "name": "Skip repeats",
+          "type": "n8n-nodes-base.removeDuplicates",
+          "typeVersion": 2,
+          "position": [
+            1100,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "resource": "item",
+            "operation": "createItem",
+            "boardId": {
+              "__rl": true,
+              "mode": "list",
+              "value": ""
+            },
+            "createAs": "item",
+            "name": "={{ $json.body.test ? 'Test: ' : '' }}{{ $json.body.data.issue.rule_name ?? 'Accessibility issue' }}",
+            "columnValuesMode": "mapper",
+            "columns": {
+              "mappingMode": "defineBelow",
+              "value": null
+            },
+            "createOptions": {}
+          },
+          "id": "c8880155-617f-5896-9b94-6e61795fbe47",
+          "name": "Create monday.com item",
+          "type": "n8n-nodes-base.mondayCom",
+          "typeVersion": 2,
+          "position": [
+            1320,
+            0
+          ],
+          "retryOnFail": true,
+          "maxTries": 3,
+          "waitBetweenTries": 5000
+        }
+      ],
+      "connections": {
+        "Ility webhook": {
+          "main": [
+            [
+              {
+                "node": "Read raw body",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Read raw body": {
+          "main": [
+            [
+              {
+                "node": "Compute signature",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Compute signature": {
+          "main": [
+            [
+              {
+                "node": "Only from Ility",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Only from Ility": {
+          "main": [
+            [
+              {
+                "node": "Only critical and serious",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Only critical and serious": {
+          "main": [
+            [
+              {
+                "node": "Skip repeats",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Skip repeats": {
+          "main": [
+            [
+              {
+                "node": "Create monday.com item",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      }
+    }
+    ```
+    </Accordion>
+  </Step>
+  <Step title="Connect Ility">
+    Copy the **Production URL** from the **Ility webhook** node and [add it as an endpoint in Ility](/api/webhooks#add-an-endpoint) with the `issue.opened` event. Then add the signing secret to the **Compute signature** node, as a **Crypto** credential's **Hmac Secret**.
+
+    If you also use the Teams workflow, give this one its own endpoint. Each endpoint has its own signing secret, so each needs its own **Crypto** credential. n8n may select your first one for you, so check which one the node uses.
+  </Step>
+  <Step title="Connect monday.com">
+    Open the **Create monday.com item** node and add your [monday.com credential](https://docs.n8n.io/integrations/builtin/credentials/mondaycom/). Then pick the **Board**.
+  </Step>
+  <Step title="Fill in your columns">
+    Under **Columns**, add the columns you want to fill, and paste an expression from the table below into each one.
+  </Step>
+  <Step title="Publish and test">
+    Publish the workflow, then choose **Send test** on the endpoint in Ility. An item that starts with "Test:" appears on the board. Delete it when you're done.
+  </Step>
+</Steps>
+
+| To show | Use this expression |
+| --- | --- |
+| Severity | `{{ $json.body.data.issue.severity }}` |
+| Link to the issue in Ility | `{{ $json.body.data.issue.app_url }}` |
+| Site | `{{ $json.body.data.issue.domain_name }}` |
+| A page the issue is on | `{{ $json.body.data.issue.page_url }}` |
+| Number of pages | `{{ $json.body.data.issue.page_count }}` |
+| WCAG criteria | `{{ $json.body.data.issue.wcag_criteria.join(', ') }}` |
+
+[Webhooks](/api/webhooks#issue-events) lists every field. The item doesn't change when the issue does. To follow an issue after that, open it in Ility.
+
+## Send a daily summary
+
+This workflow runs every morning at 8 and posts one Teams message with the new critical and serious issues. It posts nothing on a day without any. It uses the API, so it works on Plus, and n8n doesn't need to be reachable from the internet.
+
+<Steps>
+  <Step title="Create an API key">
+    In Ility, [create an API key](/api/api-keys#create-a-key) named "n8n" and copy it.
+  </Step>
+  <Step title="Add the workflow to n8n">
+    Copy the workflow below and paste it onto an empty n8n canvas.
+
+    <Accordion title="Workflow: Ility daily summary to Teams">
+    ```json
+    {
+      "name": "Ility daily summary to Teams",
+      "nodes": [
+        {
+          "parameters": {
+            "rule": {
+              "interval": [
+                {
+                  "triggerAtHour": 8
+                }
+              ]
+            }
+          },
+          "id": "4becae9d-5f94-5995-bb3f-a515769171c9",
+          "name": "Every day at 8",
+          "type": "n8n-nodes-base.scheduleTrigger",
+          "typeVersion": 1.2,
+          "position": [
+            0,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "url": "https://app.ilitylabs.com/v1/issues?severity=critical&severity=serious&sort=found&order=desc&limit=100",
+            "authentication": "genericCredentialType",
+            "genericAuthType": "httpBearerAuth",
+            "options": {}
+          },
+          "id": "3d60b54d-7915-5ddf-b624-91b5106004e1",
+          "name": "Get newest issues",
+          "type": "n8n-nodes-base.httpRequest",
+          "typeVersion": 4.2,
+          "position": [
+            220,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "fieldToSplitOut": "items",
+            "options": {}
+          },
+          "id": "cb516a92-bda1-58a6-804a-4f24f1a06025",
+          "name": "Split into issues",
+          "type": "n8n-nodes-base.splitOut",
+          "typeVersion": 1,
+          "position": [
+            440,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "conditions": {
+              "options": {
+                "caseSensitive": true,
+                "leftValue": "",
+                "typeValidation": "strict",
+                "version": 2
+              },
+              "conditions": [
+                {
+                  "leftValue": "={{ $json.first_seen_at }}",
+                  "rightValue": "={{ $now.minus({ days: 2 }) }}",
+                  "operator": {
+                    "type": "dateTime",
+                    "operation": "after"
+                  },
+                  "id": "condition-1"
+                }
+              ],
+              "combinator": "and"
+            },
+            "options": {}
+          },
+          "id": "0230fa91-c3a8-5fca-ad1a-21d142d9c2ab",
+          "name": "Found in the last 2 days",
+          "type": "n8n-nodes-base.filter",
+          "typeVersion": 2.2,
+          "position": [
+            660,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "operation": "removeItemsSeenInPreviousExecutions",
+            "dedupeValue": "={{ $json.id }}",
+            "options": {}
+          },
+          "id": "941377eb-ab13-51e1-bc23-1e0031f82589",
+          "name": "Skip issues already sent",
+          "type": "n8n-nodes-base.removeDuplicates",
+          "typeVersion": 2,
+          "position": [
+            880,
+            0
+          ]
+        },
+        {
+          "parameters": {
+            "resource": "channelMessage",
+            "operation": "create",
+            "teamId": {
+              "__rl": true,
+              "mode": "list",
+              "value": ""
+            },
+            "channelId": {
+              "__rl": true,
+              "mode": "list",
+              "value": ""
+            },
+            "contentType": "html",
+            "message": "=<b>New accessibility issues: {{ $input.all().length }}</b><br>{{ $input.all().slice(0, 20).map(({ json }) => `${json.severity}: <a href=\"${json.app_url}\">${(json.rule_name ?? 'Accessibility issue').replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</a> on ${json.domain_name.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}`).join('<br>') }}{{ $input.all().length > 20 ? '<br>Open Ility to see the rest.' : '' }}",
+            "options": {
+              "includeLinkToWorkflow": false
+            }
+          },
+          "id": "9f0aacd0-f1cf-5acd-a0b9-4d1b347dd666",
+          "name": "Post to Teams",
+          "type": "n8n-nodes-base.microsoftTeams",
+          "typeVersion": 2,
+          "position": [
+            1100,
+            0
+          ],
+          "retryOnFail": true,
+          "maxTries": 3,
+          "waitBetweenTries": 5000,
+          "executeOnce": true
+        }
+      ],
+      "connections": {
+        "Every day at 8": {
+          "main": [
+            [
+              {
+                "node": "Get newest issues",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Get newest issues": {
+          "main": [
+            [
+              {
+                "node": "Split into issues",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Split into issues": {
+          "main": [
+            [
+              {
+                "node": "Found in the last 2 days",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Found in the last 2 days": {
+          "main": [
+            [
+              {
+                "node": "Skip issues already sent",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        },
+        "Skip issues already sent": {
+          "main": [
+            [
+              {
+                "node": "Post to Teams",
+                "type": "main",
+                "index": 0
+              }
+            ]
+          ]
+        }
+      },
+      "settings": {
+        "executionOrder": "v1"
+      }
+    }
+    ```
+    </Accordion>
+  </Step>
+  <Step title="Add the key to n8n">
+    Open the **Get newest issues** node and create a **Bearer Auth** credential. Paste the key into **Bearer Token**.
+  </Step>
+  <Step title="Connect Teams">
+    Open the **Post to Teams** node, connect your Microsoft account, then pick the **Team** and **Channel**.
+  </Step>
+  <Step title="Test and publish">
+    Choose **Execute workflow** to run it once. If no critical or serious issue was found in the last 2 days, nothing is posted. Then publish the workflow.
+  </Step>
+</Steps>
+
+- The workflow runs in your n8n time zone. Change the time in the **Every day at 8** node.
+- Each run reads the 100 newest issues that are still open. If you find more than that in a day, run the workflow more often.
+- The message lists the first 20 issues and gives the total.
+- To cover one site, add `&domain_id=` and the domain's `id` to the address in **Get newest issues**. [`GET /v1/domains`](/api-reference/domains/list-domains) lists the IDs.
+
+## Build your own
+
+**Start a scan.** Add an **HTTP Request** node with the method `POST`, the address `https://app.ilitylabs.com/v1/domains/example-com/scans`, your **Bearer Auth** credential, and `{}` as the JSON body. Replace `example-com` with your domain's slug. This needs Plus or Pro, and [each scan counts toward your scanned URLs](/api/overview#what-a-key-can-do).
+
+**Act when a scan finishes.** Add an endpoint for `scan.completed`, and remove the **Only critical and serious** node, because a [scan event](/api/webhooks#scan-events) has no issue in it. Its `issues_found` counts every issue the scan found, not only new ones.
+
+**Give an n8n AI agent access to Ility.** Add an **MCP Client Tool** node to your **AI Agent**. Set **Endpoint** to `https://app.ilitylabs.com/mcp`, **Server Transport** to **HTTP Streamable**, and **Authentication** to **Bearer Auth** with your API key. Under **Tools to Include**, choose **Selected** to limit what the agent can do. See [Tools](/mcp/tools) for the list.
+
+## Troubleshooting
+
+| Problem | What to check |
+| --- | --- |
+| **Send test** reports `404` | Publish the workflow, and use the production URL, not the test URL. |
+| The test arrives in n8n, but nothing is posted | In n8n, open **Executions** and find the node where the run stopped. If it's **Only from Ility**, paste the signing secret again and check that your server's clock is right. |
+| Events stopped after you rotated the secret | Put the new signing secret in the **Crypto** credential. The old one works for 24 hours. |
+| **Get newest issues** fails with `403` | The key is wrong or revoked, or the plan doesn't include the API. The `detail` in the response says which. |
+| Teams or monday.com refused the message | Fix the node, then retry the run from **Executions**. Ility doesn't send the event again, because n8n already accepted it. |
