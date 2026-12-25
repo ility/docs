@@ -7,8 +7,9 @@ A **launch** takes a new site from its staging address to its live one. You say
 what has to be true first. Ility checks those criteria against your results,
 keeps a record of the day the site went live, and then crawls the live address.
 
-Launches are part of the Plus and Pro plans. The two manual testing criteria are
-part of Pro. A staging site and its live site count as two surfaces.
+Launches are part of the Plus and Pro plans, and the two manual testing criteria
+are part of Pro. See [Plans and usage](/billing/plans-and-usage). A staging site
+and a live site at different addresses count as two surfaces.
 
 <Note>
   Launch criteria belong to your team. Meeting them doesn't mean the site meets
@@ -33,33 +34,42 @@ owner or a member with access to every surface.
     Ility suggests a set. Change them to match what your team agreed.
   </Step>
   <Step title="Choose Plan launch">
-    **Launch** now appears in the sidebar for this surface.
+    **Launch** now appears in the sidebar for this surface. Start later launches
+    from that page.
   </Step>
 </Steps>
 
 You can change the criteria until the site is live. Choose **Edit criteria** from
-**More launch actions**.
+**More launch actions**. To stop, choose **Cancel launch** there. Its summary links
+stop showing results.
 
 ## Launch criteria
 
+These are the names on the form. The **Launch** page words some of them to match
+your choices, such as "No critical or serious issues open".
+
 | Criterion | Met when |
 | --- | --- |
-| **Every page scanned** | Every page Ility would scan has a result from the last 7, 14, or 30 days, with nothing left to look at. |
+| **Every page scanned** | Every page Ility would scan has a result from the last 7, 14, or 30 days, at the surface's WCAG target or above, with nothing left to look at. |
 | **No open issues at this severity or worse** | No issue at that severity is open, whether a scan or a person found it. |
-| **Manual testing finished for this launch** | Manual testing you started after planning the launch covers every priority page, and every question has an answer. |
+| **Manual testing finished for this launch** | Manual testing you started after planning the launch covers every priority page, and every question was answered in the last 30 days. **Not sure** doesn't count as an answer. |
 | **No WCAG A or AA failures found by hand** | Manual testing is finished, and no open issue that a person found fails a WCAG A or AA criterion. |
 | **Your own checks** | A person confirmed each one. Use these for things Ility can't see, such as a client's approval. |
 
-Sometimes Ility can't tell whether a criterion is met, for example because a page
-hasn't been scanned lately. It says why, and what to do next. That never counts
-as met.
+**Can't tell yet** means Ility doesn't have enough results to say, for example
+because the site hasn't been scanned or a scan is still running. Ility says why,
+and what to do next. It never counts as met.
+
+If the form says manual testing isn't turned on for your workspace, you can't use
+those two criteria yet.
 
 ### Scan results to look at
 
 A person can accept two kinds of scan result: a warning that a scan found no
 issues at all, and a page that couldn't be scanned. Look at the page yourself
 first, then choose **Accept** and say what you checked. A newer scan with the
-same result needs a new look.
+same result needs a new look. For other scan warnings, fix the cause and scan the
+site again.
 
 ### Your own checks
 
@@ -81,7 +91,8 @@ live address.
   </Step>
   <Step title="Check the live address">
     Ility opens the address and shows the page's title. Answer
-    **Is this the new site?** If you still see the old site, come back later.
+    **Is this the new site?** If Ility can't open the
+    address, open it yourself. If you still see the old site, come back later.
   </Step>
   <Step title="Choose Mark as live again">
     Ility saves the criteria and results as they are now. The record can't be
@@ -89,7 +100,10 @@ live address.
   </Step>
 </Steps>
 
-If the live address is new to Ility, it's added as a surface. When your plan has
+If the live address is new to Ility, it's added as a surface with the same WCAG
+target and excluded pages, and the same scan schedule if your plan includes
+schedules. The [scan login](/surfaces/scan-behind-a-login) and the robots.txt
+setting aren't copied, because staging sites often need different ones. When your plan has
 no place for it, an owner can archive the staging site in the same step. You can
 still read the launch after that.
 
@@ -100,7 +114,7 @@ still read the launch after that.
    URLs the scan would use first.
 3. After the scan, the **Launch** page shows the issues open on the live site.
 
-If the new site replaced an old one, **Issues from the old site** lists open
+If the live address was already a separate surface in Ility, **Issues from the old site** lists open
 issues that haven't been seen since before the launch. Check them, then resolve
 the ones that are gone.
 
@@ -112,12 +126,14 @@ important pages again at the live address.
 The saved record doesn't change. From **More launch actions**:
 
 - **Add a correction** puts a dated note beside the record.
-- **Undo launch** says the site was rolled back. It doesn't change any surface.
+- **Undo launch** says the site was rolled back. It doesn't change any
+  surface. To launch again, plan a new launch.
 
 ## Share the summary
 
 Under **Share the summary**, choose **Make a link**. Anyone with the link can read
-the criteria and results without signing in, until you turn the link off. Copy
+the criteria and results without signing in, until you turn the link off
+or cancel the launch. Copy
 the link right away, because Ility can't show it again.
 
 The summary leaves these out unless you add them:
@@ -132,9 +148,11 @@ The summary leaves these out unless you add them:
 | Person | Can |
 | --- | --- |
 | Owner, or member with access to every surface | Plan a launch, confirm checks, mark the site as live, and share the summary |
-| Owner only | Archive the staging site to make room for the live one |
+| Owner only | Archive the staging site to make room for the live one, and remove a note from the history |
 | Viewer | Read the launch |
-| Anyone limited to some surfaces | Read the launch, without names, notes, or reasons |
+| Anyone limited to some surfaces | Read the launch if they can open the site being tested, without names, notes, or reasons |
+
+To limit someone to some surfaces, see [Client access](/team/client-access).
 
 API keys and connected apps can't use launches. A person has to say that a site
 is live.
