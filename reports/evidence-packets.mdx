@@ -3,10 +3,11 @@ title: "Evidence packets"
 description: "Download a dated record of what Ility tested on a surface, what it found, and when each issue was fixed."
 ---
 
-Sometimes someone asks you to show your accessibility work: a procurement questionnaire, an internal audit, or a customer's legal team. If Ility has been scanning a surface, it already holds that record. An evidence packet turns it into two files you can hand over:
+Sometimes someone asks you to show your accessibility work: a procurement questionnaire, an internal audit, or a customer's legal team. If Ility has been scanning a surface, it already holds that record. An evidence packet turns it into files you can hand over:
 
 - A CSV issue register, with one row per issue.
 - A PDF evidence document.
+- If people have tested the surface by hand in Ility, a CSV of their results, with one row per result.
 
 Evidence packets need the Plus or Pro plan. See [Plans and usage](/billing/plans-and-usage).
 
@@ -15,12 +16,28 @@ Evidence packets need the Plus or Pro plan. See [Plans and usage](/billing/plans
 A packet covers one surface and everything Ility knows about it when you generate it:
 
 - The scan record: which scans ran and how many pages they tested.
-- Each issue's history, with timestamps: when it was found, when its status changed, and whether a later scan confirmed the fix.
+- Each issue's history, with timestamps: when it was found, when its status changed, and whether a later scan or manual test confirmed the fix.
 - The note someone added when they last marked an issue **Resolved**, **Won't fix**, or **False positive**, if they added one, so a reader can see why.
 - How issues break down by severity and by WCAG success criterion.
 - Automated coverage.
 
-A packet reports automated results only. It doesn't include a manual audit, testing with assistive technology, or human review of the WCAG criteria that automated testing can't check. Every page says so. A passing automated result isn't a conformance claim, and a packet isn't a VPAT.
+Issues you imported from another tool or audit aren't in a packet.
+
+A packet isn't a VPAT. Neither a passing scan nor a passing manual test is a conformance claim, and the packet says so.
+
+### Manual tests
+
+If people have tested the surface by hand in Ility, the packet covers their work next to the scans, and every page says **scans and manual tests**. It adds:
+
+- Who tested, when, on which pages and flows, and with which browser and screen reader.
+- Each WCAG criterion, with what scans found beside what people found.
+- The criteria nobody has tested yet.
+
+A page tested with more than one setup counts under its worst result, so a pass in one browser never hides a fail in another. **Can't tell** is never counted as a pass.
+
+What a tester wrote about a problem is part of the issue, so it's in the packet. Other notes on their results aren't.
+
+If nobody has tested the surface by hand, every page says **automated only**.
 
 ## Generate a packet
 
@@ -32,7 +49,7 @@ A packet reports automated results only. It doesn't include a manual audit, test
     Choose **Generate evidence packet**. Ility builds it in the background, which usually takes under a minute. You can leave the page while it works.
   </Step>
   <Step title="Download the files">
-    When **Evidence packet ready** appears, choose **Download CSV** or **Download PDF**.
+    When **Evidence packet ready** appears, choose **Download CSV** or **Download PDF**. **Download manual tests CSV** appears when the packet has manual results.
   </Step>
 </Steps>
 
@@ -40,7 +57,7 @@ Anyone who can open the surface can generate and download its packets, including
 
 ## Download an earlier packet
 
-**Recent packets** lists the surface's last five packets, with when each was generated and how many issues, scans, and pages it covers. Choose **CSV** or **PDF** next to a packet to download it again without building a new one.
+**Recent packets** lists the surface's last five packets, with when each was generated and how many issues, scans, pages, and manual results it covers. Choose **CSV** or **PDF** next to a packet to download it again without building a new one.
 
 If a download fails, the packet may no longer be available. Generate a new one.
 
