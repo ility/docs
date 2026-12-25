@@ -171,7 +171,8 @@
               "api/overview",
               "api/api-keys",
               "api/trigger-a-scan",
-              "api/webhooks"
+              "api/webhooks",
+              "api/n8n"
             ]
           },
           {
