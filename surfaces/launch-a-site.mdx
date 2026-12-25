@@ -1,0 +1,166 @@
+---
+title: "Launch a site"
+description: "Set launch criteria for a staging site, check them against real results, and record what was true on the day it goes live."
+---
+
+A **launch** takes a new site from its staging address to its live one. You say
+what has to be true first. Ility checks those criteria against your results,
+keeps a record of the day the site went live, and then crawls the live address.
+
+Launches are part of the Plus and Pro plans, and the two manual testing criteria
+are part of Pro. See [Plans and usage](/billing/plans-and-usage). A staging site
+and a live site at different addresses count as two surfaces.
+
+<Note>
+  Launch criteria belong to your team. Meeting them doesn't mean the site meets
+  WCAG. Automated testing finds some issues, not all.
+</Note>
+
+## Plan a launch
+
+Start from the surface you test now, usually the staging site. You need to be an
+owner or a member with access to every surface.
+
+If the site asks for a username and password, add them as its
+[scan login](/surfaces/scan-behind-a-login) so Ility can crawl and scan it. The
+launch form tells you when Ility was asked for one.
+
+<Steps>
+  <Step title="Open the launch form">
+    On the surface's **Overview**, open **More surface actions** beside
+    **Run scan**, then choose **Plan a launch**.
+  </Step>
+  <Step title="Enter the live address">
+    Use the address visitors will type, such as `www.example.com`. If you're
+    rebuilding a site in place, enter the same address you test now.
+  </Step>
+  <Step title="Choose your launch criteria">
+    Ility suggests a set. Change them to match what your team agreed.
+  </Step>
+  <Step title="Choose Plan launch">
+    **Launch** now appears in the sidebar for this surface. Start later launches
+    from that page.
+  </Step>
+</Steps>
+
+You can change the criteria until the site is live. Choose **Edit criteria** from
+**More launch actions**. To stop, choose **Cancel launch** there. Its summary links
+stop showing results.
+
+## Launch criteria
+
+These are the names on the form. The **Launch** page words some of them to match
+your choices, such as "No critical or serious issues open".
+
+| Criterion | Met when |
+| --- | --- |
+| **Every page scanned** | Every page Ility would scan has a result from the last 7, 14, or 30 days, at the surface's WCAG target or above, with nothing left to look at. |
+| **No open issues at this severity or worse** | No issue at that severity is open, whether a scan or a person found it. |
+| **Manual testing finished for this launch** | Manual testing you started after planning the launch covers every priority page, and every question was answered in the last 30 days. **Not sure** doesn't count as an answer. |
+| **No WCAG A or AA failures found by hand** | Manual testing is finished, and no open issue that a person found fails a WCAG A or AA criterion. |
+| **Your own checks** | A person confirmed each one. Use these for things Ility can't see, such as a client's approval. |
+
+**Can't tell yet** means Ility doesn't have enough results to say, for example
+because the site hasn't been scanned or a scan is still running. Ility says why,
+and what to do next. It never counts as met.
+
+When the site asks for a password that Ility doesn't have, choose
+**Go to Scan login**, add or correct the login, then crawl and scan the site. A
+login form isn't noticed this way, so add its scan login yourself.
+
+If the form says manual testing isn't turned on for your workspace, you can't use
+those two criteria yet.
+
+### Scan results to look at
+
+A person can accept two kinds of scan result: a warning that a scan found no
+issues at all, and a page that couldn't be scanned. Look at the page yourself
+first, then choose **Accept** and say what you checked. A newer scan with the
+same result needs a new look. For other scan warnings, fix the cause and scan the
+site again.
+
+### Your own checks
+
+Choose **Confirm** when a check is done. Ility saves your name and the date. If
+something changes, choose **Take back**.
+
+## Mark the site as live
+
+Ility doesn't publish your site. Do this once visitors see the new site at its
+live address.
+
+<Steps>
+  <Step title="Choose Mark as live">
+    It's at the top of the **Launch** page.
+  </Step>
+  <Step title="Read what's left">
+    You can launch with something left. Say why under **Why launch now?**. Your
+    reason is saved with your name.
+  </Step>
+  <Step title="Check the live address">
+    Ility opens the address and shows the page's title. Answer
+    **Is this the new site?** If Ility can't open the
+    address, open it yourself. If you still see the old site, come back later.
+  </Step>
+  <Step title="Choose Mark as live again">
+    Ility saves the criteria and results as they are now. The record can't be
+    edited.
+  </Step>
+</Steps>
+
+If the live address is new to Ility, it's added as a surface with the same WCAG
+target and excluded pages, and the same scan schedule if your plan includes
+schedules. The [scan login](/surfaces/scan-behind-a-login) and the robots.txt
+setting aren't copied, because staging sites often need different ones. When your plan has
+no place for it, an owner can archive the staging site in the same step. You can
+still read the launch after that.
+
+## After the launch
+
+1. Ility crawls the live site to find its pages.
+2. When the crawl is done, choose **Scan now**. The page shows how many scanned
+   URLs the scan would use first.
+3. After the scan, the **Launch** page shows the issues open on the live site.
+
+If the live address was already a separate surface in Ility, **Issues from the old site** lists open
+issues that haven't been seen since before the launch. Check them, then resolve
+the ones that are gone.
+
+Manual testing on the staging site doesn't cover the live site. Test the most
+important pages again at the live address.
+
+### Correct or undo a launch
+
+The saved record doesn't change. From **More launch actions**:
+
+- **Add a correction** puts a dated note beside the record.
+- **Undo launch** says the site was rolled back. It doesn't change any
+  surface. To launch again, plan a new launch.
+
+## Share the summary
+
+Under **Share the summary**, choose **Make a link**. Anyone with the link can read
+the criteria and results without signing in, until you turn the link off
+or cancel the launch. Copy
+the link right away, because Ility can't show it again.
+
+The summary leaves these out unless you add them:
+
+- People's names
+- Notes and corrections
+- The reason for launching with something left
+- The live address, and what is open there now
+
+## Who can do what
+
+| Person | Can |
+| --- | --- |
+| Owner, or member with access to every surface | Plan a launch, confirm checks, mark the site as live, and share the summary |
+| Owner only | Archive the staging site to make room for the live one, and remove a note from the history |
+| Viewer | Read the launch |
+| Anyone limited to some surfaces | Read the launch if they can open the site being tested, without names, notes, or reasons |
+
+To limit someone to some surfaces, see [Client access](/team/client-access).
+
+API keys and connected apps can't use launches. A person has to say that a site
+is live.
