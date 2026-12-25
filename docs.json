@@ -121,6 +121,12 @@
             ]
           },
           {
+            "group": "Manual testing",
+            "pages": [
+              "testing/manual-testing"
+            ]
+          },
+          {
             "group": "Issues",
             "pages": [
               "issues/understanding-issues",
