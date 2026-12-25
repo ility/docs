@@ -47,6 +47,7 @@ Each row is one issue. The CSV columns and the JSON fields have the same names, 
 | `closed_at` | When it was resolved or closed. Empty while it's open. |
 | `app_url` | A link to the issue in Ility |
 | `id` | The issue's ID |
+| `client_id`, `client_name` | The client its surface is filed under. The CSV has these columns only in a workspace that uses clients, which is for partners. In JSON they're `null` when there's no client. |
 
 Times are in UTC, in ISO 8601 format, such as `2026-12-10T14:30:00.000Z`.
 
