@@ -107,7 +107,8 @@
               "surfaces/add-a-surface",
               "surfaces/import-surfaces",
               "surfaces/surface-settings",
-              "surfaces/scan-behind-a-login"
+              "surfaces/scan-behind-a-login",
+              "surfaces/launch-a-site"
             ]
           },
           {
