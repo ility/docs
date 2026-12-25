@@ -667,7 +667,26 @@ This workflow runs every morning at 8 and posts one Teams message with the new c
             "url": "https://app.ilitylabs.com/v1/issues?severity=critical&severity=serious&sort=found&order=desc&limit=100",
             "authentication": "genericCredentialType",
             "genericAuthType": "httpBearerAuth",
-            "options": {}
+            "options": {
+              "pagination": {
+                "pagination": {
+                  "paginationMode": "updateAParameterInEachRequest",
+                  "parameters": {
+                    "parameters": [
+                      {
+                        "type": "qs",
+                        "name": "page",
+                        "value": "={{ $pageCount + 1 }}"
+                      }
+                    ]
+                  },
+                  "paginationCompleteWhen": "other",
+                  "completeExpression": "={{ $response.body.items.length < 100 || DateTime.fromISO($response.body.items.at(-1).first_seen_at) < $now.minus({ days: 2 }) }}",
+                  "limitPagesFetched": true,
+                  "maxRequests": 50
+                }
+              }
+            }
           },
           "id": "3d60b54d-7915-5ddf-b624-91b5106004e1",
           "name": "Get newest issues",
@@ -850,7 +869,7 @@ This workflow runs every morning at 8 and posts one Teams message with the new c
 </Steps>
 
 - The workflow runs in your n8n time zone. Change the time in the **Every day at 8** node.
-- Each run reads the 100 newest issues that are still open. If you find more than that in a day, run the workflow more often.
+- Each run looks for open issues found in the last 2 days, up to 5,000 of them, and leaves out the ones it already sent.
 - The message lists the first 20 issues and gives the total.
 - To cover one site, add `&domain_id=` and the domain's `id` to the address in **Get newest issues**. [`GET /v1/domains`](/api-reference/domains/list-domains) lists the IDs.
 
