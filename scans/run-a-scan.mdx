@@ -18,6 +18,8 @@ There are several ways to start a scan, depending on what you want to check.
 
 Scans use the surface's [settings](/surfaces/surface-settings): its WCAG target and its enabled engines. Excluded pages are skipped.
 
+A scan of only the unscanned pages updates issues like any other scan. Its pages count toward the pages scanned in the **Automated coverage** card. If it tests no more pages than your last full scan, the card's other figures still come from that full scan.
+
 If scheduled scanning is turned on for a surface, Ility also scans it automatically, as often as the surface's settings say.
 
 <Note>
@@ -55,6 +57,8 @@ Sometimes a single page can't be scanned. The scan carries on with the other pag
 | Rate limited | The site refused repeated requests (HTTP 429 or 503) through every retry. Scanning fewer pages at once usually clears it. |
 | HTTP error | The page returned an error status, so there was nothing to scan. |
 | Redirects off-site | The URL redirects to a different site. Update the link or exclude the page. |
+| Bot check | The site showed a bot check instead of the page. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again. |
+| No content | The page came up empty, though its last scan found content. Its issues stay as they were. Check that the page loads, then scan it again. |
 | Blocked address | The URL resolved to a private or internal address. Ility only scans publicly reachable sites. |
 | Signed out | The page sent Ility to the login screen, or showed a sign-in form in place of its content, while Ility was signed in. Check that the [scan login](/surfaces/scan-behind-a-login)'s account can see this page. |
 | Sign-out link skipped | The URL looks like a sign-out link, so Ility didn't open it. Opening it would end the login for every page after it. |
@@ -63,7 +67,7 @@ Sometimes a single page can't be scanned. The scan carries on with the other pag
 | Could not reach the page | The browser couldn't connect to the page. |
 
 <Tip>
-  If your site blocks unfamiliar traffic with a firewall or bot protection, pages may fail with rate limiting or HTTP errors. Allow Ility's crawler through. See [About IlityBot](/scans/ilitybot).
+  If your site blocks unfamiliar traffic with a firewall or bot protection, pages may fail with a bot check, rate limiting, or HTTP errors. Allow Ility's crawler through. See [About IlityBot](/scans/ilitybot).
 </Tip>
 
 ## Compare two scans
