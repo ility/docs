@@ -23,6 +23,9 @@
       "name": "Surfaces"
     },
     {
+      "name": "Clients"
+    },
+    {
       "name": "Domains"
     },
     {
@@ -107,6 +110,15 @@
           {
             "schema": {
               "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "client_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
               "enum": [
                 "active",
                 "archived",
@@ -177,6 +189,16 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "`client_id` from a person limited to some surfaces",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -226,6 +248,37 @@
         ],
         "summary": "Get a surface",
         "description": "Returns one surface, including the domain it wraps and that domain's slug."
+      }
+    },
+    "/v1/clients": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientListResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (restricted access)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Clients"
+        ],
+        "summary": "List clients",
+        "description": "Lists the workspace's clients by name, each with its active surfaces, their open issues by severity, and the last full-site scan. `open_issues` is `null` until a surface has been scanned or an issue is found. Use a client's `id` as `client_id` to filter surfaces, issues, and the issue export. Only Ility partners can add clients, so the list is empty in most workspaces. A person limited to some surfaces gets a `403`."
       }
     },
     "/v1/domains": {
@@ -1005,6 +1058,15 @@
               "format": "uuid"
             },
             "required": false,
+            "name": "client_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
             "name": "scan_id",
             "in": "query"
           },
@@ -1341,6 +1403,16 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "`client_id` from a person limited to some surfaces",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -1362,6 +1434,15 @@
             },
             "required": false,
             "name": "domain_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "client_id",
             "in": "query"
           },
           {
@@ -1696,6 +1777,16 @@
           },
           "400": {
             "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`client_id` from a person limited to some surfaces",
             "content": {
               "application/json": {
                 "schema": {
@@ -2106,6 +2197,16 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "A broken link issue, which a crawl checks again, not a scan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -2282,6 +2383,85 @@
         },
         "required": [
           "total",
+          "items"
+        ]
+      },
+      "Client": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "surface_count": {
+            "type": "integer"
+          },
+          "scanned_surface_count": {
+            "type": "integer"
+          },
+          "open_issues": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SeverityBreakdown"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_scan_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "workspace_id",
+          "name",
+          "description",
+          "surface_count",
+          "scanned_surface_count",
+          "open_issues",
+          "last_scan_at",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ClientListResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Client"
+            }
+          }
+        },
+        "required": [
           "items"
         ]
       },
@@ -2551,6 +2731,13 @@
               "daily"
             ]
           },
+          "scan_schedule_starts_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
           "group_id": {
             "type": [
               "string",
@@ -2564,6 +2751,19 @@
               "null"
             ],
             "format": "uuid"
+          },
+          "client_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "client_name": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "entitlements": {
             "$ref": "#/components/schemas/DomainEntitlements"
@@ -2589,8 +2789,11 @@
           "scan_schedule_enabled",
           "availability_checks_enabled",
           "scan_schedule_cadence",
+          "scan_schedule_starts_at",
           "group_id",
           "surface_id",
+          "client_id",
+          "client_name",
           "entitlements"
         ]
       },
@@ -2977,6 +3180,19 @@
             ],
             "format": "uuid"
           },
+          "client_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "client_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "app_url": {
             "type": "string",
             "format": "uri"
@@ -3126,6 +3342,8 @@
           "domain_name",
           "group_id",
           "surface_id",
+          "client_id",
+          "client_name",
           "app_url",
           "external_url",
           "external_provider",
@@ -3207,6 +3425,19 @@
             ]
           },
           "latest_help_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "client_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "client_name": {
             "type": [
               "string",
               "null"
@@ -3358,6 +3589,8 @@
           "severity",
           "status",
           "latest_help_text",
+          "client_id",
+          "client_name",
           "app_url",
           "external_url",
           "external_provider",
@@ -3518,6 +3751,19 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "client_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "client_name": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -3546,7 +3792,9 @@
           "last_seen_at",
           "closed_at",
           "app_url",
-          "id"
+          "id",
+          "client_id",
+          "client_name"
         ]
       },
       "IssueExportResponse": {
@@ -4858,6 +5106,19 @@
             ],
             "format": "uuid"
           },
+          "client_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "client_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "type": {
             "type": "string",
             "enum": [
@@ -4915,6 +5176,8 @@
           "id",
           "workspace_id",
           "group_id",
+          "client_id",
+          "client_name",
           "type",
           "name",
           "config",
