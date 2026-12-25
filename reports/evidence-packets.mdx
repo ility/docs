@@ -33,11 +33,11 @@ If people have tested the surface by hand in Ility, the packet covers their work
 - Each WCAG criterion, with what scans found beside what people found.
 - The criteria nobody has tested yet.
 
-A page tested with more than one setup counts under its worst result, so a pass in one browser never hides a fail in another. **Can't tell** is never counted as a pass.
+A page tested with more than one setup counts under its worst result, so a pass in one browser never hides a fail in another. **Can't tell** is never counted as a pass. A fix to a problem someone found by hand counts as confirmed only once it's tested again with the same setup.
 
 What a tester wrote about a problem is part of the issue, so it's in the packet. Other notes on their results aren't.
 
-If nobody has tested the surface by hand, every page says **automated only**.
+If nobody has tested the surface by hand, every page says **automated only**. If no scan has finished, every page says **manual tests only**.
 
 ## Generate a packet
 
@@ -57,7 +57,7 @@ Anyone who can open the surface can generate and download its packets, including
 
 ## Download an earlier packet
 
-**Recent packets** lists the surface's last five packets, with when each was generated and how many issues, scans, pages, and manual results it covers. Choose **CSV** or **PDF** next to a packet to download it again without building a new one.
+**Recent packets** lists the surface's last five packets, with when each was generated and how many issues, scans, pages, and manual results it covers. Choose **CSV**, **PDF**, or **Manual tests CSV** next to a packet to download it again without building a new one.
 
 If a download fails, the packet may no longer be available. Generate a new one.
 
