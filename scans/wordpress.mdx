@@ -58,6 +58,23 @@ Publishing never waits for Ility. If a scan can't run, the panel says why.
 
 The panel needs the block editor. Pages you publish in the classic editor are still scanned, and their issues show in Ility.
 
+## Fix alt text from the media library
+
+The plugin also adds alt text tools to the WordPress media library. They work before you connect your site, and on every plan.
+
+WordPress keeps one alt text in the library and a separate copy on each page that uses the image. Changing the library doesn't change those pages.
+
+1. In WordPress, go to **Media** and switch to the list view. The **Library alt text** column shows which images have no alt text, text that may be a file name, or the same text as other images. Use the filter to list one kind.
+2. Choose **Where it's used** on an image to see its alt text on each page.
+3. Select the uses to change. Enter the new alt text, or choose **No alt text, because the image is decorative**.
+4. Choose **Update selected uses**. WordPress keeps a revision of each page.
+
+If your site is connected, updating a published page can start a scan, which uses one scanned URL.
+
+Some uses can only be changed in the editor, such as Cover blocks and pages made in Elementor or Beaver Builder. The list says why. It doesn't find images from custom fields, galleries, widgets, or theme files.
+
+To mark an image as decorative in the library, open its details and select **Decorative in the library**, or use the bulk action. This keeps it out of the **No alt text** list. It doesn't change any page.
+
 ## What isn't scanned
 
 - Drafts, scheduled posts until they go live, and private or password-protected content
