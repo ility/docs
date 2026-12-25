@@ -34,6 +34,13 @@ OPERATIONS = {
         "Get a surface",
         "Returns one surface, including the domain it wraps and that domain's slug.",
     ),
+    ("/v1/clients", "get"): (
+        "Clients",
+        "List clients",
+        "Lists the workspace's clients by name, each with its surface count, open issues by severity, and last scan. "
+        "Use a client's `id` as `client_id` to filter surfaces, issues, and the issue export. "
+        "Only partner workspaces have clients; the list is empty in any other.",
+    ),
     ("/v1/domains", "get"): (
         "Domains",
         "List domains",
@@ -155,7 +162,7 @@ OPERATIONS = {
     ),
 }
 
-TAG_ORDER = ["Workspaces", "Surfaces", "Domains", "Scans", "Issues"]
+TAG_ORDER = ["Workspaces", "Surfaces", "Clients", "Domains", "Scans", "Issues"]
 
 
 def collect_refs(node, found):
