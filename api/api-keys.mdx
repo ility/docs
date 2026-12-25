@@ -17,7 +17,7 @@ Only workspace owners can manage keys, and only while signed in to the app.
     Under **Create a key**, enter a **Key name** that says where the key will be used, such as "GitHub Actions" or "Claude Desktop".
   </Step>
   <Step title="Choose what it can access">
-    Under **Access**, keep **Whole workspace** for scripts, CI jobs, and MCP clients. For the [WordPress plugin](/scans/wordpress), choose **One surface, for WordPress**, then the surface.
+    Under **Access**, keep **Whole workspace** for scripts, CI jobs, and MCP clients. The [WordPress plugin](/scans/wordpress) makes its own key when you connect a site. To paste one instead, choose **One surface, for WordPress**, then the surface.
   </Step>
   <Step title="Copy it">
     Ility shows the full key once. Choose **Copy key** and store it somewhere safe, such as your CI provider's secrets. If you lose it, revoke it and create a new one.
@@ -46,7 +46,7 @@ The same key works with the [MCP server](/mcp/connect).
 - A key works in one workspace, the one it was created in.
 - It acts on behalf of the owner who created it, at most with a member's access. If that person's role is lowered, the key's access is lowered too.
 - If the person who created a key leaves the workspace, every key they created there stops working immediately.
-- A key can't create, list, or revoke keys.
+- A key can't create, list, or revoke keys. A key for one surface can end itself, which the WordPress plugin does when you disconnect a site.
 - A key for one surface can only add and scan pages, and read issues, on that surface. It can't connect to the MCP server. It stops working if the surface is archived or deleted.
 - With a key for the whole workspace, starting scans and crawls needs a plan that includes API triggers. See [API overview](/api/overview#what-a-key-can-do).
 

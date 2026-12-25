@@ -10,28 +10,43 @@ Every plan can use the plugin. Each scan uses one scanned URL from your workspac
 ## Before you start
 
 - Your site is public. Ility opens each page the way a visitor would.
-- Your site is a [surface](/surfaces/add-a-surface) in Ility.
-- You're a workspace owner in Ility, and an administrator in WordPress.
+- You're an administrator in WordPress, and an owner of a workspace in Ility. If you're new to Ility, you create an account along the way.
 
 ## Connect your site
 
 <Steps>
-  <Step title="Create a key in Ility">
-    Go to **Settings**, then the **API keys** tab. Enter a **Key name**, such as "WordPress". Set **Access** to **One surface, for WordPress**, and choose your site under **Surface**. Then choose **Create key** and copy the key.
-  </Step>
   <Step title="Install the plugin">
     In WordPress, go to **Plugins → Add New**, search for "Ility", then install and activate the plugin.
   </Step>
-  <Step title="Paste the key">
-    In WordPress, go to **Settings → Ility**, paste the key under **API key**, and save. The page says **Connected** when Ility knows your site.
+  <Step title="Open Ility from WordPress">
+    Go to **Settings → Ility** and choose **Connect to Ility**. Sign in, or create an account.
+  </Step>
+  <Step title="Choose the workspace">
+    Ility finds the [surface](/surfaces/add-a-surface) for your site's address. If there isn't one, it offers to add your site, which counts toward the surfaces in your plan.
+  </Step>
+  <Step title="Connect">
+    Choose the connect button. You go back to WordPress, which says **Connected**.
   </Step>
 </Steps>
 
 On the same page, choose which content to scan, and whether to scan a page again when it's updated.
 
 <Note>
-  The key can only add and scan pages and read issues on the surface you chose. WordPress keeps it on your server and never sends it to the browser. To keep it out of your database, set `ILITY_API_KEY` in `wp-config.php` instead.
+  Connecting gives your site an [API key](/api/api-keys) that can only add and scan pages and read issues on that surface. WordPress keeps it on your server and never sends it to the browser.
 </Note>
+
+### Use an API key instead
+
+Paste a key when you aren't an owner in Ility, your site doesn't use `https`, or its admin area has a different address.
+
+1. Ask a workspace owner to add the site as a surface. Then, in **Settings → API keys**, they create a key with **Access** set to **One surface, for WordPress**.
+2. In WordPress, go to **Settings → Ility**, open **Use an API key instead**, paste the key, and save.
+
+To keep the key out of your database, set `ILITY_API_KEY` in `wp-config.php` instead.
+
+## Disconnect your site
+
+Go to **Settings → Ility** and choose **Disconnect**. Pages are no longer sent to Ility, and a key that connecting made stops working. Deleting the plugin does the same. A key someone pasted stays active until an owner [revokes it](/api/api-keys#see-and-revoke-keys).
 
 ## Publish a page
 
@@ -53,6 +68,7 @@ Automated checks find only some accessibility issues. People still need to revie
 
 ## Troubleshooting
 
-- **This API key doesn't cover your site:** the key is for a different surface, or the site isn't a surface yet. Add the site, then create a key for it.
-- **Ility didn't accept the API key:** the key was revoked, or the person who created it left the workspace. Create a new one.
+- **Ility no longer accepts this site's API key:** the key was revoked, or the person who connected the site left the workspace. Choose **Connect again**.
+- **This API key doesn't cover your site:** the surface may be archived, or the key is for a different surface. Choose **Connect again**.
+- **Only an owner can connect a site:** choose another workspace, or ask an owner for an API key.
 - **Your workspace has used its scanned URLs:** scans start again when the allowance resets. See [plans and usage](/billing/plans-and-usage).
