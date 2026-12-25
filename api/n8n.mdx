@@ -320,7 +320,7 @@ This workflow posts a channel message for each new critical or serious issue.
 | **Only from Ility** | Stops requests with a wrong signature, or one more than 5 minutes old. |
 | **Only critical and serious** | Stops issues with a lower severity. Edit the conditions to change which issues you get. |
 | **Skip repeats** | Stops an event that has already been through the workflow. |
-| **Post to Teams** | Sends the message. If Teams doesn't answer, it tries up to 3 times. |
+| **Post to Teams** | Sends the message. If that fails, it tries up to 3 times in all. |
 
 Keep the **Only from Ility** node. Without it, anyone who learns the address can post to your channel.
 
@@ -609,7 +609,9 @@ This workflow creates a monday.com item for each new critical or serious issue. 
     Open the **Create monday.com item** node and add your [monday.com credential](https://docs.n8n.io/integrations/builtin/credentials/mondaycom/). Then pick the **Board**.
   </Step>
   <Step title="Fill in your columns">
-    Under **Columns**, add the columns you want to fill, and paste an expression from the table below into each one.
+    Under **Columns**, add the columns you want to fill, and paste an expression from the table below into each one. Text columns work for all of them.
+
+    To show the severity in a Status column, first add the labels `critical` and `serious` to that column in monday.com, spelled exactly like that. n8n rejects a label the column doesn't have.
   </Step>
   <Step title="Publish and test">
     Publish the workflow, then choose **Send test** on the endpoint in Ility. An item that starts with "Test:" appears on the board. Delete it when you're done.
@@ -877,7 +879,7 @@ This workflow runs every morning at 8 and posts one Teams message with the new c
 
 **Start a scan.** Add an **HTTP Request** node with the method `POST`, the address `https://app.ilitylabs.com/v1/domains/example-com/scans`, your **Bearer Auth** credential, and `{}` as the JSON body. Replace `example-com` with your domain's slug. This needs Plus or Pro, and [each scan counts toward your scanned URLs](/api/overview#what-a-key-can-do).
 
-**Act when a scan finishes.** Add an endpoint for `scan.completed`, and remove the **Only critical and serious** node, because a [scan event](/api/webhooks#scan-events) has no issue in it. Its `issues_found` counts every issue the scan found, not only new ones.
+**Act when a scan finishes.** Add an endpoint for `scan.completed`, and remove the **Only critical and serious** node, because a [scan event](/api/webhooks#scan-events) has no issue in it. For the same reason, replace the message or item name, for example with `{{ $json.body.data.scan.domain_name }}: {{ $json.body.data.scan.issues_found }} issues found`. `issues_found` counts every issue the scan found, not only new ones.
 
 **Give an n8n AI agent access to Ility.** Add an **MCP Client Tool** node to your **AI Agent**. Set **Endpoint** to `https://app.ilitylabs.com/mcp`, **Server Transport** to **HTTP Streamable**, and **Authentication** to **Bearer Auth** with your API key. Under **Tools to Include**, choose **Selected** to limit what the agent can do. See [Tools](/mcp/tools) for the list.
 
@@ -889,4 +891,4 @@ This workflow runs every morning at 8 and posts one Teams message with the new c
 | The test arrives in n8n, but nothing is posted | In n8n, open **Executions** and find the node where the run stopped. If it's **Only from Ility**, paste the signing secret again and check that your server's clock is right. |
 | Events stopped after you rotated the secret | Put the new signing secret in the **Crypto** credential. The old one works for 24 hours. |
 | **Get newest issues** fails with `403` | The key is wrong or revoked, or the plan doesn't include the API. The `detail` in the response says which. |
-| Teams or monday.com refused the message | Fix the node, then retry the run from **Executions**. Ility doesn't send the event again, because n8n already accepted it. |
+| Teams or monday.com refused the message | Fix the node, then retry the run from **Executions**. Nothing sends those issues again: Ility knows n8n accepted the event, and the daily summary skips issues it has already handled. |
