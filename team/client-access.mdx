@@ -56,9 +56,23 @@ A member limited to specific surfaces works only with those surfaces:
 - They only see teammates who share a surface with them, and issues can only be assigned to people who can see them.
 - They can't add or change surfaces, groups, imports, or integrations, and they don't see **Usage**, **Billing**, or the **Members**, **Labels**, **Integrations**, and **API keys** settings.
 
-They can read every comment on their surfaces' issues, including ones written before they joined. When someone on your team writes a comment, a line by the comment box [says which people with limited access can read it](/issues/working-with-issues#comment-and-mention-teammates).
+They can read every comment on their surfaces' issues, including ones written before they joined, except [private notes](#private-notes). When someone on your team writes a comment, a line by the comment box [says which people with limited access can read it](/issues/working-with-issues#comment-and-mention-teammates).
 
 Within their surfaces, their role applies as usual. A limited member can run scans and work on issues. A limited viewer can only read.
+
+## Private notes
+
+A private note is a comment on an issue that only people with access to every surface can read. Use one for something your team should know and a client shouldn't read, such as why a fix is taking longer.
+
+Private notes are only in workspaces that Ility has set up as partners, such as agencies. For now, you add one through an [AI assistant](/mcp/tools): ask it to comment with a private note. In the Ility view inside Claude, choose **Private note** under **Who can read this**.
+
+- Owners and members with access to every surface can add private notes. Viewers with access to every surface can read them.
+- Anyone limited to specific surfaces can't read them, whether they're a client or a freelancer. They don't see that a private note exists, and they aren't notified about it.
+- API keys can't read or add private notes. Your assistant has to be connected by signing in to Ility.
+- You can edit or delete a private note, but you can't turn it into a comment, or a comment into a private note.
+- If you give someone access to every surface, they can read all earlier private notes too.
+
+A private note is hidden from clients in Ility. It can still come up in a legal or data request, so don't rely on it to keep something confidential.
 
 ## Limits
 
