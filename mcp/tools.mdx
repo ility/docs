@@ -33,7 +33,7 @@ Each tool calls the [Ility API](/api/overview) on your behalf, so it sees the sa
 
 In assistants that support MCP Tasks, the assistant waits for these scans to finish. It gets the finished scans back, and for `recheck_issue` the issue as it now stands, so it doesn't have to check `get_scan` on its own. Other assistants get the queued scans right away and follow them with `get_scan`.
 
-`comment_on_issue`, `set_issue_status`, `set_issues_status`, `assign_issue`, and `set_issue_labels` change issues. Each change shows on the issue's timeline under your name, marked with the assistant or API key it came through. Every other tool only reads.
+`comment_on_issue`, `set_issue_status`, `set_issues_status`, `assign_issue`, and `set_issue_labels` change issues. Each change shows on the issue's timeline under your name, marked with the assistant or API key it came through. Clients with access to the surface can read these comments and status notes. Every other tool only reads.
 
 ## Questions the assistant asks you
 
