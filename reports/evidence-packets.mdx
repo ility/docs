@@ -9,7 +9,7 @@ Sometimes someone asks you to show your accessibility work: a procurement questi
 - A PDF evidence document.
 - If people have tested the surface by hand in Ility, a CSV of their results, with one row per result.
 
-Evidence packets need the Plus or Pro plan. See [Plans and usage](/billing/plans-and-usage).
+Evidence packets need the Plus or Pro plan. Testing by hand in Ility needs Pro. See [Plans and usage](/billing/plans-and-usage).
 
 ## What a packet covers
 
@@ -21,9 +21,9 @@ A packet covers one surface and everything Ility knows about it when you generat
 - How issues break down by severity and by WCAG success criterion.
 - Automated coverage.
 
-Issues you imported from another tool or audit aren't in a packet.
+Issues that only came from an import aren't in a packet. If a scan or a manual test also finds one, it is.
 
-A packet isn't a VPAT. Neither a passing scan nor a passing manual test is a conformance claim, and the packet says so.
+A packet isn't a VPAT. Neither a passing scan nor a passing manual test is a conformance claim, and the packet says so. Automated testing finds some issues, not all. People need to review the rest.
 
 ### Manual tests
 
@@ -31,13 +31,15 @@ If people have tested the surface by hand in Ility, the packet covers their work
 
 - Who tested, when, on which pages and flows, and with which browser and screen reader.
 - Each WCAG criterion, with what scans found beside what people found.
-- The criteria nobody has tested yet.
+- The criteria still untested: no pass or fail from the latest full-site scan, and no answer from a person beyond **Can't tell**.
 
-A page tested with more than one setup counts under its worst result, so a pass in one browser never hides a fail in another. **Can't tell** is never counted as a pass. A fix to a problem someone found by hand counts as confirmed only once it's tested again with the same setup.
+A page tested with more than one setup counts under its worst result, so a pass in one browser never hides a fail in another. **Can't tell** is never counted as a pass. A fix to a problem someone found by hand counts as confirmed only once it's tested again with the same setup: the same screen reader, browser, operating system, and way of using the page. Versions can differ.
 
-What a tester wrote about a problem is part of the issue, so it's in the packet. Other notes on their results aren't.
+What a tester wrote about a problem is part of the issue, so it can appear in the packet. Other notes on their results don't.
 
-If nobody has tested the surface by hand, every page says **automated only**. If no scan has finished, every page says **manual tests only**.
+A packet names your testers and can include teammates' email addresses. Check it before you share it.
+
+If nobody has tested the surface by hand, every page says **automated only**. If people have tested it but no scan has finished, every page says **manual tests only**.
 
 ## Generate a packet
 
