@@ -60,8 +60,9 @@ Sometimes a single page can't be scanned. The scan carries on with the other pag
 | Bot check | The site showed a bot check instead of the page. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again. |
 | No content | The page came up empty, though its last scan found content. Its issues stay as they were. Check that the page loads, then scan it again. |
 | Blocked address | The URL resolved to a private or internal address. Ility only scans publicly reachable sites. |
-| Signed out | The page sent Ility to the login screen, or showed a sign-in form in place of its content, while Ility was signed in. Check that the [scan login](/surfaces/scan-behind-a-login)'s account can see this page. |
+| Signed out | The page showed what a signed-out visitor sees, such as a sign-in form. Check that the [scan login](/surfaces/scan-behind-a-login) works and its account can see this page. |
 | Sign-out link skipped | The URL looks like a sign-out link, so Ility didn't open it. Opening it would end the login for every page after it. |
+| Action link skipped | The URL looks like it changes something on the site, such as deleting an item, so Ility didn't open it while [signed in](/surfaces/scan-behind-a-login#how-ility-signs-in). |
 | Navigation timed out | The page didn't finish loading in time. |
 | Page took too long | Scanning the page went over its overall time limit. |
 | Could not reach the page | The browser couldn't connect to the page. |
