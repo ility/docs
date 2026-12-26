@@ -11,6 +11,10 @@ Members and owners can set up a scan login. Viewers can see it but not change it
   Use a dedicated test account, never a real person's. Give it access only to what you want scanned. Accounts that need a one-time code aren't supported yet.
 </Warning>
 
+<Note>
+  Don't put a username or password in a web address, such as `https://name:password@staging.example.com`. Everyone who can see a page can see its address, so Ility refuses one when you add it. Use a scan login instead.
+</Note>
+
 ## Choose a sign-in method
 
 | Method | Use it when | Plan |
@@ -92,4 +96,4 @@ curl -X PUT https://app.ilitylabs.com/v1/domains/example-com/scan-auth \
   }'
 ```
 
-Omit `password` on a later `PUT` to keep the stored one. `PUT` returns `403` for `form` on a plan without login forms, `400` for an off-site login URL or a missing logged-in check, and `503` when scan logins aren't available. In that case `GET` returns `available: false`. See [Set a domain's scan login](/api-reference/domains/set-a-domains-scan-login) for the full request and response.
+Omit `password` on a later `PUT` to keep the stored one. `PUT` returns `403` for `form` on a plan without login forms, `400` for an off-site login URL, a login URL with a username or password in it, or a missing logged-in check, and `503` when scan logins aren't available. In that case `GET` returns `available: false`. See [Set a domain's scan login](/api-reference/domains/set-a-domains-scan-login) for the full request and response.
