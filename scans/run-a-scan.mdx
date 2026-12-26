@@ -56,7 +56,7 @@ Sometimes a single page can't be scanned. The scan carries on with the other pag
 | --- | --- |
 | Rate limited | The site refused repeated requests (HTTP 429 or 503) through every retry. Scanning fewer pages at once usually clears it. |
 | HTTP error | The page returned an error status, so there was nothing to scan. |
-| Redirects off-site | The URL redirects to a different site. Update the link or exclude the page. |
+| Redirects off-site | The URL redirects to a page outside this surface: another site or, for a surface that covers one directory, another part of the same site. Update the link or exclude the page. |
 | Bot check | The site showed a bot check instead of the page. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again. |
 | No content | The page came up empty, though its last scan found content. Its issues stay as they were. Check that the page loads, then scan it again. |
 | Not a web page | The URL serves a file, such as a feed, a text file, or an image, so there was no page to scan. Exclude it to leave it out of scans. If it's a document, such as a PDF, your next crawl moves it to [Documents](/scans/documents). |

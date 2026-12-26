@@ -80,6 +80,8 @@ A member limited to specific surfaces doesn't have **Usage** in the sidebar. If 
 
 Unless overages are on, new scans wait until the reset, and automatic scans pause. Re-checking a single issue still works for a few URLs past the limit, so you can confirm a fix. Through the API, a scan that needs more URLs than are left fails with `402` and `reason: "scan_allowance_reached"`.
 
+An automatic scan that needs more URLs than a whole month includes never runs, even after the reset. Owners get an email that names the surface. [Exclude pages](/surfaces/add-a-surface#manage-pages) you don't need to test, or raise the monthly limit.
+
 To keep scanning, an owner can do one of these on the **Billing** page:
 
 - Add **Extra URL blocks** to the plan.
