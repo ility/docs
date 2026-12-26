@@ -41,7 +41,12 @@ Choose **Subscribe** in the **Notifications** section of the sidebar to follow a
 
 After you deploy a fix, choose **Re-check** in the sidebar. Ility rescans only the pages where the issue appears and updates its status when the scan finishes. The sidebar shows progress, and **View in Activity** opens the scan.
 
-A re-check runs Ility's automated checks, so it can only confirm fixes for issues a scan found. An issue a reviewer found in a manual review doesn't offer **Re-check**. If its manual finding is still open, choose **Request re-verification** instead, and a reviewer checks it again. An issue with both kinds of finding can show both actions. [Plans and usage](/billing/plans-and-usage) explains which plans include manual reviews.
+A re-check runs Ility's automated checks, so it can only confirm a fix for an issue those checks report. Two kinds of issue don't offer **Re-check**:
+
+- **An issue a reviewer found in a manual review.** If its manual finding is still open, choose **Request re-verification** instead, and a reviewer checks it again. An issue with both kinds of finding can show both actions.
+- **An issue that no check running on the surface reports**, such as one that came only from an imported file. Check it by hand, then change its status.
+
+[Plans and usage](/billing/plans-and-usage) explains which plans include manual reviews.
 
 ## Fix with AI
 
@@ -55,6 +60,8 @@ Use **External link** in the sidebar to connect the issue to a work item in your
 
 - If an owner has connected GitHub or Asana under **Settings → Integrations**, choose **Send to…** to create a work item from the issue, or **Link existing item** to attach one you already have. Ility shows the linked item's state on the issue.
 - Otherwise, paste the link to the ticket so everyone can find it.
+
+A GitHub connection covers the repositories that the Ility app is installed on and that the person who connected it can open, up to 500. If one is missing, add it to the Ility app in GitHub. Then an owner who can open it chooses **Reconnect** under **Settings → Integrations**. Reconnecting replaces the list with the repositories that owner can open.
 
 Connecting GitHub or Asana needs the Plus or Pro plan. See [Plans and usage](/billing/plans-and-usage).
 
