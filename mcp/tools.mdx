@@ -24,8 +24,8 @@ Each tool calls the [Ility API](/api/overview) on your behalf, so it sees the sa
 | `get_issue_timeline` | One issue's history, oldest first: comments, status changes, assignments, labels, and rechecks. Includes private notes if you can read them. |
 | `list_members` | Lists the workspace's members, with the user ids `assign_issue` takes. |
 | `comment_on_issue` | Adds a comment to an issue. Markdown works. In workspaces with private notes, set `private` to add a [private note](/team/client-access#private-notes) that clients can't read. |
-| `set_issue_status` | Changes an issue's status to open, resolved, won't fix, or false positive, with an optional note saying why. If the issue already has that status, a new note is refused rather than lost. Use `comment_on_issue` for it. |
-| `set_issues_status` | Changes the status of up to 100 issues at once, with an optional note. Issues already in that status are left as they are. If any issue isn't found, none of them change. |
+| `set_issue_status` | Changes an issue's status to open, resolved, won't fix, or false positive, with an optional note saying why. If the issue already has that status, a note is refused. Use `comment_on_issue` instead. |
+| `set_issues_status` | Changes the status of up to 100 issues at once, with an optional note. Issues already in that status are left as they are, without the note. If any issue isn't found, none of them change. |
 | `assign_issue` | Assigns an issue to a workspace member, or unassigns it. |
 | `set_issue_labels` | Replaces an issue's labels with the ones you list. Labels left out are removed. |
 
