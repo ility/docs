@@ -56,6 +56,8 @@ In Claude and other apps that show interactive views, three more tools open an i
 
 Ask, for example, "Open my Ility sites" or "Show me this issue in Ility." Claude shows a card with **Open**, which opens the view in a side pane where Claude offers one, or full screen. Everything you do there goes through the same tools and permissions as the assistant's own calls. When you start a scan, change an issue's status, or re-check an issue, the assistant is told, so it can pick up from there.
 
+On a site's screen, **Download CSV** under the list saves its open issues to a file: up to 1,000, most severe first, for the severity you picked. The button appears in apps that let a view save files.
+
 In apps that can't show interactive views, these tools return the same data as `list_domains`, `get_domain_summary`, and `get_issue`.
 
 When the assistant starts a scan with `trigger_scan`, Claude also shows a scan card in the conversation. The card follows the scan's progress page by page. When the scan finishes, it shows the site's open issues by severity, and the assistant is told the result. **Open** brings that site into the side pane, and **Open in Ility** opens the site in the app. If a scan of the site is already running, the card follows that scan instead.
