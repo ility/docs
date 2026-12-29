@@ -1,0 +1,50 @@
+---
+title: "Audit log"
+description: "Read or download a record of who did what in your workspace, such as creating a key or deleting a site."
+---
+
+The audit log records the actions a security review asks about: who created an API key, who connected an integration, who changed what a client can see, and who deleted a site. Owners read it through the API, as JSON or as a CSV file. It's on every plan that has API keys (see [Plans and usage](/billing/plans-and-usage)).
+
+<Note>
+Only workspace owners can read the audit log. An [API key](/api/api-keys) works when the person who created it is an owner.
+</Note>
+
+## Download it as CSV
+
+```bash
+curl "https://app.ilitylabs.com/v1/audit-events?format=csv" \
+  -H "Authorization: Bearer $ILITY_API_KEY" \
+  -o audit-log.csv
+```
+
+The file holds the newest 5,000 actions. To choose a period, add `since` and `until`:
+
+```bash
+curl "https://app.ilitylabs.com/v1/audit-events?format=csv&since=2027-01-01T00:00:00Z&until=2027-02-01T00:00:00Z" \
+  -H "Authorization: Bearer $ILITY_API_KEY" \
+  -o audit-log-january.csv
+```
+
+When there are older actions, the `X-Ility-Next-Cursor` response header has the cursor for the next file. Pass it as `cursor`. JSON responses return the same value as `next_cursor`. See [Read the audit log](/api-reference/audit-log/read-the-audit-log) for every field.
+
+## What it records
+
+| Area | Actions |
+| --- | --- |
+| API keys | Created, revoked |
+| People | Joined, removed, role changed, access to surfaces changed |
+| Clients | Invitation sent, invitation revoked |
+| Integrations | Connected, disconnected |
+| Webhooks | Endpoint added, changed, or deleted, and its signing secret rotated |
+| Sites | Deleted, scan login set or removed, public page changed |
+| Sharing | Issue links and report shares created or revoked |
+
+Each entry has the time, the action, what it was done to, and who did it, as ids. An entry never holds an email address, a password, or a webhook's address.
+
+Entries can't be edited or deleted through Ility. If a person's data is erased, their entries stay without their id.
+
+## What it doesn't record
+
+- Actions from before the audit log was added.
+- Billing changes, exports, and archiving a surface.
+- Who changed a role in the **Members** tab. The entry shows the change, but not the person who made it.

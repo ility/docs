@@ -156,6 +156,14 @@ OPERATIONS = {
         "Re-check an issue",
         "Rescans the pages where the issue appears. With an API key, the domain's plan must include API triggers.",
     ),
+    ("/v1/audit-events", "get"): (
+        "Audit log",
+        "Read the audit log",
+        "Lists privileged actions in the workspace, newest first, such as creating an API key or deleting a site. "
+        "Pass `format=csv` for a file; its `X-Ility-Next-Cursor` header holds the next cursor. "
+        "Returns up to 500 rows as JSON or 5,000 as CSV unless you set `limit`. "
+        "Only a key created by a workspace owner can read it; any other gets a `403`.",
+    ),
     ("/v1/labels", "get"): (
         "Issues",
         "List labels",
@@ -163,7 +171,7 @@ OPERATIONS = {
     ),
 }
 
-TAG_ORDER = ["Workspaces", "Surfaces", "Clients", "Domains", "Scans", "Issues"]
+TAG_ORDER = ["Workspaces", "Surfaces", "Clients", "Domains", "Scans", "Issues", "Audit log"]
 
 
 def collect_refs(node, found):

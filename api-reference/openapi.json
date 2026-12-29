@@ -33,6 +33,9 @@
     },
     {
       "name": "Issues"
+    },
+    {
+      "name": "Audit log"
     }
   ],
   "paths": {
@@ -1045,6 +1048,135 @@
         "parameters": [
           {
             "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              ]
+            },
+            "required": false,
+            "name": "surface_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "notice_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d+\\.\\d+\\.\\d+$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^\\d+\\.\\d+\\.\\d+$"
+                  }
+                }
+              ]
+            },
+            "required": false,
+            "name": "criterion",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365
+            },
+            "required": false,
+            "name": "found_within",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365
+            },
+            "required": false,
+            "name": "inactive_for",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "in_progress",
+                    "ready_to_check",
+                    "blocked"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "not_started",
+                      "in_progress",
+                      "ready_to_check",
+                      "blocked"
+                    ]
+                  }
+                }
+              ]
+            },
+            "required": false,
+            "name": "stage",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "overdue",
+                    "next_7_days",
+                    "later",
+                    "none"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "overdue",
+                      "next_7_days",
+                      "later",
+                      "none"
+                    ]
+                  }
+                }
+              ]
+            },
+            "required": false,
+            "name": "due",
+            "in": "query"
+          },
+          {
+            "schema": {
               "type": "string",
               "format": "uuid"
             },
@@ -1342,7 +1474,9 @@
                 "number",
                 "id",
                 "page_count",
-                "instance_count"
+                "instance_count",
+                "due_on",
+                "last_activity"
               ]
             },
             "required": false,
@@ -1429,6 +1563,135 @@
         "parameters": [
           {
             "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              ]
+            },
+            "required": false,
+            "name": "surface_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": false,
+            "name": "notice_id",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d+\\.\\d+\\.\\d+$"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^\\d+\\.\\d+\\.\\d+$"
+                  }
+                }
+              ]
+            },
+            "required": false,
+            "name": "criterion",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365
+            },
+            "required": false,
+            "name": "found_within",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 365
+            },
+            "required": false,
+            "name": "inactive_for",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "not_started",
+                    "in_progress",
+                    "ready_to_check",
+                    "blocked"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "not_started",
+                      "in_progress",
+                      "ready_to_check",
+                      "blocked"
+                    ]
+                  }
+                }
+              ]
+            },
+            "required": false,
+            "name": "stage",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "overdue",
+                    "next_7_days",
+                    "later",
+                    "none"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "overdue",
+                      "next_7_days",
+                      "later",
+                      "none"
+                    ]
+                  }
+                }
+              ]
+            },
+            "required": false,
+            "name": "due",
+            "in": "query"
+          },
+          {
+            "schema": {
               "type": "string",
               "format": "uuid"
             },
@@ -1726,7 +1989,9 @@
                 "number",
                 "id",
                 "page_count",
-                "instance_count"
+                "instance_count",
+                "due_on",
+                "last_activity"
               ]
             },
             "required": false,
@@ -1905,7 +2170,7 @@
             }
           },
           "403": {
-            "description": "Forbidden (viewer role)",
+            "description": "Forbidden (viewer role, or not part of your access)",
             "content": {
               "application/json": {
                 "schema": {
@@ -1916,6 +2181,16 @@
           },
           "404": {
             "description": "Issue not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A closed issue has no stage",
             "content": {
               "application/json": {
                 "schema": {
@@ -2216,6 +2491,104 @@
         "description": "Rescans the pages where the issue appears. With an API key, the domain's plan must include API triggers."
       }
     },
+    "/v1/audit-events": {
+      "get": {
+        "summary": "Read the audit log",
+        "description": "Lists privileged actions in the workspace, newest first, such as creating an API key or deleting a site. Pass `format=csv` for a file; its `X-Ility-Next-Cursor` header holds the next cursor. Returns up to 500 rows as JSON or 5,000 as CSV unless you set `limit`. Only a key created by a workspace owner can read it; any other gets a `403`.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "required": false,
+            "name": "since",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "required": false,
+            "name": "until",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "required": false,
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5000
+            },
+            "required": false,
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "default": "json"
+            },
+            "required": false,
+            "name": "format",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The rows. CSV is UTF-8 with a byte-order mark and CRLF line ends; `details` is a JSON cell.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditEventList"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Caller is not a workspace owner",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Audit log"
+        ]
+      }
+    },
     "/v1/labels": {
       "get": {
         "responses": {
@@ -2384,6 +2757,98 @@
         "required": [
           "total",
           "items"
+        ]
+      },
+      "AuditEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "action": {
+            "type": "string"
+          },
+          "actor_kind": {
+            "type": "string",
+            "enum": [
+              "session",
+              "api_key",
+              "oauth",
+              "clerk",
+              "system"
+            ]
+          },
+          "actor_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "actor_api_key_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "target_type": {
+            "type": "string"
+          },
+          "target_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": {}
+          },
+          "request_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "occurred_at",
+          "action",
+          "actor_kind",
+          "actor_user_id",
+          "actor_api_key_id",
+          "target_type",
+          "target_id",
+          "details",
+          "request_id"
+        ]
+      },
+      "AuditEventList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEvent"
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
         ]
       },
       "Client": {
@@ -3326,6 +3791,26 @@
             "items": {
               "$ref": "#/components/schemas/IssueLabel"
             }
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IssueStage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "due_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "overdue": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -3361,7 +3846,10 @@
           "wcag_criteria",
           "assignee",
           "comment_count",
-          "labels"
+          "labels",
+          "stage",
+          "due_on",
+          "overdue"
         ]
       },
       "IssueAssignee": {
@@ -3578,8 +4066,47 @@
           "has_automated_findings": {
             "type": "boolean"
           },
+          "can_recheck": {
+            "type": "boolean"
+          },
           "has_open_manual_findings": {
             "type": "boolean"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IssueStage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "due_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "overdue": {
+            "type": "boolean"
+          },
+          "stage_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "waiting_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IssueAssignee"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -3613,7 +4140,13 @@
           "labels",
           "active_recheck",
           "has_automated_findings",
-          "has_open_manual_findings"
+          "can_recheck",
+          "has_open_manual_findings",
+          "stage",
+          "due_on",
+          "overdue",
+          "stage_reason",
+          "waiting_on"
         ]
       },
       "IssueExportItem": {
@@ -3764,6 +4297,19 @@
               "string",
               "null"
             ]
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "due_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
           }
         },
         "required": [
@@ -3794,7 +4340,9 @@
           "app_url",
           "id",
           "client_id",
-          "client_name"
+          "client_name",
+          "stage",
+          "due_on"
         ]
       },
       "IssueExportResponse": {
@@ -4150,6 +4698,15 @@
           "created_at"
         ]
       },
+      "IssueStage": {
+        "type": "string",
+        "enum": [
+          "not_started",
+          "in_progress",
+          "ready_to_check",
+          "blocked"
+        ]
+      },
       "IssueViewport": {
         "type": "string",
         "enum": [
@@ -4320,6 +4877,36 @@
               "format": "uuid"
             },
             "maxItems": 20
+          },
+          "stage": {
+            "$ref": "#/components/schemas/IssueStage"
+          },
+          "stage_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "waiting_on_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "due_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "time_zone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
           }
         }
       },
@@ -4804,6 +5391,9 @@
           "scope": {
             "type": "string"
           },
+          "partial": {
+            "type": "boolean"
+          },
           "status": {
             "type": "string"
           },
@@ -4918,6 +5508,7 @@
           "engine_slug",
           "scan_request_id",
           "scope",
+          "partial",
           "status",
           "trigger_source",
           "triggered_by_user_id",
