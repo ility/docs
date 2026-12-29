@@ -67,7 +67,7 @@ Errors return a non-2xx status and a body with a human-readable `detail`. Many a
 List routes return an `items` array.
 
 - Most lists use cursors. Pass the response's `next_cursor` as `cursor` to get the next page. `next_cursor` is `null` on the last page.
-- [`GET /v1/issues`](/api-reference/issues/list-issues) uses page numbers: pass `page` and `limit` (up to 100). The response's `total` counts every matching issue.
+- [`GET /v1/issues`](/api-reference/issues/list-issues) uses page numbers: pass `page` and `limit` (up to 100). The response's `total` counts every matching issue. A query parameter the route doesn't know, such as a misspelled filter, returns `400`.
 
 ## Rate limits
 
