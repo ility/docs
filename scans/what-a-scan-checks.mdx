@@ -49,7 +49,7 @@ The **Automated coverage** card on a surface's **Overview** shows how much of th
 
 - **Pages scanned**: how many of the pages Ility knows about have been scanned.
 - **WCAG criteria evaluated**: the share of success criteria in your target that at least one automated check covers.
-- **Passed**, **Failed**, and **Needs review**: how the individual checks came out. A check needs review when the engine found something it can't judge on its own, such as text over a background image.
+- **Passed**, **Failed**, and **Needs review**: how the individual checks came out. Each check that found something to test on a page counts once for that page. It counts as failed if anything on the page fails it. If nothing fails but the engine found something it can't judge on its own, such as text over a background image, it needs review. Otherwise it passed.
 
 The criteria and check figures come from the last full scan. A later scan of only the unscanned pages replaces them when it tests more pages than that scan did.
 
