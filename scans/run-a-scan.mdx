@@ -55,14 +55,15 @@ While a scan runs, the surface header shows **Pause scan** and **Cancel** in pla
 
 Sometimes a single page can't be scanned. The scan carries on with the other pages and records why that page failed.
 
-If the first 10 pages of a full-site scan are all refused by the site, Ility stops instead of opening the rest. The scan ends as **Failed** and says the site turned the scanner away, and the pages it didn't open read **Not tested**. They don't count toward your scanned URLs, and your issues stay as they were. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again.
+If the first 10 pages of a full-site scan all get a bot check or an HTTP 403 (access refused), Ility stops instead of opening the rest. Rate limiting doesn't count, and on a surface with a [scan login](/surfaces/scan-behind-a-login), only bot checks do. The scan ends as **Failed** and says the site turned the scanner away, and the pages it didn't open read **Not tested**. None of these pages count toward your scanned URLs, and your issues stay as they were. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again.
 
 Common reasons:
 
 | Reason | What it means |
 | --- | --- |
 | Rate limited | The site refused repeated requests (HTTP 429 or 503) through every retry. Scanning fewer pages at once usually clears it. |
-| HTTP error | The page returned an error status, so there was nothing to scan. |
+| Refused by the site | The site answered HTTP 403. If the page opens for you, a firewall or security plugin may be blocking IlityBot. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again. |
+| HTTP error | The page returned another error status, so there was nothing to scan. |
 | Redirects off-site | The URL redirects to a page outside this surface: another site or, for a surface that covers one directory, another part of the same site. Update the link or exclude the page. |
 | Bot check | The site showed a bot check instead of the page. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again. |
 | No content | The page came up empty, though its last scan found content. Its issues stay as they were. Check that the page loads, then scan it again. |

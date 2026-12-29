@@ -65,7 +65,7 @@ Ility stores the password encrypted and never shows it again. When a password is
 
 ### When sign-in fails
 
-If Ility can't sign in at all, it fails the whole crawl or scan instead of testing your site anonymously. The error starts with `Sign-in failed:` and says what went wrong, such as a rejected password, a selector that matched nothing, a login page URL that isn't allowed, or a login form on a plan that doesn't include login forms. Fix the scan login in **Settings** and run the scan again.
+If Ility can't sign in at all, it fails the whole crawl or scan instead of testing your site anonymously. The error starts with `Sign-in failed:` and says what went wrong, such as a rejected password, a selector that matched nothing, a login page URL that isn't allowed, or a login form on a plan that doesn't include login forms. Fix the scan login in **Settings** and run the scan again. If a bot check blocks the login page, the error says so instead. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall).
 
 A login often stops working without anyone noticing: someone changes the test account's password, the sign-in form changes, or the account loses access to some pages. When Ility detects this, it shows a notice, so fewer issues is less likely to read as progress:
 

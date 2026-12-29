@@ -64,19 +64,20 @@ The `Signature-Agent` header names the origin that publishes IlityBot's public k
 /.well-known/http-message-signatures-directory
 ```
 
-Bot protection services that support Web Bot Auth, such as Cloudflare, can fetch this directory and verify signatures for you.
+Some bot protection services can check the signatures against this directory. Cloudflare does so only for bots it has approved, so on Cloudflare, follow [the steps below](#cloudflare).
 
 ## Allow IlityBot through your firewall
 
-If your site sits behind a firewall or bot protection, Ility's requests may be challenged or blocked. Pages then fail with a bot check, rate limiting, or HTTP errors. See [When a page fails](/scans/run-a-scan#when-a-page-fails). When the first 10 pages of a full-site scan are all refused, Ility stops the scan and tells you.
+If your site sits behind a firewall or bot protection, Ility's requests may be challenged or blocked. Pages then fail with a bot check, rate limiting, or HTTP errors. See [When a page fails](/scans/run-a-scan#when-a-page-fails). When the first 10 pages of a full-site scan are all blocked, Ility [stops the scan](/scans/run-a-scan#when-a-page-fails) and tells you.
 
 If someone else runs your firewall, send them this:
 
 ```text
 We use Ility to test our website for accessibility problems. Its scanner,
 IlityBot, is being blocked by our firewall or bot protection. Please allow it.
-IlityBot signs its requests with Web Bot Auth, so you can verify them.
-Steps: https://docs.ilitylabs.com/scans/ilitybot#allow-ilitybot-through-your-firewall
+IlityBot signs its requests with Web Bot Auth, so a service that supports
+it can verify them. Steps, including Cloudflare:
+https://docs.ilitylabs.com/scans/ilitybot#allow-ilitybot-through-your-firewall
 ```
 
 To let IlityBot through:
@@ -95,11 +96,11 @@ To let IlityBot through:
 
 ### Cloudflare
 
-What works depends on which bot protection the site uses:
+To see what blocked IlityBot, open the **Events** tab of the site's security **Analytics** page in Cloudflare. It names the protection that acted on each request. Then:
 
 - **Super Bot Fight Mode** (Pro, Business, and Enterprise plans). Create a [WAF custom rule](https://developers.cloudflare.com/waf/custom-rules/) that matches requests whose user agent contains `IlityBot`. Set its action to **Skip**, and choose **All Super Bot Fight Mode rules**.
-- **Bot Fight Mode**. [Cloudflare doesn't let custom rules skip it](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/). Turn it off while you scan, or move to Super Bot Fight Mode.
-- **Your own custom or rate limiting rules**. Add an exception for IlityBot to the rule that blocks it. The **Events** tab of the site's security **Analytics** page in Cloudflare shows which one did.
+- **Bot Fight Mode** (Free plan). [Cloudflare doesn't let custom rules skip it](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/). Turn it off while you scan, scheduled scans included, or move to Super Bot Fight Mode on a paid Cloudflare plan.
+- **Any other rule or protection**. Add an exception for IlityBot to the one that blocks it.
 
 ### Other providers
 
