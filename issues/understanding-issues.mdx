@@ -37,7 +37,7 @@ Some rules don't map to any criterion but still catch real barriers. Their issue
 
 Scans keep status up to date for you:
 
-- When a scan checks the pages where an issue appeared and no longer finds it, Ility marks the issue **Resolved**.
+- When a scan checks the pages where an issue appeared and no longer finds it, Ility marks the issue **Resolved**. If a scan can't see part of a page, for example behind a pop-up or in an embedded frame that didn't load, it doesn't treat the issues there as fixed. They stay **Open** unless the scan can tell that the element was changed or removed.
 - If a resolved issue shows up again, Ility reopens it and records the change on the timeline.
 - **Won't fix** and **False positive** are your team's decisions, so later scans never reopen them.
 - Sometimes Ility starts tracking an issue's instances under another issue, for example when it finds that a footer on every page is one element. The issue left with no instances is marked **Resolved**. Its timeline says why, and the other issue keeps the instances.
