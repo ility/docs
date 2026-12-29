@@ -172,7 +172,6 @@
               "api/api-keys",
               "api/trigger-a-scan",
               "api/webhooks",
-              "api/audit-log",
               "api/n8n"
             ]
           },
