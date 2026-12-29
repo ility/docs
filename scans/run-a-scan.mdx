@@ -61,7 +61,7 @@ Sometimes a single page can't be scanned. The scan carries on with the other pag
 | HTTP error | The page returned an error status, so there was nothing to scan. |
 | Redirects off-site | The URL redirects to a page outside this surface: another site or, for a surface that covers one directory, another part of the same site. Update the link or exclude the page. |
 | Bot check | The site showed a bot check instead of the page. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again. |
-| No content | The page came up empty or nearly empty, though its last scan found more. Its issues stay as they were. Check that the page loads, then scan it again. If you shortened the page on purpose, a scan a day later tests it as it is. |
+| No content | The page came up empty, or with little of the content its last scan found. Its issues stay as they were. Check that the page loads, then scan it again. If you shortened the page on purpose, a scan a day or more later tests it as it is. If you emptied it, exclude it from scans. |
 | Not a web page | The URL serves a file, such as a feed, a text file, or an image, so there was no page to scan. Exclude it to leave it out of scans. If it's a document, such as a PDF, your next crawl moves it to [Documents](/scans/documents). |
 | Blocked address | The URL resolved to a private or internal address. Ility only scans publicly reachable sites. |
 | Signed out | The page showed what a signed-out visitor sees, such as a sign-in form. Check that the [scan login](/surfaces/scan-behind-a-login) works and its account can see this page. |
@@ -83,4 +83,4 @@ On a surface's **Overview**, choose **Compare scans** in the scan history to see
 - **Persisted**: found in both.
 - **Appeared**: new in the later scan.
 
-A fourth list, **Not tested**, shows when one of the scans couldn't test a page or an element where the other found an issue. Those issues may not have changed.
+A fourth list, **Not tested**, shows when one of the scans didn't test a page or an element where the other found an issue. Those issues may not have changed.

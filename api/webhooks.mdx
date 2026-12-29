@@ -203,7 +203,7 @@ Any other status, such as `400` or `404`, isn't retried.
 
 While your endpoint is failing, Ility sends it one event at a time until one gets through. Retries stop if you turn the endpoint off, remove an event type from it, or move to a plan without webhooks.
 
-Events usually arrive within a minute of the change. Events for an issue a scan opened wait until that scan ends. They can arrive out of order, and in rare cases more than once, so use `id` to ignore repeats.
+Events usually arrive within a minute of the change. Events for an issue a scan opened wait until that scan ends. Any event can arrive out of order, and in rare cases more than once, so use `id` to ignore repeats.
 
 ## When Ility turns an endpoint off
 
