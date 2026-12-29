@@ -58,6 +58,8 @@ Anyone can copy a user agent. To prove a request really comes from Ility, IlityB
 - **Signed:** crawl requests, the fetches for `robots.txt` and sitemaps, and each page a scan opens, with the files and data that page loads from its own address. Each carries `Signature`, `Signature-Input`, and `Signature-Agent` headers.
 - **Not signed:** what a page loads from another address, such as a separate host for images or scripts, and anything inside a frame. If that host has its own bot protection, allow IlityBot there by user agent.
 
+Ility signs nothing for a surface with **Respect robots.txt** turned off.
+
 The `Signature-Agent` header names the origin that publishes IlityBot's public key. The key directory lives at this path on that origin:
 
 ```text
