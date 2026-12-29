@@ -44,6 +44,8 @@ Every new workspace starts with a free 14-day trial of Pro for one surface. You 
 
 To add a second surface during the trial, an owner chooses a plan on the **Billing** page. The plan starts right away, and the rest of the trial stays free. Your first charge is when the trial ends, or two days after you choose the plan if less time is left. The **Billing** page shows the date, and owners get an email three days before it. If you cancel before the first charge, you pay nothing.
 
+You can allow overages once your first charge goes through. If you need them sooner, choose **Start paid plan now** on the **Billing** page. Ility shows what you pay before you confirm. Your free days end, and your plan renews from that day. If the payment doesn't go through, you keep your free days.
+
 Through the API, adding or restoring a second surface during the trial fails with `403`. The error has `reason: "surface_allowance_reached"`, `source: "trial"`, and the trial's end in `trial_ends_at`.
 
 When the trial ends, the workspace moves to Free unless an owner chooses a plan. The **Billing** page recommends a plan based on how the workspace used its trial. Your surfaces, scans, and issues are kept.
@@ -88,7 +90,7 @@ To keep scanning, an owner can do one of these on the **Billing** page:
 
 - Add **Extra URL blocks** to the plan.
 - Add **Extra surfaces**. Each one adds a surface, and more scanned URLs a month with it.
-- Under **When you reach your limit**, choose **Allow overages up to a monthly budget**. Ility then buys extra URLs as you need them, up to that budget, and invoices them after the month ends. Overages are available on paid plans.
+- Under **When you reach your limit**, choose **Allow overages up to a monthly budget**. Ility then buys extra URLs as you need them, up to that budget, and invoices them after the month ends. Overages are available on paid plans, once your first charge goes through.
 - On Free, choose Plus or Pro.
 
 ## Change your plan
