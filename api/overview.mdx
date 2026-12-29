@@ -71,7 +71,7 @@ List routes return an `items` array.
 
 ## Rate limits
 
-Reading data isn't rate limited. Requests that start work, such as scans, crawls, and imports, are limited per workspace per minute. When you go over, the API returns `429` with a `Retry-After` header.
+Reading data isn't rate limited, except for the issue export (`GET /v1/issues/export`). The export and requests that start work, such as scans, crawls, and imports, are limited per workspace. When you go over, the API returns `429` with a `Retry-After` header.
 
 ## Next steps
 
