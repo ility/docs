@@ -44,6 +44,10 @@ Every new workspace starts with a free 14-day trial of Pro for one surface. You 
 
 To add a second surface during the trial, an owner chooses a plan on the **Billing** page. The plan starts right away, and the rest of the trial stays free. Your first charge is when the trial ends, or two days after you choose the plan if less time is left. The **Billing** page shows the date, and owners get an email three days before it. If you cancel before the first charge, you pay nothing.
 
+After you choose a plan, the days left in your trial are your free days. You can't allow overages until your first charge goes through. If you need them sooner, an owner can choose **Start paid plan now** on the **Billing** page. Ility shows what you pay before you confirm. Your free days end, and your plan renews from that day.
+
+If that payment doesn't go through, your free days go on. To start the plan, update your card and try again, or pay the invoice through **Manage payment and invoices**. To drop it, choose **Keep free days**.
+
 Through the API, adding or restoring a second surface during the trial fails with `403`. The error has `reason: "surface_allowance_reached"`, `source: "trial"`, and the trial's end in `trial_ends_at`.
 
 When the trial ends, the workspace moves to Free unless an owner chooses a plan. The **Billing** page recommends a plan based on how the workspace used its trial. Your surfaces, scans, and issues are kept.
@@ -88,7 +92,7 @@ To keep scanning, an owner can do one of these on the **Billing** page:
 
 - Add **Extra URL blocks** to the plan.
 - Add **Extra surfaces**. Each one adds a surface, and more scanned URLs a month with it.
-- Under **When you reach your limit**, choose **Allow overages up to a monthly budget**. Ility then buys extra URLs as you need them, up to that budget, and invoices them after the month ends. Overages are available on paid plans.
+- Under **When you reach your limit**, choose **Allow overages up to a monthly budget**. Ility then buys extra URLs as you need them, up to that budget, and invoices them after the month ends. Overages are available on paid plans, once your first charge goes through. To use them sooner, see [The Pro trial](#the-pro-trial).
 - On Free, choose Plus or Pro.
 
 ## Change your plan
@@ -97,7 +101,7 @@ Choose **Billing** in the sidebar. Only owners can change the plan. Anyone else 
 
 - Under **Choose a plan**, pick Plus or Pro and monthly or yearly billing, then choose **Continue to checkout**. If you go back without paying, the form keeps your choice. Once you have a plan, choose **Change plan**, adjust it, then choose **Apply change**.
 - Each plan starts with a set number of surfaces, which the form shows. To add more, one at a time, use **Extra surfaces**. Each one adds a surface and its share of scanned URLs. The form shows its price, the new total, and when you reach the most a self-serve plan holds. For more surfaces, see Enterprise below.
-- A bigger plan, or more extra surfaces, takes effect right away, and the difference is invoiced now. A smaller plan, or fewer extra surfaces, takes effect at renewal. If the plan you choose holds fewer surfaces than you have, the form says so.
+- A bigger plan, or more extra surfaces, takes effect right away, and the difference is invoiced now. During your free days, you pay nothing until your first charge. A smaller plan, or fewer extra surfaces, takes effect at renewal. If the plan you choose holds fewer surfaces than you have, the form says so.
 - If a change is already waiting for renewal, the form starts from it. What you add waits for renewal too, unless the result is at least as big as your current plan in every way. To add something now, choose **Start from your current plan**. When you apply that, the waiting change is canceled, so schedule it again if you still want it.
 - Choose **Manage payment and invoices** to update your card or download invoices.
 - If you cancel your plan there, any change waiting for renewal is removed. To keep the plan after all, renew it there first. Then choose **Schedule it again** on the **Billing** page, before the day the change was due.
