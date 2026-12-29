@@ -64,7 +64,7 @@ The JSON file is an object with `exported_at`, `total` (how many issues matched)
 
 ## Export through the API
 
-`GET /v1/issues/export` returns the same file. It takes the filters and sort of [List issues](/api-reference/issues/list-issues), plus `format=csv` (the default) or `format=json`. It has no paging: one response holds every match.
+`GET /v1/issues/export` returns the same file. It takes the filters and sort of [List issues](/api-reference/issues/list-issues), plus `format=csv` (the default) or `format=json`. It has no paging: one response holds every match. A query parameter it doesn't know returns `400`.
 
 ```bash
 curl -H "Authorization: Bearer $ILITY_API_KEY" \
