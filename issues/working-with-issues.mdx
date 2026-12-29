@@ -1,6 +1,6 @@
 ---
 title: "Working with issues"
-description: "Assign, discuss, and close issues, re-check fixes, and hand issues to your tools."
+description: "Assign issues, set a stage and a due date, record approvals, discuss and close them, re-check fixes, and hand issues to your tools."
 ---
 
 Open an issue from any issue list to see everything about it on one page. Members and owners can change an issue. Viewers can read it.
@@ -15,15 +15,100 @@ Open an issue from any issue list to see everything about it on one page. Member
 
 Use **Assignee** in the sidebar to give the issue to one person. You can assign anyone in the workspace who can see the issue's surface. The person you assign is notified.
 
-To assign many issues at once, select them in an issue list, choose **Assign**, and pick a person, or **Unassigned** to clear the assignee. The person must be able to see every selected issue's surface. They get a notification for each issue. Changing many issues at once isn't included in every plan. When yours doesn't include it, the issue list says so.
+To assign many issues at once, select them in an issue list, choose **Assign**, and pick a person, or **Unassigned** to clear the assignee. The person must be able to see every selected issue's surface. They get one notification that lists the issues. See [Change many issues at once](#change-many-issues-at-once).
 
-To see who has what, filter an issue list by assignee. Choose **Assigned to me** for your own work or **Unassigned** for issues nobody has taken, or pick a person from **Assigned to**. On a surface's issue list, **Assigned to** is under **Filter** and lists the people who can see that surface.
+To see who has what, filter an issue list by assignee. Choose **Assigned to me** for your own work or **Unassigned** for issues nobody has taken, or pick a person from **Assigned to**. On a surface's issue list, **Assigned to** lists the people who can see that surface.
+
+## Say where the work stands
+
+An open issue has a **Stage**, separate from its status. It says where the issue is in your team's hands.
+
+| Stage | Meaning |
+| --- | --- |
+| **Not started** | Nobody has started this yet |
+| **In progress** | Someone is working on it |
+| **Ready to check** | The fix is on the site and needs a check |
+| **Blocked** | Something is in the way |
+
+Use **Stage** in the sidebar to change it. When you choose **Blocked**, say what is in the way. You can also name the person you're **Waiting on**. Ility doesn't notify that person, so mention them in a comment. Only people with access to the whole workspace can see the reason and who you're waiting on. Ility deletes both when the issue leaves **Blocked**.
+
+When a fix is live, choose **Ready to check**, then **Re-check** beside it. For a broken link, choose **Run a crawl** instead. An issue only a person found needs a person to check it. If a later check still finds the problem, the issue goes back to **In progress**. If the problem is gone, the issue is resolved. Closing an issue clears its stage.
+
+## Set a due date
+
+Use **Due date** in the sidebar to set, change, or clear the day an issue is due. An open issue past its date shows **Overdue** and the date.
+
+A closed issue keeps its due date, so you can see whether it closed on time. If the issue reopens, it keeps the same date until you change it.
+
+The first due date someone sets also sets the workspace's time zone, from that person's browser. Ility uses it to decide when a day ends. Later due dates don't change it.
+
+Each morning, Ility tells you about open issues assigned to you that are due tomorrow or became overdue that day. You get one notice in your **Inbox**, and one email unless you turn email off. The notice leaves out issues you unsubscribed from. An issue with no assignee isn't in anyone's notice, so use the **Overdue** filter to find it.
+
+## See who has how much
+
+On the workspace **Issues** page, choose **By person**. The table has a row for each person with open issues assigned to them, and one for **Unassigned**. It counts each person's open issues, and how many are:
+
+- critical or serious
+- overdue
+- due in the next 7 days
+- ready to check
+- blocked
+
+Choose a number to open those issues. Filters that are on stay on when you switch between **All issues** and **By person**, except the ones the table can't use.
+
+Manual tests aren't counted. **By person** is for people with access to every surface.
+
+## Find issues by stage, date, or activity
+
+In an issue list, choose **Filter** to narrow it by:
+
+- **Stage** or **Due**, such as **Overdue** or **Next 7 days**.
+- **WCAG criterion**, such as `1.4.3`.
+- **Activity**: **Found in the last 7 days**, or **No activity in 14 days** for older issues nobody has worked on.
+- **Surface**, on the workspace **Issues** page.
+
+Use the menu beside **Filter** to sort, for example by **Due soonest first** or **Longest without activity first**.
+
+## Change many issues at once
+
+1. In an issue list, select the issues.
+2. Choose **Change status** or **Assign**, or choose **More** to add or remove labels, set a stage, set a due date, or record an approval.
+
+Adding or removing labels leaves each issue's other labels as they are. If Ility can't make the change to every selected issue, it changes none of them and tells you why.
+
+When you change the status or stage of many issues, or assign them to someone, each other person who follows them gets one notification that lists them. Changing labels or due dates, or clearing the assignee, doesn't notify anyone.
+
+Changing many issues at once needs the Plus or Pro plan. [Recording an approval](#record-an-approval) needs Pro. See [Plans and usage](/billing/plans-and-usage).
 
 ## Change the status
 
 Use **Status** in the sidebar to mark an issue **Resolved**, **Won't fix**, or **False positive**, or to reopen it. You can explain why under **Reason (shown in the timeline)**. Everyone who can see the issue can read the reason.
 
 You don't need to resolve issues by hand after a fix ships. The next scan that checks those pages resolves the issue for you. See [how scans update status](/issues/understanding-issues#status).
+
+## Record an approval
+
+When a client or a manager agrees to something by email or on a call, record it on the issue, so you can find it later.
+
+1. On the issue, under **Approvals**, choose **Record an approval**. For many issues, select them in an issue list, then choose **More** and **Record an approval…**.
+2. Choose what they agreed to: **Approve the fix**, or **Accept as a known issue**.
+3. Enter who agreed, how they told you, and the day they agreed. Use a name, not an email address.
+4. Add a note if it helps. Keep names out of it, because nobody can edit a note later.
+5. Choose **Record approval**.
+
+Ility doesn't contact the person you name or notify your team. The approval always shows who recorded it, so it isn't mistaken for the person's own answer.
+
+An approval doesn't change the issue's status. If someone accepts a known issue that's still open, Ility offers to mark it **Won't fix**. The problem stays on the site and still affects people. Recording an approval doesn't mean the site meets WCAG.
+
+If an issue reopens, its earlier approvals stay and say **Given before this issue came back**.
+
+You can't edit or delete an approval. An owner can choose **Remove name** to take the person's name off it, on every issue it was recorded on. That can't be undone.
+
+Owners and members with access to every surface can record approvals. Viewers with access to every surface can read them. People [limited to specific surfaces](/team/client-access) can't see them.
+
+API keys and AI assistants can't read or record them.
+
+Recording approvals needs the Pro plan. Ility partners can record them on any plan, one issue at a time on Free.
 
 ## Comment and mention teammates
 
@@ -35,7 +120,7 @@ The same line appears when you edit a comment or change an issue's status. When 
 
 ## Get notified
 
-Choose **Subscribe** in the **Notifications** section of the sidebar to follow an issue. You're subscribed automatically when you comment on an issue, are assigned to it, or are mentioned in it. Notifications arrive in your **Inbox**, under the bell in the header, and by email unless you turn email off. See [Email notifications](/team/email-notifications). Choose **Unsubscribe** to stop following.
+Choose **Subscribe** in the **Notifications** section of the sidebar to follow an issue. You're subscribed automatically when you comment on an issue, change its status, stage, or assignee, are assigned to it, or are mentioned in it. Notifications arrive in your **Inbox**, under the bell in the header, and by email unless you turn email off. See [Email notifications](/team/email-notifications). Choose **Unsubscribe** to stop following.
 
 ## Re-check a fix
 
