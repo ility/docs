@@ -53,7 +53,11 @@ While a scan runs, the surface header shows **Pause scan** and **Cancel** in pla
 
 ## When a page fails
 
-Sometimes a single page can't be scanned. The scan carries on with the other pages and records why that page failed. Common reasons:
+Sometimes a single page can't be scanned. The scan carries on with the other pages and records why that page failed.
+
+If the first 10 pages of a full-site scan are all refused by the site, Ility stops instead of opening the rest. The scan ends as **Failed** and says the site turned the scanner away, and the pages it didn't open read **Not tested**. They don't count toward your scanned URLs, and your issues stay as they were. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again.
+
+Common reasons:
 
 | Reason | What it means |
 | --- | --- |
