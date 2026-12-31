@@ -1,6 +1,6 @@
 ---
 title: "Surface settings"
-description: "Choose the WCAG target, engines, page rendering, crawl behavior, scan schedule, and availability checks for each surface."
+description: "Choose the WCAG target, engines, page rendering, crawl behavior, page snapshots, scan schedule, and availability checks for each surface."
 ---
 
 Open a surface and choose **Settings** in the sidebar. Members and owners can change settings. Viewers see a view-only notice instead.
@@ -31,12 +31,27 @@ Use these settings for a site that builds its pages in the browser, such as a si
 | --- | --- |
 | **Include query parameters when crawling** | Treat URLs that differ only by query string, such as `/products?page=2`, as separate pages. It's on by default. Turn it off when a site links to the same page with many different query strings: crawls then find each address once, without its query string. Pages already found with one stay until you exclude them. |
 | **Respect robots.txt** | Skip pages your site's `robots.txt` blocks for IlityBot. Turn it off for a site you're allowed to test that blocks crawlers, such as a staging site. See [About IlityBot](/scans/ilitybot#robots-txt). |
+| **Save page snapshots** | Keep a copy of each scanned page: its HTML, a screenshot, and pictures of elements with issues. It's on by default. See [Page snapshots](#page-snapshots) for when to turn it off, and what you lose. |
 | **Scheduled scanning** | Scan the surface automatically, so new issues and fixes show up without anyone pressing **Run scan**. Choose **How often**: **Monthly** or **Weekly**, or **Daily** on Enterprise. Your plan sets the most frequent choice. **Monthly** scans a surface at most once per calendar month (UTC), about a month after its last scheduled scan. Automatic scans count toward the workspace's scanned URLs. They pause when those run out or when a payment is overdue. A surface added from a CSV can wait for its first scheduled scan, and shows when it's due under **How often**. |
 | **Availability checks** | Check every five minutes that the homepage and key pages answer, and tell members when the site goes down or comes back. Availability checks need the Plus or Pro plan, and they don't count toward scanned URLs. |
 
 See [Plans and usage](/billing/plans-and-usage) for what each plan includes.
 
 Choose **Save changes** when you're done.
+
+### Page snapshots
+
+Turn off **Save page snapshots** for a surface whose pages show real people's personal or account data, such as an account page or a production admin screen. It applies from the next scan.
+
+With it off, you won't see:
+
+- The picture on an issue that shows the element on the page.
+- The page's source on an issue, or its screenshot in scan results.
+- The pictures on [guided checks](/scans/keyboard-and-reflow-checks#guided-checks), so you'll need to open the page yourself to judge them.
+
+Scans still find the same issues. Each issue still keeps the element's code, which can include text from the page.
+
+Turning it off doesn't delete what earlier scans saved. A new scan removes the pictures of the elements it checks, and Ility deletes the rest [within 13 months of the scan](/surfaces/scan-behind-a-login#how-long-ility-keeps-page-copies).
 
 ## Scan login
 
