@@ -7,6 +7,14 @@ description: "Which rules run, how they map to WCAG, and what automated coverage
 
 Ility scans each page in a real Chromium browser, so it sees the page as your visitors do, after scripts have run. The accessibility checks come from [axe-core](https://github.com/dequelabs/axe-core), the open-source accessibility engine from Deque Systems. The optional [HTML checks](#html-checks) come from Ility's own rule engine. PDFs are tested separately, with veraPDF. See [PDF testing](/scans/documents#pdf-testing).
 
+### Engine versions
+
+Each scan keeps the version of the engine that ran it, such as **axe-core 4.11.4**. When Ility updates an engine, only later scans use the new version. Scans you already have keep their version, their issues, and their score.
+
+You'll find the version at the top of a scan's page, in [evidence packets](/reports/evidence-packets), and in the API as `engine_versions`. A newer version can find different things on a page that hasn't changed, so [comparing two scans](/scans/run-a-scan#compare-two-scans) tells you when their versions differ.
+
+In the API, `engine_versions` lists the versions for each engine, such as `{"axe-core": ["4.11.4"]}`. A scan that was running while Ility updated can list two. Some scans show the engine without a version, and `engine_versions` is empty for them: PDF scans and keyboard and reflow checks from before Ility kept versions, and scans that didn't test any pages.
+
 ## Which rules run
 
 Every scan runs two kinds of rules.

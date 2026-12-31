@@ -4938,6 +4938,15 @@
           "engine_slug": {
             "type": "string"
           },
+          "engine_versions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
           "scan_request_id": {
             "type": "string",
             "format": "uuid"
@@ -5057,6 +5066,7 @@
           "domain_id",
           "engine_id",
           "engine_slug",
+          "engine_versions",
           "scan_request_id",
           "scope",
           "status",
