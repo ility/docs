@@ -3055,6 +3055,15 @@
           "wcag_open_count": {
             "type": "integer"
           },
+          "wcag_wont_fix_count": {
+            "type": "integer"
+          },
+          "wont_fix_present_count": {
+            "type": "integer"
+          },
+          "false_positive_present_count": {
+            "type": "integer"
+          },
           "best_practice_open_count": {
             "type": "integer"
           },
@@ -3110,6 +3119,21 @@
               }
             ]
           },
+          "quality_warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "no_issues_found",
+                "pages_did_not_render",
+                "most_pages_failed",
+                "signed_out_pages",
+                "sign_in_failed",
+                "site_refused"
+              ]
+            },
+            "description": "Why these numbers may not be the whole picture: warnings on the scan the score comes from, or on a later one that failed. Empty when the scans look sound. With one here, a count of 0 does not mean the site is clean."
+          },
           "score": {
             "type": [
               "integer",
@@ -3144,6 +3168,9 @@
           "resolved_count",
           "total_count",
           "wcag_open_count",
+          "wcag_wont_fix_count",
+          "wont_fix_present_count",
+          "false_positive_present_count",
           "best_practice_open_count",
           "area_counts",
           "enabled_areas",
@@ -3151,6 +3178,7 @@
           "status_breakdown",
           "accessibility_breakdown",
           "last_scan",
+          "quality_warnings",
           "score",
           "band",
           "has_blocking",
@@ -3701,6 +3729,29 @@
               }
             ]
           },
+          "found_instead": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "number": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "number"
+            ],
+            "description": "Set on an issue that a scan resolved while the same check found another problem on the same page, new in that scan or back in it, or found this one again under another issue: the open issue for it. An edit that changes an element without fixing it does this."
+          },
           "has_automated_findings": {
             "type": "boolean"
           },
@@ -3739,6 +3790,7 @@
           "representative_instance",
           "labels",
           "active_recheck",
+          "found_instead",
           "has_automated_findings",
           "has_open_manual_findings"
         ]
