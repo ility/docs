@@ -9,11 +9,21 @@ Ility scans each page in a real Chromium browser, so it sees the page as your vi
 
 ### Engine versions
 
-Each scan keeps the version of the engine that ran it, such as **axe-core 4.11.4**. When Ility updates an engine, only later scans use the new version. Scans you already have keep their version, their issues, and their score.
+Each scan keeps the version of the engine that ran it, such as **axe-core 4.14.1**. When Ility updates an engine, only later scans use the new version. Scans you already have keep their version, their issues, and their score.
 
 You'll find the version at the top of a scan's page, in [evidence packets](/reports/evidence-packets), and in the API as `engine_versions`. A newer version can find different things on a page that hasn't changed, so [comparing two scans](/scans/run-a-scan#compare-two-scans) tells you when their versions differ.
 
-In the API, `engine_versions` lists the versions for each engine, such as `{"axe-core": ["4.11.4"]}`. A scan that was running while Ility updated can list two. Some scans show the engine without a version, and `engine_versions` is empty for them: PDF scans and keyboard and reflow checks from before Ility kept versions, and scans that didn't test any pages.
+In the API, `engine_versions` lists the versions for each engine, such as `{"axe-core": ["4.14.1"]}`. A scan that was running while Ility updated can list two. Some scans show the engine without a version, and `engine_versions` is empty for them: PDF scans and keyboard and reflow checks from before Ility kept versions, and scans that didn't test any pages.
+
+The first time a page is scanned with a newer version, Ility files what it finds but doesn't call it new, because the problem may have been there all along:
+
+- The issue's timeline says that Ility's checks changed.
+- You don't get a notice or a webhook for it, and the scan doesn't count it as a new or returned issue.
+- A problem that did appear on the page since its last scan is treated the same way, because Ility can't tell the two apart. It's in your issue list like any other.
+
+From the page's next scan on, everything counts as usual. If the update happened during a scan, so that scan lists two versions, the scan after it is treated as a first one too.
+
+If an update retires a rule, open issues that only that rule found close at the next scan. Ility doesn't list them as fixed.
 
 ## Which rules run
 
