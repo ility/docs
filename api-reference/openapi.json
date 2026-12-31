@@ -4773,6 +4773,9 @@
           },
           "render_warnings": {
             "type": "integer"
+          },
+          "embeds_not_loaded": {
+            "type": "integer"
           }
         },
         "required": [
@@ -4782,7 +4785,8 @@
           "complete",
           "failed",
           "skipped",
-          "render_warnings"
+          "render_warnings",
+          "embeds_not_loaded"
         ]
       },
       "ScanPageResult": {
@@ -4877,6 +4881,12 @@
               }
             ]
           },
+          "embeds_not_loaded": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "has_page_screenshot": {
             "type": "boolean"
           },
@@ -4915,6 +4925,7 @@
           "failure_kind",
           "render",
           "render_warning",
+          "embeds_not_loaded",
           "has_page_screenshot",
           "started_at",
           "completed_at",

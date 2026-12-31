@@ -80,6 +80,14 @@ Common reasons:
   If your site blocks unfamiliar traffic with a firewall or bot protection, pages may fail with a bot check, rate limiting, or HTTP errors. Allow Ility's crawler through. See [About IlityBot](/scans/ilitybot).
 </Tip>
 
+## When an embedded form or widget doesn't load
+
+A page can scan normally while something embedded in it doesn't load, such as a form from another service. The page then says **Embedded content may not have loaded** in the scan's page list. Select it to see which site the content comes from. Issues inside that content may be missing from the results and from the page's score.
+
+If the content loads for you, the service may be turning Ility's scanner away. Ask whoever runs it to allow IlityBot [by its user agent](/scans/ilitybot#how-ilitybot-identifies-itself), then scan again. Ility doesn't sign requests for embedded content, so a rule that checks signatures won't let it through.
+
+Ility can't always tell when embedded content didn't load, so check important forms and widgets yourself.
+
 ## Compare two scans
 
 On a surface's **Overview**, choose **Compare scans** in the scan history to see what changed between two scans. Issues are sorted into three columns:
