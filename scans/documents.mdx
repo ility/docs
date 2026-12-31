@@ -1,6 +1,6 @@
 ---
 title: "Documents on your site"
-description: "See the PDF, Word, PowerPoint, and Excel files your site links to, test the PDFs for accessibility, and fix what fails."
+description: "See the PDF, Office, and OpenDocument files your site links to, test the PDFs for accessibility, and fix what fails."
 ---
 
 Many sites publish documents as well as pages: annual reports, forms, menus, meeting minutes. People who use screen readers and other assistive technology need those files to work too. Ility finds the documents your site links to and lists them next to its pages, so you can see what's published and where. Each full scan also tests the PDFs. A surface's documents appear after its next crawl.
@@ -15,6 +15,7 @@ When Ility crawls a surface, it records every link to a document it finds on you
 | Word | `.docx`, and the older `.doc` |
 | PowerPoint | `.pptx`, and the older `.ppt` |
 | Excel | `.xlsx`, and the older `.xls` |
+| OpenDocument, the format LibreOffice uses | `.odt`, `.odp`, and `.ods` |
 
 Ility recognizes a document by the end of its URL. A link with no file extension, such as `/download?id=42`, is recognized when the server answers with a document file type.
 
@@ -31,7 +32,7 @@ Open a surface and choose **Documents** in the sidebar. Documents aren't listed 
 For each document, the list shows:
 
 - **File**: the file name.
-- **Format**: PDF, Word, PowerPoint, or Excel, or one of the older formats, such as Word 97–2003.
+- **Format**: PDF, Word, PowerPoint, Excel, or OpenDocument, or one of the older formats, such as Word 97–2003.
 - **Linked from**: how many of your pages link to it.
 - **Open issues**: how many open issues a PDF has.
 - **Status**: for a PDF, how its last test went. For other formats, what to do next. See [Statuses](#statuses).
@@ -46,13 +47,15 @@ Choose a file name to see the document's details. Its page shows the file's full
 | --- | --- | --- |
 | **Tested**, with how long ago | PDF files | Open the file to see its issues. See [PDF testing](#pdf-testing). |
 | **Not tested yet** | PDF files | Run a full scan, or open the file and choose **Test this PDF**. |
-| **Excluded** | PDF files | The PDF was never tested, and it's left out of scans. The app has no control to include a PDF again. |
+| **Excluded** | PDF files | Someone left this PDF out of scans. To test it again, open it and choose **Include in scans**. See [Leave a PDF out of scans](#leave-a-pdf-out-of-scans). |
 | **Could not be opened** | PDF files | The last crawl got an error or a redirect at this address, so scans skip it. Check that the link works, then crawl the surface again. |
 | A reason, such as **Needs a password** | PDF files | The last test didn't work. See [When a PDF can't be tested](#when-a-pdf-cant-be-tested). |
 | **Check in Word**, **Check in PowerPoint**, or **Check in Excel** | `.docx`, `.pptx`, and `.xlsx` files | Open the file in its app and choose **Review** > **Check Accessibility** to find and fix problems. |
+| **Check in LibreOffice** | `.odt` files | Open the file in LibreOffice Writer and choose **Tools** > **Accessibility Check** to find and fix problems. |
+| **Check by hand** | `.odp` and `.ods` files | LibreOffice's checker doesn't cover slides or spreadsheets. Check that every slide has a title and every sheet a clear name, that columns have headers, and that pictures and charts have alternative text. |
 | **Convert or remove** | `.doc`, `.ppt`, and `.xls` files | Save the file in the current format, or remove it if nobody needs it. These older formats can't carry the structure that screen readers need. |
 
-Ility doesn't test Word, PowerPoint, or Excel files itself. Those apps have their own accessibility checker, which knows the file format best.
+Ility doesn't test Word, PowerPoint, Excel, or OpenDocument files itself. Use the checker in the app the file was made with.
 
 ## PDF testing
 
@@ -61,6 +64,12 @@ A full scan tests the surface's PDFs against PDF/UA-1, the accessibility standar
 Each PDF tested uses one [scanned URL](/billing/plans-and-usage#scanned-urls), however many pages it has.
 
 To test one PDF, open it from **Documents**. Owners and members can choose **Test this PDF**, or **Test again** if it was tested before.
+
+### Leave a PDF out of scans
+
+Some files don't need testing, such as an old report you plan to remove. Owners and members can open the PDF from **Documents** and choose **Exclude from scans**. Scans then skip it, so it uses no scanned URLs. Issues found before stay as they were.
+
+To bring it back, choose **Include in scans** on the same page. The next full scan tests it, or you can test it right away from the same page.
 
 ### Issues in PDFs
 
