@@ -56,8 +56,8 @@ If you're allowed to test a site that blocks crawlers, such as a staging site, o
 Anyone can copy a user agent. To prove a request really comes from Ility, IlityBot signs its requests to your site with [Web Bot Auth](https://datatracker.ietf.org/wg/webbotauth/about/), which uses HTTP Message Signatures.
 
 - **Signed:** crawl requests, the fetches for `robots.txt` and sitemaps, and each page a scan opens, with the data that page requests from its own address. Each carries `Signature`, `Signature-Input`, and `Signature-Agent` headers.
-- **Signed only if your site refuses one:** the styles, scripts, images, and fonts a page loads from its own address. If your site answers one with a `403` or a bot check, Ility loads the page again with those files signed.
-- **Not signed:** anything a page loads from another address, and anything inside a frame. If that address has its own bot protection, allow IlityBot there by user agent.
+- **Signed only if your site refuses one:** files a page loads from its own address, such as styles, scripts, images, and fonts. If your site answers one with a `403` or a bot check, Ility signs these files from then on, and usually loads that page again.
+- **Not signed:** anything a page loads from another address, such as a separate host or subdomain for images or scripts, and anything inside a frame. If another address has its own bot protection, allow IlityBot there by user agent.
 
 Ility signs nothing for a surface with **Respect robots.txt** turned off.
 
