@@ -26,14 +26,14 @@ A key belongs to one workspace, and every request acts in that workspace.
 
 ## What a key can do
 
-A key can read everything in its workspace, and it can make the same changes a member can, such as updating an issue's status. It acts on behalf of the owner who created it, and never with more access than that person has.
+A key for the whole workspace can read everything in it, and it can make the same changes a member can, such as updating an issue's status. It acts on behalf of the owner who created it, and never with more access than that person has.
 
 Some actions need more than a key:
 
 | Action | Requirement |
 | --- | --- |
-| Start or resume a scan, rescan a rule, or start a crawl | The workspace's plan must include API triggers: Plus, Pro, an active trial, or Enterprise. Otherwise the request fails with `403` and `reason: "api_triggers_not_entitled"`. |
-| Re-check one issue | Works on every plan that has API keys. The Free plan has none, but it can re-check through the [MCP server](/mcp/overview). A re-check counts toward the month's scanned URLs, and it can run a little past them so you can confirm a fix. |
+| Start or resume a scan, rescan a rule, or start a crawl | The workspace's plan must include API triggers: Plus, Pro, an active trial, or Enterprise. A key for one surface can scan that surface's pages on every plan. Otherwise the request fails with `403` and `reason: "api_triggers_not_entitled"`. |
+| Re-check one issue | Works on every plan that has API keys. The Free plan has none for the whole workspace, but it can re-check through the [MCP server](/mcp/overview). A re-check counts toward the month's scanned URLs, and it can run a little past them so you can confirm a fix. |
 | Any scan | Every scan counts toward the workspace's scanned URLs for the month. When a scan needs more than are left, the request fails with `402` and `reason: "scan_allowance_reached"`. |
 | Create, list, or revoke keys | Only possible when signed in to the app as an owner. A key can't manage keys. |
 
