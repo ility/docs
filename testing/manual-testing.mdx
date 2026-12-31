@@ -1,0 +1,116 @@
+---
+title: "Manual testing"
+description: "Test what a scan can't judge, one plain question at a time. Eleven guided tests cover the WCAG 2.2 A and AA criteria."
+---
+
+A scan finds the problems a computer can prove. It can't tell whether a picture's description says the right thing, or whether you can finish a purchase with a keyboard. Manual testing covers those, and you don't need to know WCAG to do it.
+
+Ility suggests which pages to test, then asks one question at a time: what to try, what good looks like, and what isn't a problem. When you find something wrong, it becomes an [issue](/issues/understanding-issues).
+
+Manual testing needs a plan that includes manual reviews. See [Plans and usage](/billing/plans-and-usage). Owners and members can test. Viewers can read the results.
+
+## Plan a round
+
+A **round** is one pass over a few pages that stand for the whole site. A surface has one open round at a time.
+
+A round can also hold flows. A **flow** is a task people do across several pages, such as checking out. Ility suggests the flows already saved for the surface.
+
+<Steps>
+  <Step title="Start the plan">
+    Open a surface, choose **Manual testing** in the sidebar, then choose **Plan a round**. Ility suggests a name and the pages.
+  </Step>
+  <Step title="Check the pages and flows">
+    Each suggestion says why it's there: it's the home page, it stands for the pages that share its layout, it has the most open issues, it's a flow people do from start to finish, or it was picked at random. Clear any you don't want. To add one, use **Find another page**. A round needs at least one page, and holds up to 50 pages and flows.
+  </Step>
+  <Step title="Choose what you'll test with">
+    Pick your screen reader and browser under **Screen reader and browser**. Ility saves it with your answers, so people can see how each result was tested. If yours isn't listed, or you don't use a screen reader, choose **Something else, or no screen reader** and fill in what applies.
+  </Step>
+  <Step title="Start">
+    Choose **Start round**.
+  </Step>
+</Steps>
+
+## The eleven tests
+
+| Test | What you do | Where |
+| --- | --- | --- |
+| Keyboard | Use the page without a mouse | Pages and flows |
+| Screen reader | Listen to the page | Pages and flows |
+| Pictures and icons | Check what pictures say | Pages |
+| Headings and structure | Check the page's outline | Pages |
+| Forms and errors | Fill it in, then get it wrong | Pages and flows |
+| Zoom and small screens | Make everything bigger | Pages |
+| Color and contrast | Look without relying on color | Pages |
+| Movement and time | Look for things that move or run out | Pages |
+| Video and audio | Watch without sound, listen without picture | Pages |
+| Touch and pointer | Tap, drag, and change your mind | Pages |
+| Across the site | Compare the pages | Once for the round |
+
+Each question answers one WCAG criterion. A round asks only the questions in the surface's [WCAG conformance target](/surfaces/surface-settings).
+
+You can take the tests in any order. **Next up** suggests one, and people on your team can each take different tests.
+
+## Answer the questions
+
+Choose **Start** beside a test, or **Continue** if someone has begun it. Links at the top open what you're testing in a new tab: **Open the page** for one page, or a link for each page of a flow. "Yes" is always the good answer.
+
+| Answer | What it means | What happens |
+| --- | --- | --- |
+| **Yes** | It works here | The criterion passes on this page or flow |
+| **No, there's a problem** | Something is wrong | You describe it, and it becomes an issue |
+| **Not sure** | You can't tell | Ility offers one smaller thing to try. If that doesn't settle it, the question stays open and never counts as a pass |
+| **Doesn't apply** | The page has nothing to test | It's recorded as not applicable |
+
+Your answers are saved when you choose **Save results** at the end, or **Save and leave** on the way. You can save part of a test and finish later.
+
+If you start a "No" and don't finish it, Ility brings you back to it before it saves.
+
+On the Screen reader test, the last screen shows the screen reader and browser your answers are saved with. Change them there if you used something else.
+
+If you know the tests well, choose **Show less help** to close the explanations.
+
+### What Ility noticed
+
+When a scan has an open issue or a [guided check](/scans/keyboard-and-reflow-checks#guided-checks) for a question, you see it under **What Ility noticed**. Use it as a pointer. Ility never answers for you, and when it shows nothing there can still be a problem.
+
+If you answer "Yes" or "Doesn't apply" while Ility has an open issue for that question, it asks you to look once more. Your answer stands either way. An issue a scan found stays open until a scan no longer finds it. If the question had a guided check, answering "Yes", "No", or "Doesn't apply" completes it.
+
+### Reported here before
+
+Problems people reported earlier for the same question are listed too, from this round or before it. "Yes" or "Doesn't apply" marks them as fixed, unless a scan still finds them. "Not sure" leaves them as they are.
+
+### Describe a problem
+
+If the problem is one that's already listed, check it. Problems people reported before start checked, unless someone closed the issue. Clear one only if it's fixed, because Ility marks a cleared problem as fixed unless a scan still finds it.
+
+For anything else, say where it is and what happens, and choose how bad it is. Name the button, picture, or section, so someone else can find it. **How to fix it** shows the fix that goes on the new issue. If you describe two problems for one question on the same page, they become one issue with both descriptions.
+
+## Test beside the page
+
+The [browser extension](/extension/install) asks the same questions in its side panel, so you don't have to switch between Ility and the page. You need an open round and to be signed in to Ility.
+
+<Steps>
+  <Step title="Open the side panel">
+    Go to a page in your round and choose the Ility button in the browser's toolbar. The first time, choose **Show workspace issues**, so Ility can look the page up.
+  </Step>
+  <Step title="Pick a test">
+    Choose **Your turn**, then **Guided tests**. You see the tests for the page you're on, for any flow it belongs to, and for the whole round.
+  </Step>
+  <Step title="Answer">
+    Each answer is saved in Ility as you give it. You can close the panel and go on later. Only a "No" that you haven't saved is lost.
+  </Step>
+</Steps>
+
+When you describe a problem, choose **Point at it on the page** and select the element. Ility saves a short piece of its code with the problem. If a scan already has an issue for the same element and question, your report joins that issue.
+
+A test on a flow stays open while you move from page to page. Answers are saved with the browser you're using, whatever the round says. The Screen reader test asks which screen reader you're using.
+
+## Read the results
+
+The **Manual testing** page shows the open round four ways: **By test**, **By page**, **By WCAG criterion**, and **Problems**. A question nobody has answered shows as **Not tested**, never as a pass.
+
+A criterion counts as answered when every page and flow it applies to has a "Yes", "No", or "Doesn't apply". Results cover the pages in the round. Other pages can still have problems, so a finished round isn't a claim that the whole site conforms.
+
+## End a round
+
+When you're done, choose **End round**. Its answers stay on record and can't be changed. You can end a round with questions left, and they stay not tested. After that you can plan the next round, for example after a release.
