@@ -1045,135 +1045,6 @@
         "parameters": [
           {
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "format": "uuid"
-                  }
-                }
-              ]
-            },
-            "required": false,
-            "name": "surface_id",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "required": false,
-            "name": "notice_id",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "pattern": "^\\d+\\.\\d+\\.\\d+$"
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "pattern": "^\\d+\\.\\d+\\.\\d+$"
-                  }
-                }
-              ]
-            },
-            "required": false,
-            "name": "criterion",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 365
-            },
-            "required": false,
-            "name": "found_within",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 365
-            },
-            "required": false,
-            "name": "inactive_for",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "enum": [
-                    "not_started",
-                    "in_progress",
-                    "ready_to_check",
-                    "blocked"
-                  ]
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "not_started",
-                      "in_progress",
-                      "ready_to_check",
-                      "blocked"
-                    ]
-                  }
-                }
-              ]
-            },
-            "required": false,
-            "name": "stage",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "enum": [
-                    "overdue",
-                    "next_7_days",
-                    "later",
-                    "none"
-                  ]
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "overdue",
-                      "next_7_days",
-                      "later",
-                      "none"
-                    ]
-                  }
-                }
-              ]
-            },
-            "required": false,
-            "name": "due",
-            "in": "query"
-          },
-          {
-            "schema": {
               "type": "string",
               "format": "uuid"
             },
@@ -1420,8 +1291,7 @@
           {
             "schema": {
               "type": "integer",
-              "minimum": 1,
-              "maximum": 3650
+              "minimum": 1
             },
             "required": false,
             "name": "age",
@@ -1472,9 +1342,7 @@
                 "number",
                 "id",
                 "page_count",
-                "instance_count",
-                "due_on",
-                "last_activity"
+                "instance_count"
               ]
             },
             "required": false,
@@ -1512,18 +1380,6 @@
             },
             "required": false,
             "name": "limit",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
-            },
-            "required": false,
-            "name": "page_instances",
             "in": "query"
           }
         ],
@@ -1573,135 +1429,6 @@
         "parameters": [
           {
             "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "format": "uuid"
-                  }
-                }
-              ]
-            },
-            "required": false,
-            "name": "surface_id",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "required": false,
-            "name": "notice_id",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "pattern": "^\\d+\\.\\d+\\.\\d+$"
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "pattern": "^\\d+\\.\\d+\\.\\d+$"
-                  }
-                }
-              ]
-            },
-            "required": false,
-            "name": "criterion",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 365
-            },
-            "required": false,
-            "name": "found_within",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 365
-            },
-            "required": false,
-            "name": "inactive_for",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "enum": [
-                    "not_started",
-                    "in_progress",
-                    "ready_to_check",
-                    "blocked"
-                  ]
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "not_started",
-                      "in_progress",
-                      "ready_to_check",
-                      "blocked"
-                    ]
-                  }
-                }
-              ]
-            },
-            "required": false,
-            "name": "stage",
-            "in": "query"
-          },
-          {
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "enum": [
-                    "overdue",
-                    "next_7_days",
-                    "later",
-                    "none"
-                  ]
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "overdue",
-                      "next_7_days",
-                      "later",
-                      "none"
-                    ]
-                  }
-                }
-              ]
-            },
-            "required": false,
-            "name": "due",
-            "in": "query"
-          },
-          {
-            "schema": {
               "type": "string",
               "format": "uuid"
             },
@@ -1948,8 +1675,7 @@
           {
             "schema": {
               "type": "integer",
-              "minimum": 1,
-              "maximum": 3650
+              "minimum": 1
             },
             "required": false,
             "name": "age",
@@ -2000,9 +1726,7 @@
                 "number",
                 "id",
                 "page_count",
-                "instance_count",
-                "due_on",
-                "last_activity"
+                "instance_count"
               ]
             },
             "required": false,
@@ -2181,7 +1905,7 @@
             }
           },
           "403": {
-            "description": "Forbidden (viewer role, or not part of your access)",
+            "description": "Forbidden (viewer role)",
             "content": {
               "application/json": {
                 "schema": {
@@ -2192,16 +1916,6 @@
           },
           "404": {
             "description": "Issue not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "A closed issue has no stage, or a note without a status change",
             "content": {
               "application/json": {
                 "schema": {
@@ -2922,8 +2636,7 @@
               "unscanned"
             ]
           }
-        },
-        "additionalProperties": false
+        }
       },
       "Domain": {
         "type": "object",
@@ -3010,9 +2723,6 @@
           "availability_checks_enabled": {
             "type": "boolean"
           },
-          "capture_snapshots": {
-            "type": "boolean"
-          },
           "scan_schedule_cadence": {
             "type": "string",
             "enum": [
@@ -3078,7 +2788,6 @@
           "render_wait_timeout_ms",
           "scan_schedule_enabled",
           "availability_checks_enabled",
-          "capture_snapshots",
           "scan_schedule_cadence",
           "scan_schedule_starts_at",
           "group_id",
@@ -3566,25 +3275,6 @@
               "frame_origin"
             ]
           },
-          "page_instances": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                "selector": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "selector"
-              ]
-            }
-          },
           "embed_origin": {
             "type": [
               "string",
@@ -3636,26 +3326,6 @@
             "items": {
               "$ref": "#/components/schemas/IssueLabel"
             }
-          },
-          "stage": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/IssueStage"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "due_on": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date"
-          },
-          "overdue": {
-            "type": "boolean"
           }
         },
         "required": [
@@ -3691,10 +3361,7 @@
           "wcag_criteria",
           "assignee",
           "comment_count",
-          "labels",
-          "stage",
-          "due_on",
-          "overdue"
+          "labels"
         ]
       },
       "IssueAssignee": {
@@ -3911,47 +3578,8 @@
           "has_automated_findings": {
             "type": "boolean"
           },
-          "can_recheck": {
-            "type": "boolean"
-          },
           "has_open_manual_findings": {
             "type": "boolean"
-          },
-          "stage": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/IssueStage"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "due_on": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date"
-          },
-          "overdue": {
-            "type": "boolean"
-          },
-          "stage_reason": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "waiting_on": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/IssueAssignee"
-              },
-              {
-                "type": "null"
-              }
-            ]
           }
         },
         "required": [
@@ -3985,13 +3613,7 @@
           "labels",
           "active_recheck",
           "has_automated_findings",
-          "can_recheck",
-          "has_open_manual_findings",
-          "stage",
-          "due_on",
-          "overdue",
-          "stage_reason",
-          "waiting_on"
+          "has_open_manual_findings"
         ]
       },
       "IssueExportItem": {
@@ -4142,19 +3764,6 @@
               "string",
               "null"
             ]
-          },
-          "stage": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "due_on": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date"
           }
         },
         "required": [
@@ -4185,9 +3794,7 @@
           "app_url",
           "id",
           "client_id",
-          "client_name",
-          "stage",
-          "due_on"
+          "client_name"
         ]
       },
       "IssueExportResponse": {
@@ -4297,25 +3904,6 @@
           "page_url": {
             "type": "string"
           },
-          "content_kind": {
-            "type": "string",
-            "enum": [
-              "html",
-              "pdf",
-              "docx",
-              "pptx",
-              "xlsx",
-              "doc",
-              "ppt",
-              "xls"
-            ]
-          },
-          "document_page": {
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
           "selector": {
             "type": "string"
           },
@@ -4406,8 +3994,6 @@
           "severity",
           "page_id",
           "page_url",
-          "content_kind",
-          "document_page",
           "selector",
           "frame_origin",
           "viewport",
@@ -4562,15 +4148,6 @@
           "id",
           "url",
           "created_at"
-        ]
-      },
-      "IssueStage": {
-        "type": "string",
-        "enum": [
-          "not_started",
-          "in_progress",
-          "ready_to_check",
-          "blocked"
         ]
       },
       "IssueViewport": {
@@ -4743,36 +4320,6 @@
               "format": "uuid"
             },
             "maxItems": 20
-          },
-          "stage": {
-            "$ref": "#/components/schemas/IssueStage"
-          },
-          "stage_reason": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 1,
-            "maxLength": 1000
-          },
-          "waiting_on_user_id": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "uuid"
-          },
-          "due_on": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date"
-          },
-          "time_zone": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 64
           }
         }
       },
@@ -5266,9 +4813,6 @@
           "scope": {
             "type": "string"
           },
-          "partial": {
-            "type": "boolean"
-          },
           "status": {
             "type": "string"
           },
@@ -5327,8 +4871,7 @@
                 "pages_did_not_render",
                 "most_pages_failed",
                 "signed_out_pages",
-                "sign_in_failed",
-                "site_refused"
+                "sign_in_failed"
               ]
             }
           },
@@ -5385,7 +4928,6 @@
           "engine_versions",
           "scan_request_id",
           "scope",
-          "partial",
           "status",
           "trigger_source",
           "triggered_by_user_id",
@@ -5681,18 +5223,6 @@
               "null"
             ]
           },
-          "reopened_issue_count": {
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
-          "spread_issue_count": {
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
           "blocking_issue_id": {
             "type": [
               "string",
@@ -5730,8 +5260,6 @@
           "reason",
           "score_delta",
           "new_issue_count",
-          "reopened_issue_count",
-          "spread_issue_count",
           "blocking_issue_id",
           "blocking_issue_number",
           "blocking_opened_at",
