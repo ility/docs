@@ -157,7 +157,8 @@
             "group": "Browser extension",
             "pages": [
               "extension/install",
-              "extension/use-the-extension"
+              "extension/use-the-extension",
+              "extension/check-part-of-a-page"
             ]
           }
         ]
