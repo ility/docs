@@ -68,6 +68,8 @@ What fails becomes an [issue](/issues/understanding-issues), listed with the sur
 
 - Each issue covers one problem in one PDF. The same problem in two PDFs is two issues, because you fix each file on its own.
 - Each instance says where the problem is, such as **Page 5, Figure tag**.
+- Each test lists up to 100 instances of a problem. If there are more, fix the ones listed and test again to see the next ones. Instances you fixed can stay open until a test can list all that are left.
+- The count can go up at a later scan even if the file didn't change, because an earlier scan may have listed only some of the instances.
 - A PDF with no tags gets one critical issue that says so. Tags tell assistive technology what is a heading, a list, or a table. Add them first, then test the PDF again to find what's left.
 - Some problems break PDF/UA-1 but don't map to a WCAG criterion. Those are labeled **Best practice**.
 
