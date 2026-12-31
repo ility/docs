@@ -42,7 +42,7 @@ An empty body scans every active page and PDF with the surface's own WCAG target
 
 The response is a list of scan runs, one per engine. Most surfaces have one run for their pages, and a second run if they have [PDFs](/scans/documents#pdf-testing). Keep the `id` of every run.
 
-If a scan is already running on the domain, the request fails with `409` and names the running scan in `conflicts`. If there's nothing to scan, it fails with `422` and `reason` set to `no_active_pages` or `no_unscanned_pages`.
+If a scan is already running on the domain, the request fails with `409` and names the running scan in `conflicts`. If there's nothing to scan, it fails with `422` and `reason` set to `no_active_pages` or `no_unscanned_pages`. The request can also be refused because the workspace has used its scanned URLs for the month. No scan starts in any of these cases, so have your build check for them. The issue counts it would read next are from an earlier scan.
 
 ## 3. Wait for it to finish
 
@@ -62,6 +62,8 @@ done
 ```
 
 A large site can take a while. Poll every 30 seconds or so rather than continuously.
+
+A scan can be `complete` even though some pages couldn't be tested. Check `pages_failed` as well: issues on those pages may be missing from the results.
 
 ## 4. Read the results
 
@@ -92,6 +94,10 @@ on:
   workflow_dispatch:
   deployment_status:
 
+defaults:
+  run:
+    shell: bash # Stops a step when any part of a pipe fails
+
 jobs:
   scan:
     if: github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success'
@@ -103,9 +109,14 @@ jobs:
     steps:
       - name: Start scan
         run: |
-          scan_ids=$(curl -sf -X POST "$API/domains/$SLUG/scans" \
+          if ! response=$(curl -sS --fail-with-body -X POST "$API/domains/$SLUG/scans" \
             -H "Authorization: Bearer $ILITY_API_KEY" \
-            -H "Content-Type: application/json" -d '{}' | jq -r '[.[].id] | join(" ")')
+            -H "Content-Type: application/json" -d '{}'); then
+            echo "::error::Ility didn't start a scan: $response"
+            exit 1
+          fi
+          scan_ids=$(jq -r 'map(.id) | join(" ")' <<< "$response")
+          test -n "$scan_ids"
           echo "SCAN_IDS=$scan_ids" >> "$GITHUB_ENV"
 
       - name: Wait for scan
@@ -113,8 +124,9 @@ jobs:
         run: |
           for id in $SCAN_IDS; do
             while true; do
-              status=$(curl -sf "$API/scans/$id" \
-                -H "Authorization: Bearer $ILITY_API_KEY" | jq -r .status)
+              scan=$(curl -sf --retry 3 "$API/scans/$id" \
+                -H "Authorization: Bearer $ILITY_API_KEY")
+              status=$(jq -r .status <<< "$scan")
               echo "Scan $id: $status"
               case "$status" in
                 complete) break ;;
@@ -122,6 +134,11 @@ jobs:
               esac
               sleep 30
             done
+            failed=$(jq '.pages_failed // 0' <<< "$scan")
+            if [ "$failed" -gt 0 ]; then
+              echo "::error::Scan $id couldn't test $failed pages"
+              exit 1
+            fi
           done
 
       - name: Fail on critical issues
@@ -130,3 +147,6 @@ jobs:
             -H "Authorization: Bearer $ILITY_API_KEY" | jq '.severity_breakdown.critical')
           echo "Open critical issues: $critical"
           test "$critical" -eq 0
+```
+
+The build fails when Ility refuses the scan, when a scan doesn't finish, when a page couldn't be tested, or when there are open critical issues. If a few pages on your site always fail to load, raise the `0` in the `pages_failed` check.
