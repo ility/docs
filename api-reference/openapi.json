@@ -414,7 +414,7 @@
           "Domains"
         ],
         "summary": "Get a domain summary",
-        "description": "Returns the domain's accessibility score and band, open issue counts by severity and WCAG level, page counts, and its last scan."
+        "description": "Returns the domain's accessibility score and band, open issue counts by severity, WCAG level, and [area](/issues/understanding-issues#areas), page counts, and its last scan. A count of 0 in an area that isn't in `enabled_areas` means Ility didn't check it. In one that is, it counts only once a scan has finished since the area was switched on, or a crawl for site health."
       }
     },
     "/v1/domains/{slug}/scan-auth": {
@@ -1197,6 +1197,38 @@
           },
           {
             "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "accessibility",
+                    "usability",
+                    "html",
+                    "seo",
+                    "site_health"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "accessibility",
+                      "usability",
+                      "html",
+                      "seo",
+                      "site_health"
+                    ]
+                  }
+                }
+              ]
+            },
+            "required": false,
+            "name": "area",
+            "in": "query"
+          },
+          {
+            "schema": {
               "type": "string",
               "enum": [
                 "site",
@@ -1419,7 +1451,7 @@
           "Issues"
         ],
         "summary": "List issues",
-        "description": "Lists issues across the workspace. Without a `status` filter, only open issues are returned. Paginate with `page` and `limit`; `total` counts every match."
+        "description": "Lists issues across the workspace. Without a `status` filter, only open issues are returned. `area` takes one or more [areas](/issues/understanding-issues#areas) and matches issues in any of them. Paginate with `page` and `limit`; `total` counts every match."
       }
     },
     "/v1/issues/export": {
@@ -1577,6 +1609,38 @@
             },
             "required": false,
             "name": "issue_type",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "accessibility",
+                    "usability",
+                    "html",
+                    "seo",
+                    "site_health"
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "accessibility",
+                      "usability",
+                      "html",
+                      "seo",
+                      "site_health"
+                    ]
+                  }
+                }
+              ]
+            },
+            "required": false,
+            "name": "area",
             "in": "query"
           },
           {
@@ -2994,6 +3058,39 @@
           "best_practice_open_count": {
             "type": "integer"
           },
+          "area_counts": {
+            "type": "object",
+            "properties": {
+              "accessibility": {
+                "type": "integer"
+              },
+              "usability": {
+                "type": "integer"
+              },
+              "html": {
+                "type": "integer"
+              },
+              "seo": {
+                "type": "integer"
+              },
+              "site_health": {
+                "type": "integer"
+              }
+            }
+          },
+          "enabled_areas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "accessibility",
+                "usability",
+                "html",
+                "seo",
+                "site_health"
+              ]
+            }
+          },
           "severity_breakdown": {
             "$ref": "#/components/schemas/SeverityBreakdown"
           },
@@ -3048,6 +3145,8 @@
           "total_count",
           "wcag_open_count",
           "best_practice_open_count",
+          "area_counts",
+          "enabled_areas",
           "severity_breakdown",
           "status_breakdown",
           "accessibility_breakdown",
@@ -3308,6 +3407,19 @@
               "type": "string"
             }
           },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "accessibility",
+                "usability",
+                "html",
+                "seo",
+                "site_health"
+              ]
+            }
+          },
           "assignee": {
             "anyOf": [
               {
@@ -3359,6 +3471,7 @@
           "first_seen_at",
           "last_seen_at",
           "wcag_criteria",
+          "areas",
           "assignee",
           "comment_count",
           "labels"
@@ -3546,6 +3659,19 @@
               }
             ]
           },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "accessibility",
+                "usability",
+                "html",
+                "seo",
+                "site_health"
+              ]
+            }
+          },
           "rule": {
             "$ref": "#/components/schemas/IssueRule"
           },
@@ -3608,6 +3734,7 @@
           "page_count",
           "embed_origin",
           "viewport",
+          "areas",
           "rule",
           "representative_instance",
           "labels",
@@ -3764,6 +3891,19 @@
               "string",
               "null"
             ]
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "accessibility",
+                "usability",
+                "html",
+                "seo",
+                "site_health"
+              ]
+            }
           }
         },
         "required": [
@@ -3794,7 +3934,8 @@
           "app_url",
           "id",
           "client_id",
-          "client_name"
+          "client_name",
+          "areas"
         ]
       },
       "IssueExportResponse": {

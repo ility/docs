@@ -26,6 +26,22 @@ Most rules map to one or more WCAG success criteria, such as **1.4.3 Contrast (M
 
 Some rules don't map to any criterion but still catch real barriers. Their issues are labeled **best practice**. They're worth fixing, but they don't count against your WCAG conformance. To see them, filter an issue list by issue type.
 
+## Areas
+
+An area is the kind of problem an issue is. The [API](/api-reference/issues/list-issues), the [export](/issues/export-issues), and the [MCP server](/mcp/tools) return each issue's areas, and the API and MCP server can filter by them. The app doesn't show areas.
+
+| Area | Value | What's in it |
+| --- | --- | --- |
+| Accessibility | `accessibility` | Failures of a WCAG success criterion, and nothing else |
+| Usability | `usability` | Advice that isn't a WCAG failure but still makes a page or a PDF harder to use |
+| HTML | `html` | Markup that breaks the HTML standard, from [HTML checks](/scans/what-a-scan-checks#html-checks) |
+| SEO | `seo` | Problems that affect how search engines find, read, and show a page |
+| Site health | `site_health` | Problems with how the site serves its pages |
+
+An issue can be in more than one area. Areas don't change an issue's severity or whether it counts against your WCAG conformance.
+
+Ility doesn't check every area in every workspace, and it doesn't check SEO yet. An area with no issues isn't a clean result unless Ility checks it. The API's [domain summary](/api-reference/domains/get-a-domain-summary) lists the areas switched on for your workspace in `enabled_areas`. Even in those, a 0 counts only once a scan has finished since the area was switched on, or a crawl for site health.
+
 ## Status
 
 | Status | Meaning |
