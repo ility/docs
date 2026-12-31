@@ -21,7 +21,9 @@ The first time a page is scanned with a newer version, Ility files what it finds
 - You don't get a notice or a webhook for it, and the scan doesn't count it as a new or returned issue.
 - A problem that did appear on the page since its last scan is treated the same way, because Ility can't tell the two apart. It's in your issue list like any other.
 
-From the next scan on, everything counts as usual. If an update retires a rule, the issues it found close at the next scan. Ility doesn't list them as fixed.
+From the page's next scan on, everything counts as usual. If the update happened during a scan, so that scan lists two versions, the scan after it is treated as a first one too.
+
+If an update retires a rule, open issues that only that rule found close at the next scan. Ility doesn't list them as fixed.
 
 ## Which rules run
 
