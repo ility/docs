@@ -19,7 +19,7 @@ A packet covers one surface and everything Ility knows about it when you generat
 - Each issue's history, with timestamps: when it was found, when its status changed, and whether a later scan or manual test confirmed the fix.
 - The note someone added when they last marked an issue **Resolved**, **Won't fix**, or **False positive**, if they added one, so a reader can see why.
 - How issues break down by severity and by WCAG success criterion.
-- Automated coverage.
+- Automated coverage of your web pages, with a line under it for PDFs: how many were tested, and how many issues are open in them.
 
 Issues that only came from an import aren't in a packet. If a scan or a manual test also finds one, it is.
 
@@ -30,8 +30,8 @@ A packet isn't a VPAT. Neither a passing scan nor a passing manual test is a con
 If people have tested the surface by hand in Ility, the packet covers their work next to the scans, and every page says **scans and manual tests**. It adds:
 
 - Who tested, when, on which pages and flows, and with which browser and screen reader.
-- Each WCAG criterion, with what scans found beside what people found.
-- The criteria still untested: no pass or fail from the latest full-site scan, and no answer from a person beyond **Can't tell**.
+- Each WCAG criterion, with what scans found beside what people found. If only a PDF fails a criterion, it says **Problems found in PDFs**.
+- The criteria still untested: no pass or fail from a scan, and no answer from a person beyond **Can't tell**.
 
 A page tested with more than one setup counts under its worst result, so a pass in one browser never hides a fail in another. **Can't tell** is never counted as a pass. A fix to a problem someone found by hand counts as confirmed only once it's tested again with the same setup: the same screen reader, browser, operating system, and way of using the page. Versions can differ.
 
