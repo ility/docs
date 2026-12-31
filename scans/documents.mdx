@@ -52,7 +52,7 @@ Choose a file name to see the document's details. Its page shows the file's full
 | A reason, such as **Needs a password** | PDF files | The last test didn't work. See [When a PDF can't be tested](#when-a-pdf-cant-be-tested). |
 | **Check in Word**, **Check in PowerPoint**, or **Check in Excel** | `.docx`, `.pptx`, and `.xlsx` files | Open the file in its app and choose **Review** > **Check Accessibility** to find and fix problems. |
 | **Check in LibreOffice** | `.odt` files | Open the file in LibreOffice Writer and choose **Tools** > **Accessibility Check** to find and fix problems. |
-| **Check by hand** | `.odp` and `.ods` files | LibreOffice's checker doesn't cover slides or spreadsheets. Check that every slide has a title and every sheet a clear name, that columns have headers, and that pictures and charts have alternative text. |
+| **Check by hand** | `.odp` and `.ods` files | LibreOffice's checker doesn't cover slides or spreadsheets. For slides, check that every slide has a title, every picture has alternative text, and text stands out from its background. For spreadsheets, check that every sheet has a clear name, every column has a header, and pictures and charts have alternative text. |
 | **Convert or remove** | `.doc`, `.ppt`, and `.xls` files | Save the file in the current format, or remove it if nobody needs it. These older formats can't carry the structure that screen readers need. |
 
 Ility doesn't test Word, PowerPoint, Excel, or OpenDocument files itself. Use the checker in the app the file was made with.
@@ -67,7 +67,7 @@ To test one PDF, open it from **Documents**. Owners and members can choose **Tes
 
 ### Leave a PDF out of scans
 
-Some files don't need testing, such as an old report you plan to remove. Owners and members can open the PDF from **Documents** and choose **Exclude from scans**. Scans then skip it, so it uses no scanned URLs. Issues found before stay as they were.
+Some files don't need testing, such as an old report you plan to remove. Owners and members can open the PDF from **Documents** and choose **Exclude from scans**. Full scans, including scheduled ones, then skip it. Issues found before stay as they were. If you choose **Re-check** on one of them, Ility still tests the file, and that uses a scanned URL.
 
 To bring it back, choose **Include in scans** on the same page. The next full scan tests it, or you can test it right away from the same page.
 
