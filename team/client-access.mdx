@@ -23,7 +23,7 @@ Only workspace owners can invite clients and change what members can see. Both h
     Under **Surfaces they can see**, select at least one surface. The client can read all earlier comments on these surfaces' issues, except [private notes](#private-notes), so review those comments first.
   </Step>
   <Step title="Send the invitation">
-    Choose **Send invitation**. The client gets an email with a link to join.
+    Choose **Send invitation**. The client gets an email with a link to join. The link works for 30 days.
   </Step>
 </Steps>
 
@@ -41,9 +41,12 @@ In the **Members** list, choose **Edit access** next to anyone who isn't an owne
 Choose **Save access**. The list shows each member's access as **All surfaces** or **Specific surfaces**.
 
 <Warning>
-  Don't make a client an **Admin** in the workspace switcher's **Members** tab. Admins can manage the people in your workspace, and limiting someone to specific surfaces doesn't change that. The same goes for anyone else you limit.
+  Don't make a client an **Admin** in the workspace switcher's **Members** tab. Admins can manage the people in your workspace. The same goes for anyone else you limit to specific surfaces.
 
-  Clients join as **Member** in that tab, whatever role you gave them in Ility. Leave them as **Member**. If a client is an **Admin** there now, change them back to **Member**. Then check that tab for people or invitations you don't recognize, and check the client's access under **Settings → Members**.
+  - If you make someone an **Admin** after limiting them, Ility changes them back to **Member**. If they still show as **Admin**, change them yourself.
+  - If you invite someone as an **Admin** from that tab, they join as an owner and see every surface. Ility doesn't change that. Change them to **Member**, then limit their access.
+
+  If a client was ever an **Admin**, even briefly, check that tab for people or invitations you don't recognize, and check the client's access under **Settings → Members**. Clients join as **Member** in that tab, whatever role you gave them in Ility, so leave them as **Member**.
 </Warning>
 
 Owners always see every surface.
