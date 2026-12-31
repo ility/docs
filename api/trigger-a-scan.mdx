@@ -42,7 +42,7 @@ An empty body scans every active page and PDF with the surface's own WCAG target
 
 The response is a list of scan runs, one per engine. Most surfaces have one run for their pages, and a second run if they have [PDFs](/scans/documents#pdf-testing). Keep the `id` of every run.
 
-If a scan is already running on the domain, the request fails with `409` and names the running scan in `conflicts`. If there's nothing to scan, it fails with `422` and `reason` set to `no_active_pages` or `no_unscanned_pages`. The request can also be refused because the workspace has used its scanned URLs for the month. No scan starts in any of these cases, so have your build check for them. The issue counts it would read next are from an earlier scan.
+If a scan is already running on the domain, the request fails with `409` and names the running scan in `conflicts`. If there's nothing to scan, it fails with `422` and `reason` set to `no_active_pages`, `no_unscanned_pages`, or `no_scannable_pages`. If the scan needs more scanned URLs than the workspace has left this month, it fails with `402` and `reason` set to `scan_allowance_reached`. No scan starts in any of these cases, so have your build check for them. The issue counts it would read next are from an earlier scan.
 
 ## 3. Wait for it to finish
 
@@ -94,6 +94,8 @@ on:
   workflow_dispatch:
   deployment_status:
 
+concurrency: ility-scan # One scan at a time, so two quick deploys don't clash
+
 defaults:
   run:
     shell: bash # Stops a step when any part of a pipe fails
@@ -106,6 +108,7 @@ jobs:
       ILITY_API_KEY: ${{ secrets.ILITY_API_KEY }}
       API: https://app.ilitylabs.com/v1
       SLUG: example-com
+      MAX_FAILED_PAGES: 0
     steps:
       - name: Start scan
         run: |
@@ -116,7 +119,10 @@ jobs:
             exit 1
           fi
           scan_ids=$(jq -r 'map(.id) | join(" ")' <<< "$response")
-          test -n "$scan_ids"
+          if [ -z "$scan_ids" ]; then
+            echo "::error::Ility didn't return a scan"
+            exit 1
+          fi
           echo "SCAN_IDS=$scan_ids" >> "$GITHUB_ENV"
 
       - name: Wait for scan
@@ -124,7 +130,7 @@ jobs:
         run: |
           for id in $SCAN_IDS; do
             while true; do
-              scan=$(curl -sf --retry 3 "$API/scans/$id" \
+              scan=$(curl -sSf --retry 5 --retry-all-errors "$API/scans/$id" \
                 -H "Authorization: Bearer $ILITY_API_KEY")
               status=$(jq -r .status <<< "$scan")
               echo "Scan $id: $status"
@@ -135,7 +141,7 @@ jobs:
               sleep 30
             done
             failed=$(jq '.pages_failed // 0' <<< "$scan")
-            if [ "$failed" -gt 0 ]; then
+            if [ "$failed" -gt "$MAX_FAILED_PAGES" ]; then
               echo "::error::Scan $id couldn't test $failed pages"
               exit 1
             fi
@@ -143,10 +149,10 @@ jobs:
 
       - name: Fail on critical issues
         run: |
-          critical=$(curl -sf "$API/domains/$SLUG/summary" \
+          critical=$(curl -sSf "$API/domains/$SLUG/summary" \
             -H "Authorization: Bearer $ILITY_API_KEY" | jq '.severity_breakdown.critical')
           echo "Open critical issues: $critical"
           test "$critical" -eq 0
 ```
 
-The build fails when Ility refuses the scan, when a scan doesn't finish, when a page couldn't be tested, or when there are open critical issues. If a few pages on your site always fail to load, raise the `0` in the `pages_failed` check.
+The build fails when Ility refuses the scan, when a scan doesn't finish, when a page couldn't be tested, or when there are open critical issues. Some pages fail every time, such as a sign-out link or a password-protected PDF. [Exclude them from scans](/scans/run-a-scan#when-a-page-fails), or raise `MAX_FAILED_PAGES`.
