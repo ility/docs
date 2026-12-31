@@ -1,0 +1,66 @@
+---
+title: "Risk assessment"
+description: "See where your site is most likely to stop someone, grouped by what people come to do, and what to fix or test first."
+---
+
+A long list of issues doesn't say where you're most exposed. One critical issue at checkout can stop more people than 40 on an old blog. A risk assessment groups what Ility knows by what people come to your site to do, and puts the riskiest first.
+
+Open a surface and choose **Risk assessment** in the sidebar. After the first scan, the surface's **Overview** also shows the three riskiest tasks under **Risk**.
+
+<Note>
+  Risk assessment is in early access. If you don't see it, it isn't turned on for your workspace yet.
+</Note>
+
+## Name your key tasks
+
+A key task is something people come to your site to do, such as "Buy a jacket" or "Book a visit". Your home page is always one, because many visits start there. You can name up to five more.
+
+<Steps>
+  <Step title="Start a key task">
+    On **Risk assessment**, choose **Name a key task**. Once you have one, the button is **Add key task**.
+  </Step>
+  <Step title="Say what people do">
+    Give it a short name that starts with a verb.
+  </Step>
+  <Step title="Pick its pages">
+    Add the pages someone goes through, in order, up to 20. Documents such as PDFs can't be part of a key task.
+  </Step>
+  <Step title="Save it">
+    Choose **Save**. The task joins the list. It gets a level once Ility has scanned the site or someone has tested it.
+  </Step>
+</Steps>
+
+To change or remove a key task, open it and choose **Edit** or **Remove**. Removing one keeps its issues and test answers. Owners and members can name key tasks. Viewers can read the assessment.
+
+Pages that aren't part of a key task count together under **Everything else**. A round of testing holds up to 50 pages, so **Everything else** can't reach low risk on a larger site.
+
+## What the levels mean
+
+| Level | What it means |
+| --- | --- |
+| **High risk** | A key task has a critical issue. Someone may not be able to finish it. |
+| **Medium risk** | There is a serious issue, or a critical one away from your key tasks. |
+| **Unclear** | Nothing critical or serious is known, but testing isn't finished. Unclear never means safe. |
+| **Low risk** | Nothing critical or serious is known, and a person has answered every question. |
+
+There is no score. **How risk is worked out** on the page shows the same rules.
+
+- **Issues that count** are WCAG issues still on the task's pages. Best practices and site health don't count.
+- **Won't fix** still counts, as an accepted risk, because the barrier is still there. **False positive** and **Resolved** don't count.
+- **A question** is one WCAG criterion on one page, or on the whole task from start to finish. Answers come from the open round of manual testing, or from the last one if none is open.
+
+Automated testing finds some issues, not all. People need to review the rest. That's why a task stays **Unclear** until someone has tested it.
+
+Low risk describes what's known. It isn't a conformance claim, and it doesn't mean the task works for everyone. A risk assessment doesn't predict complaints or legal action.
+
+## Lower a risk
+
+Choose a task to see three things:
+
+- **In people's way** lists its worst issues, up to 20, and who each one affects.
+- **What nobody knows yet** shows how much still needs a person. For a key task, it lists the pages and tests.
+- **What would lower it** lets you tick what you plan to do and shows the level it would leave. Nothing is saved. A task at low risk doesn't have this section.
+
+**Do these first** on the main page picks up to three steps: an issue to fix, a task to finish testing, or a page to scan.
+
+If you change the pages of a task with more than one page, or their order, someone needs to test it from start to finish again. Answers about each page still count.
