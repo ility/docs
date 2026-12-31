@@ -1,0 +1,33 @@
+---
+title: "Broken links"
+description: "How Ility reports internal links that lead to a missing page, and how those issues close."
+---
+
+When Ility crawls a surface, it learns which of your pages answer **404 Not Found** or **410 Gone**. With broken link issues on, it turns each one into an issue you can fix. Broken link issues are off by default, and Ility Labs turns them on for a workspace.
+
+## What you get
+
+Ility files one issue for each missing address, not one for each link. The issue names the address and what it answered, and lists every page that links to it. Those pages are where the fix goes.
+
+- **Links must lead to a page that exists**: pages on your site link to an address that answers 404 or 410. Change each link to the page's current address, or remove it. If other sites link to the old address too, redirect it to the page that replaced it.
+- **Sitemaps must list only pages that exist**: your sitemap lists an address that answers 404 or 410, and no page Ility crawled links to it. Remove it from the sitemap, or redirect it. This issue has a lower severity.
+
+Ility checks links within the surface only. Links to other websites aren't checked. A link to an address that redirects, or to a server that is down for a moment, isn't reported as broken.
+
+If more than 100 pages link to the same missing address, as a link in a site menu can, the issue lists the first 100 pages Ility found.
+
+## Where they appear
+
+Broken link issues appear with your other issues, labeled **Site health**. You can assign them, label them, and mark them **Won't fix**. They don't map to a WCAG criterion, so they don't count against your WCAG conformance.
+
+## How they close
+
+Ility checks broken links when it crawls, not when it scans a page. **Re-check** isn't offered on a broken link issue. After you fix the links, choose **Recrawl** on the surface's **Crawled URLs** view, or wait for the next crawl.
+
+The next crawl closes an issue's pages when:
+
+- The missing address answers with a page again.
+- The address is still missing, and Ility reads a linking page and the link is gone.
+- For a sitemap issue, the sitemap no longer lists the address.
+
+A page or address the crawl doesn't reach keeps its issue open, so a crawl that stops early never closes an issue it didn't check. A server error or timeout doesn't close an issue either. If a link breaks again later, its issue reopens.
