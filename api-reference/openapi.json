@@ -5064,7 +5064,8 @@
                 "pages_did_not_render",
                 "most_pages_failed",
                 "signed_out_pages",
-                "sign_in_failed"
+                "sign_in_failed",
+                "site_refused"
               ]
             }
           },
