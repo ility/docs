@@ -48,6 +48,7 @@ Each row is one issue. The CSV columns and the JSON fields have the same names, 
 | `app_url` | A link to the issue in Ility |
 | `id` | The issue's ID |
 | `client_id`, `client_name` | The client its surface is filed under. Clients are for Ility partners, so the CSV has these columns only in a partner's workspace, and not for a person with [client access](/team/client-access). In JSON they're `null` for that person, and when the surface has no client. |
+| `areas` | The [areas](/issues/understanding-issues#areas) it's in: `accessibility`, `usability`, `html`, `seo`, or `site_health` |
 
 Times are in UTC, in ISO 8601 format, such as `2026-12-10T14:30:00.000Z`.
 
@@ -55,7 +56,7 @@ Times are in UTC, in ISO 8601 format, such as `2026-12-10T14:30:00.000Z`.
 
 The CSV file opens directly in Excel with its characters intact. It's UTF-8 with a byte order mark.
 
-- A cell with more than one value, such as `wcag_criteria` or `labels`, separates them with semicolons.
+- A cell with more than one value, such as `wcag_criteria`, `labels`, or `areas`, separates them with semicolons.
 - A cell that would start with `=`, `+`, `-`, or `@` starts with an apostrophe instead. Text from scanned pages can look like a spreadsheet formula, and the apostrophe stops your spreadsheet from running it.
 
 ### JSON

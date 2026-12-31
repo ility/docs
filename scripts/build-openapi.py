@@ -55,7 +55,7 @@ OPERATIONS = {
     ("/v1/domains/{slug}/summary", "get"): (
         "Domains",
         "Get a domain summary",
-        "Returns the domain's accessibility score and band, open issue counts by severity and WCAG level, page counts, and its last scan.",
+        "Returns the domain's accessibility score and band, open issue counts by severity, WCAG level, and [area](/issues/understanding-issues#areas), page counts, and its last scan. A count of 0 in an area that isn't in `enabled_areas` means Ility didn't check it.",
     ),
     ("/v1/domains/{slug}/scan-auth", "get"): (
         "Domains",
@@ -119,7 +119,7 @@ OPERATIONS = {
     ("/v1/issues", "get"): (
         "Issues",
         "List issues",
-        "Lists issues across the workspace. Without a `status` filter, only open issues are returned. Paginate with `page` and `limit`; `total` counts every match.",
+        "Lists issues across the workspace. Without a `status` filter, only open issues are returned. `area` takes one or more [areas](/issues/understanding-issues#areas) and matches issues in any of them. Paginate with `page` and `limit`; `total` counts every match.",
     ),
     ("/v1/issues/export", "get"): (
         "Issues",
