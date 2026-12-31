@@ -23,8 +23,10 @@ A surface is one website that Ility tests. Add one surface for each site, and a 
     Pick a group to file the surface under, for example the client it belongs to. You can change this later.
   </Step>
   <Step title="Choose how Ility finds pages">
-    - **Discover from the URL above** (recommended) follows links from the base URL to find pages, up to five links deep. It works on any site.
-    - **Use sitemap.xml** reads the site's sitemap from the standard path. It is faster and more complete when the site has one, and it finds pages that are more than five links from the base URL.
+    - **Discover from the URL above** (recommended) follows links from the base URL to find pages. It works on any site.
+    - **Use sitemap.xml** reads the site's sitemap from the standard path. It is faster and more complete when the site has one.
+
+    Either way, Ility starts from the base URL and the pages in your sitemap, and follows links up to five deep from each one. To have a page further away than that scanned, list it in your sitemap.
 
     Choose **Add surface and start crawl**, or **Add surface and crawl sitemap** if you picked the sitemap.
   </Step>
