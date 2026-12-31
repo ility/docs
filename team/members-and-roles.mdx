@@ -7,18 +7,19 @@ Everyone in a workspace has a role. The role decides what they can change.
 
 ## Roles
 
-| | Owner | Member | Viewer |
+| What you can do | Owner | Member | Viewer |
 | --- | :---: | :---: | :---: |
-| See surfaces, scans, and issues | ✓ | ✓ | ✓ |
-| Run, pause, and cancel scans | ✓ | ✓ | |
-| Add surfaces and change surface settings | ✓ | ✓ | |
-| Change issue status, assign, and comment | ✓ | ✓ | |
-| Delete a surface | ✓ | | |
-| Manage billing | ✓ | | |
-| Create and revoke API keys | ✓ | | |
-| Connect integrations | ✓ | | |
-| Invite teammates and change roles | ✓ | | |
-| Invite clients and limit what members can see | ✓ | | |
+| See surfaces, scans, and issues | Yes | Yes | Yes |
+| Run, pause, and cancel scans | Yes | Yes | No |
+| Add surfaces and change surface settings | Yes | Yes | No |
+| Change issue status, assign, and comment | Yes | Yes | No |
+| Delete a surface | Yes | No | No |
+| Manage billing | Yes | No | No |
+| Create and revoke API keys | Yes | No | No |
+| Connect integrations | Yes | No | No |
+| Turn [beta features](/team/beta-features) on or off | Yes | No | No |
+| Invite teammates and change roles | Yes | No | No |
+| Invite clients and limit what members can see | Yes | No | No |
 
 The person who creates a workspace is its first owner. Teammates join as owners or members. Viewers are usually clients, added with a [client invitation](/team/client-access).
 
@@ -38,14 +39,14 @@ Only owners can invite teammates.
   </Step>
 </Steps>
 
-Your teammate gets an email with a link to join. Once they accept, they appear in the workspace with the role you chose.
+Your teammate gets an email with a link to join. The link works for 30 days. Once they accept, they appear in the workspace with the role you chose.
 
-You can change a teammate's role or remove them from the same **Members** tab. When someone leaves a workspace, any API keys they created there stop working straight away.
+You can change a teammate's role or remove them from the same **Members** tab. When someone leaves a workspace, any API keys they created there stop working straight away, and their open issues [become unassigned](/issues/working-with-issues#assign-an-issue).
 
 <Note>
-  Want to give a client access to only their own sites? Use a [client invitation](/team/client-access) instead. It admits them already limited to the surfaces you choose.
+  Want to give a client access to only their own sites? Use a [client invitation](/team/client-access) instead. It admits them already limited to the surfaces you choose. Don't make a client an **Admin**, because admins can manage the people in your workspace.
 </Note>
 
 ## Belong to more than one workspace
 
-You can be a member of several workspaces, for example your own company's and a client's. Switch between them with the workspace switcher at the top left. Each workspace keeps its own surfaces, members, and billing.
+You can be a member of several workspaces, for example your own company's and a client's. Switch between them with the workspace switcher at the top left. Switching always opens the other workspace's Home page, wherever you are in the app. Each workspace keeps its own surfaces, members, and billing.

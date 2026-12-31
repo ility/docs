@@ -67,11 +67,11 @@ Errors return a non-2xx status and a body with a human-readable `detail`. Many a
 List routes return an `items` array.
 
 - Most lists use cursors. Pass the response's `next_cursor` as `cursor` to get the next page. `next_cursor` is `null` on the last page.
-- [`GET /v1/issues`](/api-reference/issues/list-issues) uses page numbers: pass `page` and `limit` (up to 100). The response's `total` counts every matching issue.
+- [`GET /v1/issues`](/api-reference/issues/list-issues) uses page numbers: pass `page` and `limit` (up to 100). The response's `total` counts every matching issue. A query parameter the route doesn't know, such as a misspelled filter, returns `400`.
 
 ## Rate limits
 
-Reading data isn't rate limited. Requests that start work, such as scans, crawls, and imports, are limited per workspace per minute. When you go over, the API returns `429` with a `Retry-After` header.
+Reading data isn't rate limited, except for the issue export (`GET /v1/issues/export`). The export and requests that start work, such as scans, crawls, and imports, are limited per workspace. When you go over, the API returns `429` with a `Retry-After` header.
 
 ## Next steps
 

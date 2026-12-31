@@ -11,7 +11,7 @@ Each tool calls the [Ility API](/api/overview) on your behalf, so it sees the sa
 | `list_domains` | Lists the websites in a workspace, with their slug, URL, and latest scan state. |
 | `get_domain` | One website by slug: its name, URL, what the plan allows, scan settings, and the surface it belongs to in Ility. |
 | `get_domain_summary` | One website's accessibility summary: open issue counts by severity and pages scanned. |
-| `list_issues` | Lists issues, newest first. Filter by domain, scan, page, rule, severity, status, or [label](/issues/labels), or search the issue text. Only open issues unless you ask for other statuses. |
+| `list_issues` | Lists issues, most severe first. Filter by domain, scan, page, rule, severity, status, or [label](/issues/labels), or search the issue text. Only open issues unless you ask for other statuses. |
 | `list_labels` | Lists the workspace's issue labels, with each one's id, name, color, and how many issues carry it. |
 | `get_issue` | One issue in full: rule, WCAG criteria, severity, status, and how many pages and instances it affects. |
 | `get_issue_fix_prompt` | A ready-made prompt describing how to fix one issue, with the failing markup and guidance. Hand it to a coding assistant working in the site's code. |
@@ -21,11 +21,11 @@ Each tool calls the [Ility API](/api/overview) on your behalf, so it sees the sa
 | `trigger_scan` | Starts a scan of a website. Choose all pages or only unscanned ones, and optionally a WCAG version and level. |
 | `scan_page` | Scans one page, by its id from `find_page`. Optionally choose a WCAG version and level. |
 | `recheck_issue` | Rescans every page where an issue is still open, to check a fix. Instances that are gone are resolved when the scans finish. |
-| `get_issue_timeline` | One issue's history, oldest first: comments, status changes, assignments, labels, and rechecks. |
+| `get_issue_timeline` | One issue's history, oldest first: comments, status changes, assignments, labels, and rechecks. Includes private notes if you can read them. |
 | `list_members` | Lists the workspace's members, with the user ids `assign_issue` takes. |
-| `comment_on_issue` | Adds a comment to an issue. Markdown works. |
-| `set_issue_status` | Changes an issue's status to open, resolved, won't fix, or false positive, with an optional note saying why. |
-| `set_issues_status` | Changes the status of up to 100 issues at once, with an optional note. Issues already in that status are left as they are. If any issue isn't found, none of them change. |
+| `comment_on_issue` | Adds a comment to an issue. Markdown works. In workspaces with private notes, set `private` to add a [private note](/team/client-access#private-notes) that clients can't read. |
+| `set_issue_status` | Changes an issue's status to open, resolved, won't fix, or false positive, with an optional note saying why. If the issue already has that status, a note is refused. Use `comment_on_issue` instead. |
+| `set_issues_status` | Changes the status of up to 100 issues at once, with an optional note. Issues already in that status are left as they are, without the note. If any issue isn't found, none of them change. |
 | `assign_issue` | Assigns an issue to a workspace member, or unassigns it. |
 | `set_issue_labels` | Replaces an issue's labels with the ones you list. Labels left out are removed. |
 
@@ -33,14 +33,14 @@ Each tool calls the [Ility API](/api/overview) on your behalf, so it sees the sa
 
 In assistants that support MCP Tasks, the assistant waits for these scans to finish. It gets the finished scans back, and for `recheck_issue` the issue as it now stands, so it doesn't have to check `get_scan` on its own. Other assistants get the queued scans right away and follow them with `get_scan`.
 
-`comment_on_issue`, `set_issue_status`, `set_issues_status`, `assign_issue`, and `set_issue_labels` change issues. Each change shows on the issue's timeline under your name, marked with the assistant or API key it came through. Every other tool only reads.
+`comment_on_issue`, `set_issue_status`, `set_issues_status`, `assign_issue`, and `set_issue_labels` change issues. Each change shows on the issue's timeline under your name, marked with the assistant or API key it came through. Clients with access to the surface can read these comments and status notes, unless a comment is a [private note](/team/client-access#private-notes). Status notes can't be private. Every other tool only reads.
 
 ## Questions the assistant asks you
 
 In apps that support MCP elicitation, two tools can ask you a question before they finish:
 
 - **Before a bulk status change.** `set_issues_status` asks you to confirm, for example "Change 12 issues to Won't fix?". Nothing changes until you accept. If you decline or close the question, nothing changes, and the assistant is told so.
-- **When your plan doesn't include API triggers.** Instead of only an error, `trigger_scan` and `scan_page` offer to open the **Billing** page, where a workspace owner can change the plan. Once the plan includes API triggers, the scan starts when the assistant tries again. If you decline, the assistant gets the `api_triggers_not_entitled` error and suggests starting the scan in Ility.
+- **When your plan doesn't include API triggers.** Instead of only an error, `trigger_scan` and `scan_page` offer to open Ility's [pricing page](https://ilitylabs.com/pricing). A workspace owner changes the plan on the **Billing** page in Ility. Once the plan includes API triggers, the scan starts when the assistant tries again. If you decline, the assistant gets the `api_triggers_not_entitled` error and suggests starting the scan in Ility.
 
 In apps without elicitation, there's no question: `set_issues_status` makes the change right away, and the scan tools return the `api_triggers_not_entitled` error. Bulk changes you choose in the Ility view, such as **Resolve** on selected issues, don't ask again, because you already chose them. See [Working in Ility inside Claude](#working-in-ility-inside-claude).
 
@@ -52,9 +52,11 @@ In Claude and other apps that show interactive views, three more tools open an i
 | --- | --- |
 | `open_ility` | Your workspace's sites, with open issue counts by severity and when each was last scanned. |
 | `open_domain` | One site: its open issues, filterable by severity, its recent scans, and **Start scan**. Select issues to **Resolve**, mark **Won't fix**, or mark **False positive** in one step. |
-| `open_issue` | One issue: set its status with an optional note, choose its assignee and labels, **Re-check** it, post a comment, and read its activity. **Open in Ility** opens the issue in the app. **Fix with Claude** asks Claude, in the conversation, to start a fix. |
+| `open_issue` | One issue: set its status with an optional note, choose its assignee and labels, **Re-check** it, post a comment or, in partner workspaces, a private note, and read its activity. **Open in Ility** opens the issue in the app. **Fix with Claude** asks Claude, in the conversation, to start a fix. |
 
 Ask, for example, "Open my Ility sites" or "Show me this issue in Ility." Claude shows a card with **Open**, which opens the view in a side pane where Claude offers one, or full screen. Everything you do there goes through the same tools and permissions as the assistant's own calls. When you start a scan, change an issue's status, or re-check an issue, the assistant is told, so it can pick up from there.
+
+On a site's screen, **Download CSV** under the list saves its open issues to a file: up to 1,000, most severe first, for the severity you picked. The button appears in apps that let a view save files.
 
 In apps that can't show interactive views, these tools return the same data as `list_domains`, `get_domain_summary`, and `get_issue`.
 

@@ -1,9 +1,9 @@
 ---
 title: "Documents on your site"
-description: "See the PDF, Word, PowerPoint, and Excel files your site links to, and which pages link to each one."
+description: "See the PDF, Word, PowerPoint, and Excel files your site links to, test the PDFs for accessibility, and fix what fails."
 ---
 
-Many sites publish documents as well as pages: annual reports, forms, menus, meeting minutes. People who use screen readers and other assistive technology need those files to work too. Ility finds the documents your site links to and lists them next to its pages, so you can see what's published and where. A surface's documents appear after its next crawl.
+Many sites publish documents as well as pages: annual reports, forms, menus, meeting minutes. People who use screen readers and other assistive technology need those files to work too. Ility finds the documents your site links to and lists them next to its pages, so you can see what's published and where. Each full scan also tests the PDFs. A surface's documents appear after its next crawl.
 
 ## How Ility finds documents
 
@@ -33,17 +33,22 @@ For each document, the list shows:
 - **File**: the file name.
 - **Format**: PDF, Word, PowerPoint, or Excel, or one of the older formats, such as Word 97–2003.
 - **Linked from**: how many of your pages link to it.
-- **Status**: what Ility can tell you about it. See [Statuses](#statuses).
+- **Open issues**: how many open issues a PDF has.
+- **Status**: for a PDF, how its last test went. For other formats, what to do next. See [Statuses](#statuses).
 
 Use the format filter, which starts at **All formats**, to show one format at a time.
 
-Choose a file name to see the document's details. Its page shows the file's full address, the advice for its format, and every page that links to it, with the text of each link. Use that list to decide what to do with the file: fix it, replace it with a web page, or remove the links to it.
+Choose a file name to see the document's details. Its page shows the file's full address, the test results for a PDF or advice for another format, and every page that links to it, with the text of each link. Use the list of pages to decide what to do with the file: fix it, replace it with a web page, or remove the links to it.
 
 ## Statuses
 
 | Status | Applies to | What to do |
 | --- | --- | --- |
-| **Not tested yet** | PDF files | Use the pages that link to it to see where it's published and decide what to fix first. See [PDF testing](#pdf-testing). |
+| **Tested**, with how long ago | PDF files | Open the file to see its issues. See [PDF testing](#pdf-testing). |
+| **Not tested yet** | PDF files | Run a full scan, or open the file and choose **Test this PDF**. |
+| **Excluded** | PDF files | The PDF was never tested, and it's left out of scans. The app has no control to include a PDF again. |
+| **Could not be opened** | PDF files | The last crawl got an error or a redirect at this address, so scans skip it. Check that the link works, then crawl the surface again. |
+| A reason, such as **Needs a password** | PDF files | The last test didn't work. See [When a PDF can't be tested](#when-a-pdf-cant-be-tested). |
 | **Check in Word**, **Check in PowerPoint**, or **Check in Excel** | `.docx`, `.pptx`, and `.xlsx` files | Open the file in its app and choose **Review** > **Check Accessibility** to find and fix problems. |
 | **Convert or remove** | `.doc`, `.ppt`, and `.xls` files | Save the file in the current format, or remove it if nobody needs it. These older formats can't carry the structure that screen readers need. |
 
@@ -51,6 +56,44 @@ Ility doesn't test Word, PowerPoint, or Excel files itself. Those apps have thei
 
 ## PDF testing
 
-<Note>
-  Ility doesn't test PDFs yet. Every PDF shows **Not tested yet**, and scans don't open PDFs. Testing PDFs against PDF/UA-1, the accessibility standard for PDF files, is in progress.
-</Note>
+A full scan tests the surface's PDFs against PDF/UA-1, the accessibility standard for PDF files. Ility uses [veraPDF](https://verapdf.org), an open-source PDF checker, for this. PDFs that are excluded, or that the last crawl couldn't open, are skipped.
+
+Each PDF tested uses one [scanned URL](/billing/plans-and-usage#scanned-urls), however many pages it has.
+
+To test one PDF, open it from **Documents**. Owners and members can choose **Test this PDF**, or **Test again** if it was tested before.
+
+### Issues in PDFs
+
+What fails becomes an [issue](/issues/understanding-issues), listed with the surface's other issues. You can assign it, change its status, and re-check it.
+
+- Each issue covers one problem in one PDF. The same problem in two PDFs is two issues, because you fix each file on its own.
+- Each instance says where the problem is, such as **Page 5, Figure tag**.
+- A PDF with no tags gets one critical issue that says so. Tags tell assistive technology what is a heading, a list, or a table. Add them first, then test the PDF again to find what's left.
+- Some problems break PDF/UA-1 but don't map to a WCAG criterion. Those are labeled **Best practice**.
+
+Issues in PDFs don't change the surface's score. Each PDF has its own.
+
+### Fix a PDF
+
+When you can, fix the problem in the document the PDF was made from, then export it again. If you fix only the PDF, the fix is lost at the next export.
+
+Publish the new file at the same address, then choose **Test again**. Issues that no longer appear are resolved.
+
+An automated test can't judge everything. Also check that the reading order makes sense, and that alternative text says what each image means.
+
+### When a PDF can't be tested
+
+The scan carries on with the other files and records the reason. Issues from an earlier test stay as they were, and you get the scanned URL back.
+
+| Reason | What to do |
+| --- | --- |
+| **HTTP error** | The address returned an error. Check that the link works for someone who isn't signed in. |
+| **Needs a password** | If the PDF is meant for the public, publish a copy without the password. |
+| **Too large to test** | Ility tests PDFs up to 50 MB. Compress the images, or split the file. |
+| **Too complex to test** | The PDF usually has thousands of pages. Split it into smaller files. |
+| **Not a working PDF** | The file may be damaged, or the link may lead to a web page. Open it to check, then upload it again. |
+| **Test took too long** | Test it again. If it keeps happening, split the file. |
+
+Other reasons, such as **Rate limited**, mean the same as they do for pages. See [When a page fails](/scans/run-a-scan#when-a-page-fails).
+
+Ility opens PDFs the way a visitor who isn't signed in does. A PDF behind a login can't be tested, even when the surface has a [scan login](/surfaces/scan-behind-a-login). It shows **HTTP error** or **Not a working PDF**.

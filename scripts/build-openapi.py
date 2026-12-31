@@ -34,6 +34,14 @@ OPERATIONS = {
         "Get a surface",
         "Returns one surface, including the domain it wraps and that domain's slug.",
     ),
+    ("/v1/clients", "get"): (
+        "Clients",
+        "List clients",
+        "Lists the workspace's clients by name, each with its active surfaces, their open issues by severity, and the last full-site scan. "
+        "`open_issues` is `null` until a surface has been scanned or an issue is found. "
+        "Use a client's `id` as `client_id` to filter surfaces, issues, and the issue export. "
+        "Only Ility partners can add clients, so the list is empty in most workspaces. A person limited to some surfaces gets a `403`.",
+    ),
     ("/v1/domains", "get"): (
         "Domains",
         "List domains",
@@ -89,6 +97,15 @@ OPERATIONS = {
         "List scans",
         "Lists scan runs across the workspace, newest first. Filter by `status` (`active` means queued, running, or paused) or by domain slug.",
     ),
+    ("/v1/activity", "get"): (
+        "Scans",
+        "List activity",
+        "Lists scan runs and crawls across the workspace in one list, newest first. Each item has a `kind` of `scan` or `crawl`, and the run itself under the key of the same name: "
+        "a scan in the shape List scans returns, a crawl as a crawl job. "
+        "Filter by `status` (`active` means not yet finished: queued, running, or paused for a scan; queued or running for a crawl) or by domain slug. "
+        "Scans older than your plan's history window are left out. "
+        "Paginate with `page` and `limit` (default 50, up to 100); `total` counts every match.",
+    ),
     ("/v1/scans/{id}", "get"): (
         "Scans",
         "Get a scan",
@@ -103,6 +120,11 @@ OPERATIONS = {
         "Issues",
         "List issues",
         "Lists issues across the workspace. Without a `status` filter, only open issues are returned. Paginate with `page` and `limit`; `total` counts every match.",
+    ),
+    ("/v1/issues/export", "get"): (
+        "Issues",
+        "Export issues",
+        "Returns every issue the filters match as one CSV or JSON file, with no paging. Takes the same filters and sort as List issues, plus `format`: `csv` (the default) or `json`. One export holds up to 20,000 issues; `X-Ility-Truncated` says when more matched. Limited to 10 exports a minute per workspace.",
     ),
     ("/v1/issues/{id}", "get"): (
         "Issues",
@@ -124,6 +146,11 @@ OPERATIONS = {
         "Get a fix prompt",
         "Returns a ready-made prompt that describes the issue, the failing markup, and how to fix it, for a coding assistant working in the site's codebase.",
     ),
+    ("/v1/issues/{id}/share-links", "post"): (
+        "Issues",
+        "Create a share link",
+        "Creates a link to the issue that chat and work apps unfurl as a preview card: title, severity, status, WCAG criteria, site, and counts. Opening the link still needs sign-in. The `url` is returned once; each call makes a new link.",
+    ),
     ("/v1/issues/{id}/recheck", "post"): (
         "Issues",
         "Re-check an issue",
@@ -136,7 +163,7 @@ OPERATIONS = {
     ),
 }
 
-TAG_ORDER = ["Workspaces", "Surfaces", "Domains", "Scans", "Issues"]
+TAG_ORDER = ["Workspaces", "Surfaces", "Clients", "Domains", "Scans", "Issues"]
 
 
 def collect_refs(node, found):

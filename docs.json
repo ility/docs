@@ -17,6 +17,10 @@
   "navbar": {
     "links": [
       {
+        "label": "Changelog",
+        "href": "https://ilitylabs.com/changelog"
+      },
+      {
         "label": "Support",
         "href": "mailto:support@ilitylabs.com"
       }
@@ -35,6 +39,10 @@
           {
             "label": "Website",
             "href": "https://ilitylabs.com"
+          },
+          {
+            "label": "Changelog",
+            "href": "https://ilitylabs.com/changelog"
           },
           {
             "label": "Open Ility",
@@ -97,6 +105,7 @@
             "group": "Surfaces",
             "pages": [
               "surfaces/add-a-surface",
+              "surfaces/import-surfaces",
               "surfaces/surface-settings",
               "surfaces/scan-behind-a-login"
             ]
@@ -106,6 +115,7 @@
             "pages": [
               "scans/run-a-scan",
               "scans/what-a-scan-checks",
+              "scans/keyboard-and-reflow-checks",
               "scans/documents",
               "scans/ilitybot"
             ]
@@ -115,7 +125,9 @@
             "pages": [
               "issues/understanding-issues",
               "issues/working-with-issues",
-              "issues/labels"
+              "issues/track-time-in-harvest",
+              "issues/labels",
+          "issues/export-issues"
             ]
           },
           {
@@ -136,7 +148,9 @@
             "group": "Team",
             "pages": [
               "team/members-and-roles",
-              "team/client-access"
+              "team/client-access",
+              "team/email-notifications",
+              "team/beta-features"
             ]
           },
           {
@@ -151,12 +165,6 @@
               "extension/install",
               "extension/use-the-extension"
             ]
-          },
-          {
-            "group": "Product updates",
-            "pages": [
-              "changelog"
-            ]
           }
         ]
       },
@@ -168,7 +176,9 @@
             "pages": [
               "api/overview",
               "api/api-keys",
-              "api/trigger-a-scan"
+              "api/trigger-a-scan",
+              "api/webhooks",
+              "api/n8n"
             ]
           },
           {
@@ -189,6 +199,14 @@
     ]
   },
   "redirects": [
+    {
+      "source": "/changelog",
+      "destination": "https://ilitylabs.com/changelog"
+    },
+    {
+      "source": "/changelog/rss.xml",
+      "destination": "https://ilitylabs.com/changelog/rss.xml"
+    },
     {
       "source": "/issues/accessibility-score",
       "destination": "/issues/understanding-issues"

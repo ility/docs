@@ -1,6 +1,6 @@
 ---
 title: "Send notifications to Slack"
-description: "Add the Ility Slack app and choose which channel hears about each surface: new issues from scheduled scans, a site going down or coming back, and shared reports being opened."
+description: "Add the Ility Slack app and choose which channel hears about each surface: new issues from scheduled scans, and shared reports being opened."
 ---
 
 The Ility Slack app posts to the Slack channels you choose. Each message names the site and links back to Ility. For example, when a scheduled scan finds new issues, the channel gets a list of them with a link to each one.
@@ -21,10 +21,9 @@ You can add more than one Slack workspace. An agency can post to its own Slack a
 
 1. Under **Channels**, choose **Add a channel**.
 2. If you added more than one Slack workspace, pick one under **Slack workspace**.
-3. Pick the **Surface** and the **Channel**.
+3. Pick the **Surface** and the **Channel**. With more than 100 surfaces, use **Find a surface** to narrow the list.
 4. Under **Post when**, choose the events this channel gets:
    - **New issues from scheduled scans**: a scheduled scan found new issues, or issues that were resolved came back.
-   - **Site goes down** and **Site comes back up**: from [availability checks](/surfaces/surface-settings#crawl-and-scheduling).
    - **Someone opens a shared report**: a client opened a [report you shared](/reports/share-a-report).
 5. Choose **Add channel**.
 
@@ -46,9 +45,7 @@ Each channel shows when Ility last posted to it. If the last message failed, it 
 
 ## What a message looks like
 
-- **New issues**: "**example.com**: the scheduled scan found 3 new issues and 1 returning issue." A returning issue was resolved before and is failing again. Then come up to five issues with their severity and how many pages they're on, each linked to the issue in Ility. Buttons open the surface's issues and the scan report.
-- **Site down**: "example.com is down", with the reason and a link.
-- **Site back up**: "example.com is back up", with a link.
+- **New issues**: "Scheduled scan of example.com found 3 new issues and 1 returning issue." A returning issue was resolved before and is failing again. Then come up to five issues with their severity and how many pages they're on, each linked to the issue in Ility. Buttons open the surface's issues and the scan report.
 - **Report opened**: who opened which report, and how many times it has been viewed.
 
 ## Remove the Slack app

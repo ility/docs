@@ -9,17 +9,24 @@ Open an issue from any issue list to see everything about it on one page. Member
 
 - **Where it appears**: every instance of the issue, with the page, the element's selector, and the surrounding markup.
 - **How to fix it**: guidance from the rule that found the issue. The sidebar shows the rule and the WCAG criteria it relates to.
+- **Why it matters**: why the problem is a barrier and who it affects. Under **Learn more**, each Level A or AA criterion links to its page in the [Ility WCAG library](https://ilitylabs.com/standards/wcag), which explains who it helps, how to check it, how to fix it, and what automated testing can and can't find. The W3C's Understanding page is linked next to it.
 - **Timeline**: when the issue was detected, every status change by a person or a scan, assignments, and comments, in order.
 
 ## Assign an issue
 
 Use **Assignee** in the sidebar to give the issue to one person. You can assign anyone in the workspace who can see the issue's surface. The person you assign is notified.
 
-To see your own work, filter an issue list by assignee and choose yourself.
+To assign many issues at once, select them in an issue list, choose **Assign**, and pick a person, or **Unassigned** to clear the assignee. The person must be able to see every selected issue's surface. They get a notification for each issue. Changing many issues at once isn't included in every plan. When yours doesn't include it, the issue list says so.
+
+When someone leaves the workspace or loses access to a surface, their open issues there become **Unassigned**. The timeline says who had each one, and their comments stay. Closed issues keep their assignee unless they're reopened. Nobody is notified, and adding the person back doesn't reassign the issues.
+
+If someone deletes their Ility account, their name is removed. The timeline and their comments say "former member", and their closed issues lose the assignee.
+
+To see who has what, filter an issue list by assignee. Choose **Assigned to me** for your own work or **Unassigned** for issues nobody has taken, or pick a person from **Assigned to**. On a surface's issue list, **Assigned to** is under **Filter** and lists the people who can see that surface.
 
 ## Change the status
 
-Use **Status** in the sidebar to mark an issue **Resolved**, **Won't fix**, or **False positive**, or to reopen it. You can add a short note to explain why.
+Use **Status** in the sidebar to mark an issue **Resolved**, **Won't fix**, or **False positive**, or to reopen it. You can explain why under **Reason (shown in the timeline)**. Everyone who can see the issue can read the reason.
 
 You don't need to resolve issues by hand after a fix ships. The next scan that checks those pages resolves the issue for you. See [how scans update status](/issues/understanding-issues#status).
 
@@ -27,17 +34,28 @@ You don't need to resolve issues by hand after a fix ships. The next scan that c
 
 Leave a comment at the bottom of the timeline. Comments support Markdown. Type `@` to mention a teammate, and they're notified.
 
+Everyone with access to the surface can read its comments, including clients. The exception is a [private note](/team/client-access#private-notes), which only people with access to every surface can read. When someone [limited to specific surfaces](/team/client-access) can see the issue, a line below the comment box says who, such as "Your team and Cara Lane can read this." If there are more than two names, choose **Show all names** to see everyone. Clients you've invited who haven't joined yet are listed by email, marked "(invited)". If your own access is limited, the line says only that everyone with access to the surface can read it.
+
+The same line appears when you edit a comment or change an issue's status. When you edit a private note, the line says who it's hidden from.
+
 ## Get notified
 
-Choose **Subscribe** in the **Notifications** section of the sidebar to follow an issue. You're subscribed automatically when you comment on an issue, are assigned to it, or are mentioned in it. Notifications arrive in the inbox under the bell in the header. Choose **Unsubscribe** to stop following.
+Choose **Subscribe** in the **Notifications** section of the sidebar to follow an issue. You're subscribed automatically when you comment on an issue, are assigned to it, or are mentioned in it. Notifications arrive in your **Inbox**, under the bell in the header, and by email unless you turn email off. See [Email notifications](/team/email-notifications). Choose **Unsubscribe** to stop following.
 
 ## Re-check a fix
 
 After you deploy a fix, choose **Re-check** in the sidebar. Ility rescans only the pages where the issue appears and updates its status when the scan finishes. The sidebar shows progress, and **View in Activity** opens the scan.
 
+A re-check runs Ility's automated checks, so it can only confirm a fix for an issue those checks report. Two kinds of issue don't offer **Re-check**:
+
+- **An issue a reviewer found in a manual review.** If its manual finding is still open, choose **Request re-verification** instead, and a reviewer checks it again. An issue with both kinds of finding can show both actions.
+- **An issue that no check running on the surface reports**, such as one that came only from an imported file. Check it by hand, then change its status.
+
+[Plans and usage](/billing/plans-and-usage) explains which plans include manual reviews.
+
 ## Fix with AI
 
-**Copy fix prompt** copies a ready-made prompt that describes the issue, the failing markup, and how to fix it. Paste it into a coding assistant, such as Claude Code or Cursor, that's working in your site's codebase.
+**Copy fix prompt** copies a ready-made prompt that describes the issue, the failing markup, and how to fix it. Paste it into a coding assistant, such as Claude Code or Cursor, that's working in your site's codebase. For an issue in a PDF, the prompt asks for steps in the document the PDF was made from, and in Acrobat.
 
 You can also get the same prompt through the [MCP server](/mcp/tools) or the [API](/api/overview).
 
@@ -48,4 +66,24 @@ Use **External link** in the sidebar to connect the issue to a work item in your
 - If an owner has connected GitHub or Asana under **Settings → Integrations**, choose **Send to…** to create a work item from the issue, or **Link existing item** to attach one you already have. Ility shows the linked item's state on the issue.
 - Otherwise, paste the link to the ticket so everyone can find it.
 
-Connecting GitHub or Asana needs the Plus or Pro plan. See [Plans and usage](/billing/plans-and-usage).
+A GitHub connection covers the repositories that the Ility app is installed on and that the person who connected it can open, up to 500. If one is missing, add it to the Ility app in GitHub. Then an owner who can open it chooses **Reconnect** under **Settings → Integrations**. Reconnecting replaces the list with the repositories that owner can open.
+
+Connecting GitHub or Asana, sending issues, and linking existing items need the Plus or Pro plan. If your workspace moves to Free, the links you already made stay, and you can still unlink them. On every plan, you can still paste a link by hand with **Add link**. See [Plans and usage](/billing/plans-and-usage).
+
+## Share an issue in Slack or another app
+
+Links to issues need sign-in, so apps such as Slack, Asana, and X show only a general Ility preview for them. To show the issue itself, use a share link.
+
+1. Open the issue.
+2. In the sidebar, under **Share link**, choose **Copy share link**.
+3. Paste the link where you want it.
+
+The preview shows the issue's title, severity, status, WCAG criteria, site, and how many instances and pages it has. It never shows the failing markup, pages, comments, labels, or who it's assigned to. Anyone who opens the link still has to sign in to Ility and have access to the issue to see it.
+
+Owners and members can make share links. Each time you choose **Copy share link**, you get a new link. Unlike a report's share link, an issue share link works on every plan and doesn't let anyone see the issue without signing in.
+
+To stop every link to an issue from showing its preview, choose **Turn off share links**. The button appears once the issue has a link, and shows how many links still show a preview. Pasted links then open Ility's home page and show the general preview. Some apps keep a preview they've already shown for a while.
+
+## Track time
+
+If Harvest is turned on for the surface, choose **Track time in Harvest** under **Time tracking** in the sidebar to start a Harvest timer for the issue. See [Track time in Harvest](/issues/track-time-in-harvest).

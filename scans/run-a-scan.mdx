@@ -11,17 +11,22 @@ There are several ways to start a scan, depending on what you want to check.
 
 | To scan | Do this |
 | --- | --- |
-| Every active page on a surface | Open the surface and choose **Run scan** at the top right. |
-| Only pages that have never been scanned | On the surface's **Overview**, choose **Scan N unscanned pages** in the **Automated coverage** card. |
+| Every active page and PDF on a surface | Open the surface and choose **Run scan** at the top right. Before a surface's first full scan, once the crawl has finished, the summary on its **Overview** also offers **Run full scan**, which starts the same scan. |
+| Only pages and PDFs that have never been scanned | On the surface's **Overview**, choose **Scan N unscanned pages** in the **Automated coverage** card. The number counts pages only. |
 | One page, or a handful | In **Crawled URLs**, choose **Rescan** on a page, or select pages and rescan them together. |
+| One PDF | Open it from **Documents** and choose **Test this PDF** or **Test again**. See [PDF testing](/scans/documents#pdf-testing). |
 | Only the pages where one issue appears | Open the issue and choose **Re-check**. See [Working with issues](/issues/working-with-issues). |
 
 Scans use the surface's [settings](/surfaces/surface-settings): its WCAG target and its enabled engines. Excluded pages are skipped.
 
-If scheduled scanning is turned on for a surface, Ility also scans it automatically, as often as the surface's settings say.
+A scan of only the unscanned pages updates issues like any other scan. Its pages count toward the pages scanned in the **Automated coverage** card. If it tests no more pages than your last full scan, the card's other figures still come from that full scan.
+
+If scheduled scanning is turned on for a surface, Ility also scans its pages and PDFs automatically, as often as the surface's settings say.
 
 <Note>
   A surface can only have one surface-wide scan running at a time. If you choose **Run scan** while one is in progress, Ility tells you and leaves the running scan alone. Rescanning a page or re-checking an issue can run alongside it.
+
+  PDFs are tested in a run of their own, next to the pages. If only that run is still going, you can start a new scan. It covers the pages and leaves the PDFs out.
 </Note>
 
 ## Follow progress
@@ -29,13 +34,13 @@ If scheduled scanning is turned on for a surface, Ility also scans it automatica
 While a scan runs, the surface header shows how many pages are done. Results appear as each page finishes, so you don't have to wait for the whole scan.
 
 - **Scans** in the sidebar lists every scan in the workspace, newest first. Filter it by status, and open a scan to see each page's result.
-- **Activity** shows scans and crawls as they happen across all your surfaces.
+- **Activity** lists every scan and crawl across your surfaces, newest first. Filter it by status. It shows 50 at a time: use **Next** and **Previous** below the list to move between pages, and **Show** to choose 25, 50, or 100.
 
 A scan moves through these statuses:
 
 | Status | Meaning |
 | --- | --- |
-| Queued | Waiting for a free slot on the scanner. |
+| Queued | Waiting for a free slot on the scanner. Scans of up to 10 pages, such as rescanning a page or re-checking an issue, have a slot of their own, so they don't wait behind a full-site scan. |
 | Running | Pages are being scanned. |
 | Paused | Stopped by someone on your team. It keeps its place and can be resumed. |
 | Complete | Every page has a result. Some pages may still have failed (see below). |
@@ -48,22 +53,31 @@ While a scan runs, the surface header shows **Pause scan** and **Cancel** in pla
 
 ## When a page fails
 
-Sometimes a single page can't be scanned. The scan carries on with the other pages and records why that page failed. Common reasons:
+Sometimes a single page can't be scanned. The scan carries on with the other pages and records why that page failed.
+
+If the first 10 pages of a full-site scan all get a bot check or an HTTP 403 (access refused), Ility stops instead of opening the rest. Rate limiting doesn't count, and on a surface with a [scan login](/surfaces/scan-behind-a-login), only bot checks do. The scan ends as **Failed** and says the site turned the scanner away, and the pages it didn't open read **Not tested**. None of these pages count toward your scanned URLs, and your issues stay as they were. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again.
+
+Common reasons:
 
 | Reason | What it means |
 | --- | --- |
 | Rate limited | The site refused repeated requests (HTTP 429 or 503) through every retry. Scanning fewer pages at once usually clears it. |
-| HTTP error | The page returned an error status, so there was nothing to scan. |
-| Redirects off-site | The URL redirects to a different site. Update the link or exclude the page. |
+| Refused by the site | The site answered HTTP 403. If the page opens for you, a firewall or security plugin may be blocking IlityBot. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again. |
+| HTTP error | The page returned another error status, so there was nothing to scan. |
+| Redirects off-site | The URL redirects to a page outside this surface: another site or, for a surface that covers one directory, another part of the same site. Update the link or exclude the page. |
+| Bot check | The site showed a bot check instead of the page. [Allow IlityBot through](/scans/ilitybot#allow-ilitybot-through-your-firewall), then scan again. |
+| No content | The page came up empty, or with little of the content its last scan found. Its issues stay as they were. Check that the page loads, then scan it again. If you shortened the page on purpose, a scan a day or more later tests it as it is. If you emptied it, exclude it from scans. |
+| Not a web page | The URL serves a file, such as a feed, a text file, or an image, so there was no page to scan. Exclude it to leave it out of scans. If it's a document, such as a PDF, your next crawl moves it to [Documents](/scans/documents). |
 | Blocked address | The URL resolved to a private or internal address. Ility only scans publicly reachable sites. |
-| Signed out | The page sent Ility to the login screen, or showed a sign-in form in place of its content, while Ility was signed in. Check that the [scan login](/surfaces/scan-behind-a-login)'s account can see this page. |
+| Signed out | The page showed what a signed-out visitor sees, such as a sign-in form. Check that the [scan login](/surfaces/scan-behind-a-login) works and its account can see this page. |
 | Sign-out link skipped | The URL looks like a sign-out link, so Ility didn't open it. Opening it would end the login for every page after it. |
+| Action link skipped | The URL looks like it changes something on the site, such as deleting an item, so Ility didn't open it while [signed in](/surfaces/scan-behind-a-login#how-ility-signs-in). |
 | Navigation timed out | The page didn't finish loading in time. |
 | Page took too long | Scanning the page went over its overall time limit. |
 | Could not reach the page | The browser couldn't connect to the page. |
 
 <Tip>
-  If your site blocks unfamiliar traffic with a firewall or bot protection, pages may fail with rate limiting or HTTP errors. Allow Ility's crawler through. See [About IlityBot](/scans/ilitybot).
+  If your site blocks unfamiliar traffic with a firewall or bot protection, pages may fail with a bot check, rate limiting, or HTTP errors. Allow Ility's crawler through. See [About IlityBot](/scans/ilitybot).
 </Tip>
 
 ## Compare two scans
@@ -73,3 +87,5 @@ On a surface's **Overview**, choose **Compare scans** in the scan history to see
 - **Disappeared**: found in the earlier scan and not in the later one.
 - **Persisted**: found in both.
 - **Appeared**: new in the later scan.
+
+A fourth list, **Not tested**, shows when one of the scans didn't test a page or an element where the other found an issue. Those issues may not have changed.

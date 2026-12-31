@@ -26,6 +26,8 @@ The link is shown only once. If you lose it, create another one and turn off the
 
 The link opens the report on its own page, with your note and no Ility menus. The reader can choose **Download PDF** to keep a copy.
 
+When you paste the link into an app such as Slack, Asana, or X, its preview shows the site, the scan date, how many issues the report found at each severity, and how many issues, instances, and pages it found. **Prepared for** and your message aren't in the preview.
+
 The page tells search engines not to index it. Even so, anyone who has the link can read the report, so send it only to the people it's meant for.
 
 ## Know when it's read
@@ -36,7 +38,7 @@ A view is counted once the report has been on screen for five seconds, in a brow
 - Members of your workspace who are signed in.
 - The same reader opening the link again within 30 minutes.
 
-When a link is first opened, the person who shared it gets a notification in Ility and an email. After that they get at most one an hour for each link. The email follows their email notification setting.
+When a link is first opened, the person who shared it gets a notification in Ility and an email. After that they get at most one an hour for each link. The email follows their [email notification setting](/team/email-notifications).
 
 If the reader's browser asks not to be tracked, with Do Not Track or Global Privacy Control, the view still counts, but Ility keeps only its time.
 
@@ -47,6 +49,8 @@ Open a surface, choose **Reports**, and look under **Shared links**. For each li
 To stop a link working, choose **Turn off**, then **Turn off link**. Owners and members can turn links off. Anyone who opens it then sees that the link has been turned off. This can't be undone, but you can create a new link.
 
 ## Send views to Slack or another tool
+
+To get report views together with scan and issue events, with retries, use [Webhooks](/api/webhooks) instead.
 
 Workspace owners can send report notices to Slack, or to a tool such as Attio or Zapier, so the whole team hears about them.
 
@@ -61,6 +65,8 @@ On Plus and Pro, you can also post report views through the Ility Slack app, wit
 5. Choose **Add destination**. For a webhook, copy the signing secret now. It's shown only once.
 
 Choose **Send test** to send a sample notice. Each destination shows whether its last notice arrived.
+
+Enter the address your webhook answers at, not one that redirects to it. Ility sends each notice to the address you entered and doesn't follow a redirect to a different host, such as from `example.com` to `www.example.com`. If the address redirects somewhere else, the destination shows "The destination redirects to another address" with the redirect's status code. Most redirects on the same host, such as one that adds a trailing slash, still work.
 
 ### Webhook payload
 
