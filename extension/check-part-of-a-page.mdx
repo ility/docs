@@ -1,0 +1,49 @@
+---
+title: "Check part of a page"
+description: "Check one button, menu, form, or card by itself, and see only its problems."
+---
+
+When you're fixing one part of a page, you can check that part alone. Ility lists only its problems, and leaves out checks that need the whole page.
+
+It's free, and you don't need to sign in. The check runs in your browser, and its results stay there.
+
+## Choose a part
+
+1. Open the page, then select the Ility button in the browser toolbar. Ility opens in the side panel.
+2. Choose **Check part of the page**.
+3. Select a part of the page. With the keyboard, press <kbd>Tab</kbd> to move to a part, then press <kbd>Enter</kbd>. To stop choosing, press <kbd>Esc</kbd>.
+
+As you move the pointer, an outline shows what you'll select. For an icon inside a button, that's the whole button.
+
+The panel names the part and says how many elements are inside it. If that isn't the part you meant, use these buttons:
+
+- **Bigger** moves to what's around the part.
+- **Smaller** goes back in, or to the first thing inside.
+- **Previous** and **Next** move to the parts beside it.
+
+They also reach parts the keyboard can't, such as a card or a picture. Each move checks the new part.
+
+## Read the result
+
+Select a problem to see who it affects and how to fix it. You can try some fixes on the page, as you can when you check the whole page.
+
+The panel also tells you what it didn't check:
+
+- **The whole page.** Checks such as the page's title, language, and main landmark don't run on a part.
+- **Other states.** Open the menu or show the error message you want to test. Ility usually checks again by itself. If it doesn't, choose **Check again**.
+- **Frames.** Ility doesn't look inside frames in the part.
+- **What it can't decide.** The panel lists what needs a person to look.
+
+If the part opens a menu or dialog that's open now, Ility checks it too and names it. This works when the page's code links the two. If it doesn't, the panel says that a menu or dialog wasn't checked.
+
+<Note>
+  "No problems found in this part" means the automated checks found no WCAG A or AA problems. The panel can still list suggestions, and things for a person to check. It doesn't mean the part is accessible. Try it with a keyboard and a screen reader too.
+</Note>
+
+If you see **Ility couldn't check this part**, the panel says why. Often the part is hidden, or an open menu or dialog is in front of it. Close what's in front, then check again. If the part is no longer on the page, choose **Choose another part**.
+
+To go back to the full list, choose **Check the whole page**. Reloading the page or going to another one does the same, so choose the part again afterward.
+
+## Check a story in Storybook
+
+Storybook shows each story in a frame, so Ility can't check it from Storybook's own screen. In the panel, choose **Open the story in its own tab**. Then select the Ility button in that tab, and check the part there.
