@@ -29,9 +29,9 @@ Enter the address your endpoint answers at, not one that redirects to a differen
 | --- | --- |
 | `scan.completed` | A scan finished and at least one page produced results. |
 | `scan.failed` | A scan ended without results. |
-| `issue.opened` | A scan, an import, or a manual review found a new issue. |
-| `issue.resolved` | An issue was resolved, by a scan that no longer finds it or by a person. |
-| `issue.reopened` | A closed issue is open again. |
+| `issue.opened` | A scan, an import, or a manual review found a new issue. Not sent for what a page's first scan on a [newer engine version](/scans/what-a-scan-checks#engine-versions) finds. |
+| `issue.resolved` | An issue was resolved, by a scan that no longer finds it or by a person. Not sent when an issue closes because Ility retired its rule. |
+| `issue.reopened` | A closed issue is open again. Not sent when only a newer engine version may have brought it back. |
 | `issue.dismissed` | An issue was marked **Won't fix** or **False positive**. |
 | `report.viewed` | Someone opened a shared scan report. |
 
